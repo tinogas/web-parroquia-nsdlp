@@ -10,8 +10,9 @@
 --          CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 --   2. Importa este archivo en esa base de datos
 --   3. Copia config/database.example.php como config/database.php y ajústalo
---   4. Abre http://localhost/WebParroquia/setup.php y crea el administrador
---   5. Borra setup.php
+--   4. Crea un archivo vacío config/instalar.txt, que enciende el instalador
+--   5. Abre http://localhost/WebParroquia/setup.php y crea el administrador;
+--      al terminar, el instalador se apaga solo
 --
 -- INSTALACIÓN EN CPANEL: ver docs/DESPLIEGUE.md
 --
@@ -637,6 +638,11 @@ CREATE TABLE IF NOT EXISTS pastorales (
     -- cada guardado. Sin cuenta vinculada, es un campo libre normal.
     contacto_email     VARCHAR(150) NULL,
     contacto_telefono  VARCHAR(20)  NULL,
+    -- Enlace de invitación al grupo de WhatsApp de la pastoral
+    -- (https://chat.whatsapp.com/…). Interno: no se publica en el sitio, porque
+    -- quien lo tiene puede unirse. Lo usa el botón "Copiar y abrir grupo" de
+    -- shared/views/parciales/mensaje_whatsapp.php.
+    whatsapp_grupo     VARCHAR(255) NULL,
     dia_reunion        VARCHAR(60)  NULL,
     hora_reunion       TIME         NULL,
     lugar_reunion      VARCHAR(140) NULL,

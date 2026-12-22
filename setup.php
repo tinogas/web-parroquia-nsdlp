@@ -2,11 +2,23 @@
 /**
  * setup.php — Crea la cuenta de administrador.
  *
- * Se ejecuta UNA sola vez, después de importar install.sql, y se BORRA del
- * servidor a continuación: mientras exista, cualquiera que dé con la dirección
- * puede crear un administrador si la tabla está vacía.
+ * Se ejecuta UNA sola vez, después de importar install.sql. Está apagado: solo
+ * funciona mientras exista config/instalar.txt, un archivo vacío que se crea a
+ * mano y que este script borra al terminar. No basta con borrar setup.php,
+ * porque está en el repositorio y volvería con la siguiente publicación; y
+ * encendido, cualquiera que dé con la dirección puede crear un administrador si
+ * todavía no hay ninguno.
  */
 define('BASE_PATH', __DIR__);
+
+// Antes que nada, y sin tocar la base: apagado no revela ni la versión de PHP.
+$permiso = BASE_PATH . '/config/instalar.txt';
+if (!is_file($permiso)) {
+    http_response_code(403);
+    header('Content-Type: text/plain; charset=utf-8');
+    exit('El instalador está apagado. Los pasos para usarlo están en docs/DESPLIEGUE.md');
+}
+
 require_once BASE_PATH . '/config/app.php';
 
 if (!is_file(BASE_PATH . '/config/database.php')) {
@@ -18,6 +30,10 @@ require_once BASE_PATH . '/core/helpers.php';
 $error   = '';
 $exito   = '';
 $avisos  = [];
+
+// Apaga el instalador. Si el servidor no deja borrar el archivo, hay que decirlo.
+$apagar = static fn (): bool => @unlink($permiso) || !is_file($permiso);
+$apagado = false;
 
 // Comprobaciones del entorno, para no descubrir los problemas más tarde.
 if (version_compare(PHP_VERSION, '8.1', '<')) {
@@ -59,7 +75,10 @@ if (!$error && $_SERVER['REQUEST_METHOD'] === 'POST') {
             $yaHay = (int) $db->query("SELECT COUNT(*) FROM usuarios WHERE rol = 'admin'")->fetchColumn();
 
             if ($yaHay > 0) {
-                $error = 'Ya existe un administrador. Por seguridad, borra este archivo (setup.php).';
+                $apagado = $apagar();
+                $error   = 'Ya existe un administrador. ' . ($apagado
+                    ? 'El instalador quedó apagado.'
+                    : 'Borra a mano el archivo config/instalar.txt para apagar el instalador.');
             } else {
                 $hash = password_hash($password, PASSWORD_BCRYPT, ['cost' => 12]);
                 $db->prepare(
@@ -67,7 +86,8 @@ if (!$error && $_SERVER['REQUEST_METHOD'] === 'POST') {
                      VALUES (:nombre, :email, :hash, 'admin')"
                 )->execute([':nombre' => $nombre, ':email' => $email, ':hash' => $hash]);
 
-                $exito = 'Administrador creado correctamente.';
+                $apagado = $apagar();
+                $exito   = 'Administrador creado correctamente.';
             }
         } catch (PDOException $e) {
             $error = 'Error de base de datos: ' . $e->getMessage();
@@ -116,15 +136,21 @@ if (!$error && $_SERVER['REQUEST_METHOD'] === 'POST') {
                     </div>
                     <hr>
                     <div class="small">
+                        <?php if ($apagado): ?>
+                        <i class="bi bi-lock-fill text-success me-1"></i>
+                        El instalador quedó apagado: no hay nada que borrar.
+                        <?php else: ?>
                         <i class="bi bi-exclamation-triangle-fill text-danger me-1"></i>
-                        <strong>Antes de nada:</strong> borra el archivo <code>setup.php</code> del servidor.
+                        <strong>Antes de nada:</strong> borra el archivo <code>config/instalar.txt</code> del
+                        servidor. No se pudo borrar solo, y mientras exista el instalador sigue encendido.
+                        <?php endif; ?>
                     </div>
                 </div>
             <?php elseif ($error): ?>
                 <div class="alert alert-danger"><?= e($error) ?></div>
             <?php endif; ?>
 
-            <?php if (!$exito): ?>
+            <?php if (!$exito && !$apagado): ?>
             <form method="POST" accept-charset="UTF-8">
                 <div class="mb-3">
                     <label class="form-label fw-semibold">Nombre</label>

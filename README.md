@@ -249,18 +249,30 @@ un paso de compilación. El detalle —y la discrepancia de versiones que arrast
    copy config\database.example.php config\database.php
    ```
 
-5. Abrir `http://localhost/WebParroquia/setup.php`, crear la cuenta de administrador y
-   **borrar `setup.php`** cuando termine.
+5. Para ver los errores de PHP en pantalla, copiar también los ajustes de desarrollo. Sin
+   este archivo el sitio se comporta como en producción y no muestra ninguno:
 
-6. El sitio queda en `http://localhost/WebParroquia/` y el panel en
+   ```
+   copy config\entorno.example.php config\entorno.php
+   ```
+
+6. Encender el instalador con un archivo vacío, abrir
+   `http://localhost/WebParroquia/setup.php` y crear la cuenta de administrador. Al terminar
+   se apaga solo:
+
+   ```
+   type nul > config\instalar.txt
+   ```
+
+7. El sitio queda en `http://localhost/WebParroquia/` y el panel en
    `http://localhost/WebParroquia/admin/`.
 
 No hace falta tocar `APP_URL`: se deduce de dónde está `index.php`, así que funciona
-igual en una subcarpeta de XAMPP que en la raíz de un dominio. Lo que sí conviene
-revisar antes de publicar es `APP_DEBUG`, que debe quedar en `false`.
+igual en una subcarpeta de XAMPP que en la raíz de un dominio. Tampoco `.htaccess` ni
+`APP_DEBUG`, que viene apagado y solo se enciende en `config/entorno.php`.
 
-`config/database.php` y el contenido de `uploads/` están excluidos del control de
-versiones a propósito.
+`config/database.php`, `config/entorno.php` y el contenido de `uploads/` están excluidos del
+control de versiones a propósito.
 
 ### Levantarlo sin Apache
 
@@ -305,7 +317,7 @@ el servidor a una copia de la base.
 WebParroquia/
 ├── index.php            Front controller único
 ├── router.php           Reglas de reescritura para `php -S` (solo desarrollo)
-├── setup.php            Instalador de un solo uso (se borra tras instalar)
+├── setup.php            Instalador; apagado mientras no exista config/instalar.txt
 ├── install.sql          Esquema completo y datos semilla
 ├── .htaccess            Seguridad, cabeceras y URLs amigables
 ├── docs/                Documentación del proyecto

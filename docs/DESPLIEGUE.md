@@ -23,10 +23,21 @@ Si el hosting resulta más generoso, mejor. Nada de lo construido lo impide.
 | Aspecto | XAMPP local | cPanel |
 |---|---|---|
 | `APP_URL` | `/WebParroquia` | `''` (raíz del dominio) — **se deduce sola** |
-| `APP_DEBUG` | `true` | **`false`** ← hay que cambiarlo a mano |
+| `APP_DEBUG` | `true`, puesto en `config/entorno.php` | `false` — **es el valor de fábrica** |
 | Raíz web | `htdocs/WebParroquia/` | `public_html/` |
 | HTTPS | No | Obligatorio, forzado |
-| `RewriteBase` | `/WebParroquia/` | `/` ← hay que cambiarlo a mano |
+| `.htaccess` | El mismo archivo | El mismo archivo |
+
+**Ningún archivo versionado se edita en el servidor**: la siguiente publicación desde `main`
+borraría el cambio. Lo que de verdad cambia de una máquina a otra vive en dos archivos que
+no están en git:
+
+- `config/database.php`, obligatorio: las credenciales. Se copia de `database.example.php`.
+- `config/entorno.php`, opcional: `APP_DEBUG` y `URLS_AMIGABLES`. Se copia de
+  `entorno.example.php`. En cPanel no hace falta mientras `mod_rewrite` responda.
+
+El `.htaccess` ya no lleva `RewriteBase`: Apache deduce la carpeta de dónde está el archivo,
+así que las reglas valen igual en `/WebParroquia/` y en la raíz de un dominio.
 
 `APP_URL` se calcula a partir de la ubicación de `index.php`, así que el cambio de
 subcarpeta a raíz de dominio no requiere editar nada. Ninguna ruta se escribe a mano en
@@ -48,29 +59,41 @@ vhost** antes de publicar, porque ahí es donde aparecen las rutas olvidadas.
    `config/database.php`, `herramientas/` (scripts de carga masiva que solo corren en la
    máquina de desarrollo), `node_modules/`, `package.json`, `package-lock.json`, los
    respaldos `.sql` de `backups/` y las hojas de cálculo de trabajo de la agenda. De todo
-   eso, lo único que el servidor necesita es lo que no está en esta lista.
+   eso, lo único que el servidor necesita es lo que no está en esta lista. Si algo de eso
+   llega de todos modos, el `.htaccess` lo niega con 403, pero es la segunda barrera, no la
+   primera.
 
 4. **Importar `install.sql`** desde phpMyAdmin.
 
 5. **Crear `config/database.php`** a partir del ejemplo, con las credenciales reales.
 
-6. **Ajustar `config/app.php`**: `APP_DEBUG` a `false`, y `URLS_AMIGABLES` según si
-   `mod_rewrite` responde. `APP_URL` no se toca: se deduce sola.
+6. **Nada que ajustar en `config/app.php`.** `APP_DEBUG` ya viene apagado y `APP_URL` se
+   deduce sola. Solo si `mod_rewrite` no responde, crear `config/entorno.php` con
+   `define('URLS_AMIGABLES', false);`.
 
-7. **Ajustar `RewriteBase`** en `.htaccess` a `/`.
+7. **Nada que ajustar en `.htaccess`.** Ojo, en cambio, con lo que escribe cPanel: *MultiPHP
+   Manager* suele agregarle al final un bloque marcado `cPanel-generated handler`, que es el
+   que elige la versión de PHP. Al volver a subir el `.htaccess` ese bloque se pierde y el
+   sitio puede quedar en otra versión: hay que conservarlo.
 
 8. **Permisos de escritura** en `uploads/` y sus subcarpetas: 755 para directorios y 644
    para archivos. Nunca 777. `backups/` la crea sola el módulo de respaldos en el primer
    uso, con los mismos permisos.
 
-9. **Ejecutar `setup.php`**, crear la cuenta de administrador y **borrar el archivo**.
-   Mientras exista, cualquiera puede crear un administrador.
+9. **Crear la cuenta de administrador.** Si la base se importó desde la local, ya trae sus
+   cuentas y este paso sobra. Si es nueva: crear en el gestor de archivos un archivo vacío
+   `config/instalar.txt`, abrir `https://dominio/setup.php` enseguida y llenar el formulario.
+   Al terminar, el instalador borra ese archivo y queda apagado.
+
+   `setup.php` no se borra: está en el repositorio y volvería con la siguiente publicación.
+   Lo que lo enciende es `config/instalar.txt`, que no está en git; sin él responde 403.
 
 10. **Instalar el certificado SSL** —cPanel ofrece Let's Encrypt gratuito— y activar la
     redirección forzada a HTTPS.
 
 11. **Sustituir el dominio de ejemplo** en `robots.txt` (la línea `Sitemap:`) por el
-    dominio real: es un archivo estático, no se genera solo como `sitemap.xml`.
+    dominio real: es un archivo estático, no se genera solo como `sitemap.xml`. Se cambia
+    **en el repositorio**, no en el servidor, o la siguiente publicación lo regresa.
 
 12. **Cargar el contenido real** desde el panel: datos de la parroquia, horarios, equipo
     pastoral, pastorales, y los textos de los bloques. Los datos de contacto y redes
@@ -82,14 +105,13 @@ vhost** antes de publicar, porque ahí es donde aparecen las rutas olvidadas.
 > *Cron Jobs***: el sistema no tiene hoy mecanismo automático de retención ni de
 > anonimización. Ver [`PRIVACIDAD.md`](PRIVACIDAD.md), sección "Retención".
 >
-> El `.htaccess` sigue bloqueando `cli/` (inofensivo, la carpeta ya no existe) y **no**
-> bloquea `herramientas/`. Si el paquete se armó bien, `herramientas/` no llegó al servidor
-> y da igual; hay un punto para comprobarlo en la verificación posterior, justo abajo.
+> El `.htaccess` sigue bloqueando `cli/` (inofensivo, la carpeta ya no existe).
 
 ## Verificación posterior al despliegue
 
 - [ ] La portada carga en el dominio, sin errores y sin avisos de PHP visibles.
-- [ ] `APP_DEBUG` está en `false` y ningún error se muestra al visitante.
+- [ ] `config/entorno.php` no existe, o no enciende `APP_DEBUG`: ningún error se muestra al
+      visitante.
 - [ ] Las once rutas públicas del sitio responden sin exigir sesión (las doce del Router,
       menos `sitemap`, que se comprueba aparte más abajo).
 - [ ] El panel exige contraseña y la sesión se mantiene.
@@ -99,7 +121,8 @@ vhost** antes de publicar, porque ahí es donde aparecen las rutas olvidadas.
 - [ ] Generar un respaldo desde el panel funciona y el archivo se puede descargar.
 - [ ] Restaurar ese mismo respaldo funciona y deja además un respaldo de seguridad nuevo
       (probar esto en un momento sin visitas reales al sitio, no en horas pico).
-- [ ] `setup.php` ya no existe.
+- [ ] `https://dominio/setup.php` devuelve 403 («El instalador está apagado»).
+- [ ] `https://dominio/.git/HEAD` devuelve 403 o 404.
 - [ ] `config/database.php` no es accesible por HTTP.
 - [ ] `sitemap.xml` se genera, incluye el contenido publicado y usa el dominio real.
 - [ ] `robots.txt` referencia el sitemap con el dominio real.
@@ -108,8 +131,8 @@ vhost** antes de publicar, porque ahí es donde aparecen las rutas olvidadas.
 - [ ] Los enlaces del footer, incluido el aviso de privacidad, funcionan.
 - [ ] El calendario de eventos responde en sus cuatro vistas (`/eventos?vista=dia|semana|mes|anio`)
       y sigue navegando con JavaScript desactivado.
-- [ ] `https://dominio/herramientas/importar_agenda.php` devuelve 404 o 403 — nunca ejecuta
-      nada. Lo correcto es que la carpeta no se haya subido (paso 3).
+- [ ] `https://dominio/herramientas/importar_agenda.php` devuelve 403. Lo correcto, además, es
+      que la carpeta no se haya subido (paso 3).
 
 ## Checklist de seguridad
 
@@ -118,10 +141,10 @@ diseño desde etapas anteriores (ver `docs/ARQUITECTURA.md`); esta lista es para
 **verificarlos en el entorno real**, no para construirlos de nuevo.
 
 **Configuración del entorno**
-- [ ] `APP_DEBUG` en `false`. Con `true`, un error de PHP muestra rutas del servidor y,
+- [ ] `APP_DEBUG` en `false`, que es como viene. Con `true`, un error de PHP muestra rutas del servidor y,
       alguna vez, datos de la consulta que falló.
-- [ ] `setup.php` borrado. Mientras exista, cualquiera que lo encuentre crea un
-      administrador.
+- [ ] `config/instalar.txt` no existe. Mientras exista, y si todavía no hay administrador,
+      cualquiera que encuentre `setup.php` puede crear uno.
 - [ ] `config/database.php` fuera de `.git` (revisar `.gitignore`) y no accesible por HTTP.
 - [ ] `backups/` no accesible por HTTP (403), y los `.sql` que contenga no terminan nunca
       en un repositorio público ni en un correo sin cifrar.
@@ -181,6 +204,11 @@ Como mínimo:
   imágenes no sirve de nada.
 
 ## Actualizaciones posteriores
+
+Publicar otra vez desde `main` reemplaza los archivos versionados y **nunca debe tocar** lo
+que solo existe en el servidor: `config/database.php`, `config/entorno.php`, `uploads/` y
+`backups/`. Un método que borre en el destino lo que no está en el repositorio se los
+llevaría.
 
 Mientras no haya datos reales, `install.sql` se reimporta desde cero. **En cuanto el sitio
 esté en producción eso deja de ser una opción**: a partir de ahí, cada cambio de esquema

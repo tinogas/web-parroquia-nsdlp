@@ -15,7 +15,7 @@ registro.
 
 - [ ] **Respaldo de la base del servidor**, descargado a tu equipo: desde el panel
       (Administración → Respaldos) o desde phpMyAdmin (Exportar).
-- [ ] **Copia de los archivos que en el servidor son distintos**: `config/app.php`,
+- [ ] **Copia de los archivos que en el servidor pueden ser distintos**: `config/app.php`,
       `config/database.php` y `.htaccess`.
 - [ ] Hacerlo a una hora sin uso: mientras la base ya está al día y el código todavía no (o
       al revés), algunas pantallas fallan.
@@ -78,7 +78,7 @@ de la base local; en el servidor no sirve.
 | 8 | `2026-09-13-directorio-telefonico.sql` | Quién sale en el directorio | |
 | 9 | `2026-09-15-horarios-tiene-coro.sql` | Qué misas llevan coro | |
 | 10 | `2026-11-02-menu-del-sitio.sql` | Menú del sitio administrable | Sin ella, Contenido → Menú del sitio da error |
-| 11 | `2026-11-02-pastorales-grupo-whatsapp.sql` | Enlace al grupo de WhatsApp de cada pastoral | **Su archivo no está en `main`**: ver abajo |
+| 11 | `2026-11-02-pastorales-grupo-whatsapp.sql` | Enlace al grupo de WhatsApp de cada pastoral | Obligatoria: la página del enlace personal (`/mi`) lee esa columna y sin ella da error |
 | 12 | `2026-11-15-cambios-de-turno.sql` | Cambios de turno y solicitudes | Va la versión actual del archivo: se corrigió varias veces el 15 y 16 de noviembre |
 | 13 | `2026-11-15-enlace-personal.sql` | Enlace personal de los integrantes | **Después de la 12**: modifica sus tablas |
 | 14 | `2026-11-16-varios-coordinadores.sql` | Una pastoral la coordinan una o varias personas | **Borra dos columnas**: sin el respaldo no hay vuelta atrás. Con el código en seguida: ver abajo |
@@ -86,19 +86,9 @@ de la base local; en el servidor no sirve.
 | 16 | `2026-11-20-cargo-general-aparte.sql` | El cargo general, aparte; el que se muestra sale solo | **Con el código en seguida**, y después la mudanza de cargos: ver abajo |
 | 17 | `2026-11-21-eventos-destacado-y-cuenta-regresiva.sql` | Eventos destacados y con cuenta regresiva en la portada | **Antes que el código**: la portada nueva lee esas columnas y sin ellas da error. Solo agrega columnas, así que el código anterior las ignora |
 
-**La 11 es obligatoria aunque su archivo no esté en `main`.** La página del enlace personal
-(`/mi`) lee esa columna y sin ella da error. El archivo solo existe en la rama
-`whatsapp-check`, que todavía no se une a `main`; mientras tanto se aplica pegando esto en la
-pestaña SQL:
-
-```sql
-ALTER TABLE pastorales
-    ADD COLUMN whatsapp_grupo VARCHAR(255) NULL AFTER contacto_telefono;
-```
-
-Por la misma razón, una instalación nueva desde el `install.sql` de `main` tampoco tiene esa
-columna. Se arregla uniendo `whatsapp-check` a `main` (trae además el botón «Copiar y abrir
-grupo») o trayendo a `main` solo la migración; cuando se haga, esta nota se borra.
+**De la 11, `main` tiene la columna pero no su pantalla.** El campo para capturar el enlace
+del grupo y el botón «Copiar y abrir grupo» siguen en la rama `whatsapp-check`, sin unir.
+Mientras tanto la columna queda vacía y `/mi` no muestra ningún grupo.
 
 **Sin la 12 y la 13 fallan** las listas de integrantes de MESC, Proclamadores, Coros y
 Catequesis, el panel de cada pastoral y la pantalla de Cambios de turno, porque el código
@@ -137,12 +127,15 @@ corrigió «Diacono» por «Diácono»; allá se hace igual, desde su ficha.
       [`DESPLIEGUE.md`](DESPLIEGUE.md#pasos-previstos).
 - [ ] **`config/app.php` sí cambió**: trae los permisos del menú del sitio, de las
       solicitudes de cambio de turno, del enlace personal y del cargo por pastoral
-      (`personas.cargo`). Súbelo y vuelve a ponerle lo que
-      solo tiene el servidor: `APP_DEBUG` en `false` y `URLS_AMIGABLES` como estaba.
+      (`personas.cargo`). Súbelo tal cual: `APP_DEBUG` ya viene apagado. Si el del servidor
+      tenía `URLS_AMIGABLES` en `false`, eso va ahora en `config/entorno.php` (ver
+      `config/entorno.example.php`).
 - [ ] `config/database.php` no se sube: no está en git y el del servidor tiene sus propias
       credenciales.
-- [ ] `.htaccess` no ha cambiado desde agosto. No lo sobrescribas: el del servidor lleva
-      `RewriteBase /`.
+- [ ] **`.htaccess` sí cambió**: ya no lleva `RewriteBase` y bloquea `.git/`, `herramientas/`
+      y otros archivos internos. Súbelo. Si el del servidor tiene al final un bloque
+      `cPanel-generated handler`, cópialo al nuevo: es el que elige la versión de PHP.
+- [ ] `setup.php` ya puede quedarse: está apagado mientras no exista `config/instalar.txt`.
 
 ## 4. Comprobar en el sitio
 

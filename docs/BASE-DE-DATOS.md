@@ -445,9 +445,14 @@ muestra de cada fila.
 antes de este campo), `pastoral_padre_id`, `slug` con `uq_pas_slug`, `nombre`, `descripcion_corta`,
 `descripcion` MEDIUMTEXT, `imagen`, `icono` (clase de Bootstrap Icons),
 `responsable_nombre`, `contacto_email`,
-`contacto_telefono`,
+`contacto_telefono`, `whatsapp_grupo`,
 `dia_reunion`, `hora_reunion`, `lugar_reunion`, `acepta_voluntarios`, `orden`, `activa`,
 `visible_en_menu`.
+
+`whatsapp_grupo` (`VARCHAR(255)`, NULL) es el enlace de invitación al grupo de WhatsApp de la
+pastoral. Es **interno**: con él cualquiera puede unirse, así que no se publica en el sitio;
+lo lee la página del enlace personal (`/mi`). El campo para capturarlo está todavía en la rama
+`whatsapp-check`. Migración: `docs/migraciones/2026-11-02-pastorales-grupo-whatsapp.sql`.
 
 Quién coordina **no** está en esta tabla: vive en
 [`pastoral_coordinadores`](#pastoral_coordinadores), una fila por persona, sin límite.
