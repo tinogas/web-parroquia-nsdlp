@@ -339,6 +339,11 @@ class PastoralController extends Controller
         }
 
         $slugPedido = $this->postStr('slug');
+        // Las pastorales con módulo propio conservan su slug fijado en config/app.php,
+        // aunque el formulario mande otro: cambiarlo las desconectaría de su módulo.
+        if ($existente && array_key_exists($existente['slug'], MODULO_POR_PASTORAL)) {
+            $slugPedido = '';
+        }
         $slug = $slugPedido !== ''
             ? Slug::unico($slugPedido, 'pastorales', $id ?: null)
             : ($existente ? $existente['slug'] : Slug::unico($nombre, 'pastorales'));

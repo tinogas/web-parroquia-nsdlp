@@ -117,8 +117,9 @@ ha trabajado un segundo bloque de cambios pedidos por la parroquia:
   Y MESC, Catequesis y Proclamadores salieron de la sección "Parroquia" del menú del panel
   a una propia, **"Pastorales"**, porque no administran la parroquia entera sino una
   pastoral concreta y van a ser varios. El nombre visible cambió en todo el panel, pero la
-  URL pública `/pastorales/liturgia` se conservó tal cual, porque ya está en uso y
-  renombrarla rompería enlaces. Y se cargaron al equipo pastoral las 26 personas de la
+  URL pública `/pastorales/liturgia` se conservó tal cual, porque ya estaba en uso
+  (después pasó a `/pastorales/proclamadores`, y la vieja redirige con 301; ver
+  `PASTORAL_SLUGS_ANTERIORES` en `config/app.php`). Y se cargaron al equipo pastoral las 26 personas de la
   lista que levantó la propia pastoral —22 fichas nuevas; de las cuatro que ya estaban
   ahí, tres sirven también en MESC y la cuarta es la coordinadora—, con sus cumpleaños, que
   el panel de inicio ya avisa.

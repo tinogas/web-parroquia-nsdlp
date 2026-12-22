@@ -8,7 +8,7 @@ require_once BASE_PATH . '/core/EnlacePersonalAcciones.php';
 
 /**
  * ProclamadoresController — Exclusivo de la pastoral "Proclamadores" (se
- * llamaba "Lectores"; el slug sigue siendo 'liturgia' —ver
+ * llamaba "Lectores" y luego "Liturgia"; su slug es 'proclamadores' —ver
  * PASTORAL_PROCLAMADORES en config/app.php—): ninguna acción muestra ni
  * acepta otra pastoral, igual que MESC y Catequesis. pastoralIdOFallar()
  * resuelve esa única pastoral y corta el flujo con un mensaje claro si

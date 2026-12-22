@@ -1063,8 +1063,8 @@ CREATE TABLE IF NOT EXISTS catequesis_periodo_catequistas (
 -- PROCLAMADORES — TURNOS Y CATÁLOGO
 -- ------------------------------------------------------------
 -- Módulo dedicado para la pastoral de Proclamadores (se llamó "Lectores" y
--- luego "Liturgia"; el slug sigue siendo 'liturgia' porque la URL pública ya
--- está en uso, ver la nota de PASTORAL_PROCLAMADORES en config/app.php).
+-- luego "Liturgia"; su slug es 'proclamadores' y la URL vieja /pastorales/liturgia
+-- redirige, ver PASTORAL_PROCLAMADORES y PASTORAL_SLUGS_ANTERIORES en config/app.php).
 -- Calcado de mesc_turnos/mesc_ministros/mesc_turno_ministros pero sin rutas
 -- ni visitas: quien proclama la Palabra lo hace en misa, no reparte comunión
 -- a domicilio. color_liturgico_id apunta al catálogo compartido

@@ -44,6 +44,26 @@ $puedeActivar = Auth::tieneAlcanceGlobal();
                         </div>
                     </div>
 
+                    <?php
+                    // Las pastorales con módulo propio (MESC, Catequesis, Proclamadores, Coros)
+                    // tienen su slug fijado en config/app.php: cambiarlo las desconecta de su módulo.
+                    $slugFijo = !$esNueva && array_key_exists($pastoral['slug'], MODULO_POR_PASTORAL);
+                    ?>
+                    <div class="mb-3">
+                        <label for="slug" class="form-label fw-semibold">Dirección (slug)</label>
+                        <div class="input-group">
+                            <span class="input-group-text small">/pastorales/</span>
+                            <input type="text" name="slug" id="slug" class="form-control"
+                                   value="<?= e($esNueva ? '' : (string) $pastoral['slug']) ?>" maxlength="120"
+                                   pattern="[a-z0-9\-]+" <?= $slugFijo ? 'readonly' : '' ?>>
+                        </div>
+                        <div class="form-text">
+                            <?= $slugFijo
+                                ? 'Esta dirección está fijada por el sistema y no se puede cambiar desde aquí.'
+                                : 'Solo letras minúsculas, números y guiones. Es la dirección pública de la pastoral: si cambia, los enlaces viejos dejan de funcionar.' ?>
+                        </div>
+                    </div>
+
                     <div class="mb-3">
                         <label for="centro_id" class="form-label fw-semibold">Sede o centro</label>
                         <select name="centro_id" id="centro_id" class="form-select">

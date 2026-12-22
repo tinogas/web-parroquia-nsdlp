@@ -29,6 +29,11 @@ class PastoralPublicoController extends ControllerPublico
         $pastoral = $slug !== '' ? $modelo->porSlugActiva($slug) : null;
 
         if (!$pastoral) {
+            // Dirección que cambió (ver PASTORAL_SLUGS_ANTERIORES): se manda a la nueva.
+            if ($slug !== '' && isset(PASTORAL_SLUGS_ANTERIORES[$slug])) {
+                header('Location: ' . url_publica('pastorales', ['slug' => PASTORAL_SLUGS_ANTERIORES[$slug]]), true, 301);
+                return;
+            }
             $this->noEncontrado();
             return;
         }

@@ -201,18 +201,26 @@ define('TELEFONO_FORMATO', 'Diez dígitos, como 662 220 7214. Si es de otro paí
  * con esto si dibuja el enlace: tener el permiso `mesc.*` no basta —lo llevan
  * todos los coordinadores—, hay que administrar esa pastoral en concreto.
  *
- * PASTORAL_PROCLAMADORES: esta pastoral ya se llamó "Lectores" (slug
- * 'lectores'), luego "Liturgia" —y con ese renombre el slug pasó a
- * 'liturgia'—, y hoy se llama "Proclamadores". El slug se quedó en
- * 'liturgia' a propósito: la URL pública /pastorales/liturgia ya está en
- * uso, y cambiarla la rompería. De ahí que este valor no se parezca al
- * nombre de la constante; lo que no se puede es cambiar uno sin el otro,
- * porque ProclamadoresModel::pastoralId() busca por slug, no por nombre.
+ * PASTORAL_PROCLAMADORES: esta pastoral se llamó "Lectores" (slug
+ * 'lectores') y luego "Liturgia" (slug 'liturgia'); hoy se llama
+ * "Proclamadores" y su slug es 'proclamadores'. ProclamadoresModel::pastoralId()
+ * busca por esta constante, así que el slug de la base de datos y el valor de
+ * aquí deben cambiar juntos: si uno cambia sin el otro, el módulo deja de
+ * encontrar su pastoral. La URL vieja /pastorales/liturgia redirige a la nueva
+ * (ver PASTORAL_SLUGS_ANTERIORES).
  */
 define('PASTORAL_MESC',          'ministro-extraordinario-de-la-sagrada-comunion');
 define('PASTORAL_CATEQUESIS',    'catecismo');
-define('PASTORAL_PROCLAMADORES', 'liturgia');
+define('PASTORAL_PROCLAMADORES', 'proclamadores');
 define('PASTORAL_COROS',         'coros');
+
+/**
+ * Slugs que cambiaron: el viejo apunta al nuevo. El sitio público redirige con
+ * 301 las direcciones viejas para que los enlaces guardados sigan funcionando.
+ */
+define('PASTORAL_SLUGS_ANTERIORES', [
+    'liturgia' => 'proclamadores',
+]);
 
 /**
  * El reverso del mapa de arriba: slug de pastoral → módulo dedicado.
