@@ -9,4 +9,4 @@ Allow: /
 
 # El mapa del sitio se genera desde la base de datos (etapa 10).
 # Al desplegar, sustituir por el dominio real.
-Sitemap: https://ejemplo.com/sitemap.xml
+Sitemap: https://www.pnspazhmo.org/sitemap.xml
