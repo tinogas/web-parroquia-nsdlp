@@ -1,10 +1,14 @@
 # Credenciales de la base de datos (cada entorno tiene las suyas)
 config/database.php
 
+# Ajustes propios de cada máquina (APP_DEBUG, URLS_AMIGABLES)
+config/entorno.php
+
 # setup.php SÍ se versiona: la instalación empieza clonando el repositorio, así
-# que el instalador tiene que venir dentro. Lo que no debe pasar es que se quede
-# en el servidor después de usarlo; eso está advertido en el README, en el
-# propio archivo y en docs/DESPLIEGUE.md.
+# que el instalador tiene que venir dentro, y vuelve al servidor con cada
+# publicación. Por eso está apagado de fábrica: solo funciona mientras exista
+# este archivo, que se crea a mano y no se versiona.
+config/instalar.txt
 
 # Archivos subidos desde el panel (conservar carpetas, ignorar contenido)
 uploads/*

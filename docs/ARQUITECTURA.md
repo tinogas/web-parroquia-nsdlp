@@ -122,8 +122,8 @@ Dos reglas de uso:
 - **Los formularios POST siempre apuntan a la URL canónica con query string**, nunca a la
   legible. Se construye con `url_post()`. Evita ambigüedades de reescritura y problemas al
   volver con `redirectBack()`.
-- **La constante `URLS_AMIGABLES` en `config/app.php` es el interruptor.** Si el hosting
-  no coopera con `mod_rewrite`, se pone en `false` y los helpers emiten query strings. Sin
+- **La constante `URLS_AMIGABLES` es el interruptor.** Si el hosting no coopera con
+  `mod_rewrite`, se pone en `false` en `config/entorno.php` y los helpers emiten query strings. Sin
   esa indirección desde el primer día, migrar significaría reescribir cada vista.
 
 Las direcciones se construyen siempre con los helpers de `core/helpers.php`:
@@ -137,6 +137,24 @@ producción. Olvidar ese cambio al desplegar rompe todos los enlaces a la vez, a
 `config/app.php` lo calcula a partir de `dirname($_SERVER['SCRIPT_NAME'])`, que es
 precisamente lo que cambia entre un entorno y otro. Se puede fijar a mano sustituyendo el
 bloque por un `define()` si algún hosting se comportara de forma extraña.
+
+### Lo que cambia de una máquina a otra no se versiona
+
+El sitio se publica desde `main`, así que un archivo versionado que se corrija en el servidor
+vuelve a su estado anterior en la siguiente publicación. Por eso nada versionado depende del
+entorno:
+
+- **`config/entorno.php`** (opcional, fuera de git) puede fijar `APP_DEBUG` y
+  `URLS_AMIGABLES` antes que `config/app.php`. Sin él valen los valores de producción: un
+  olvido deja errores ocultos en desarrollo, no errores a la vista en el sitio publicado.
+  `APP_DEBUG` se enciende solo bajo `cli` y `cli-server`, que nunca son producción. No se
+  deduce de `HTTP_HOST` porque ese dato lo manda el visitante.
+- **`.htaccess` no lleva `RewriteBase`**: Apache deduce la carpeta. Probado en la raíz de un
+  dominio, en una subcarpeta y detrás de un `Alias`.
+- **`setup.php` está apagado de fábrica.** Tiene que venir en el repositorio, porque la
+  instalación empieza clonándolo, y borrarlo del servidor solo dura hasta la siguiente
+  publicación. Lo enciende `config/instalar.txt`, que se crea a mano, no se versiona y el
+  propio instalador borra al terminar. Apagado responde 403 sin tocar la base.
 
 ### Para desarrollar sin Apache
 
@@ -2742,9 +2760,8 @@ suficiente red antes de esta operación, acotada además a solo administrador.
 `RespaldoController`), la tabla (`respaldos_log`), las claves de permiso (`respaldos.*`) y
 el texto de la interfaz sí lo respetan. La carpeta se crea sola en el primer respaldo
 (`mkdir` recursivo) y está bloqueada por HTTP en `.htaccess`, igual que `config/`, `core/`,
-`modules/`, `shared/` y `docs/`. Esa misma regla del `.htaccess` nombra además `cli/`, que se
-eliminó con el formulario de solicitud de sacramentos y ya no existe, y no nombra
-`herramientas/`, que sí (ver "Carga de la agenda parroquial 2026").
+`modules/`, `shared/`, `docs/` y `herramientas/`. Esa misma regla del `.htaccess` nombra
+además `cli/`, que se eliminó con el formulario de solicitud de sacramentos y ya no existe.
 
 **`respaldos.*` es exclusivo de administrador**, igual que `usuarios.*` y `auditoria.*`:
 sin entradas propias en la matriz de `config/app.php` para los demás roles, llega solo por
@@ -2886,12 +2903,8 @@ fechas que se contradicen entró sin fecha para que alguien lo confirme. Entraro
 nuevas; las otras cuatro personas ya estaban en el equipo —tres sirviendo también en MESC, y
 la coordinadora— y solo se les completó lo que faltaba.
 
-**Pendiente conocido:** la lista de carpetas que el `.htaccess` bloquea por HTTP
-(`^(config|core|modules|shared|docs|cli|backups)/`) sigue nombrando `cli/`, que ya no existe,
-y **no incluye `herramientas/`**. Hoy nada es explotable —el importador rechaza cualquier
-invocación que no venga de la línea de órdenes, y el `.py` se serviría como texto—, pero es
-defensa en profundidad que falta, y `herramientas/` tampoco está en la lista de exclusiones
-del paquete de despliegue de [`DESPLIEGUE.md`](DESPLIEGUE.md).
+`herramientas/` no se sube al servidor (paso 3 de [`DESPLIEGUE.md`](DESPLIEGUE.md)) y, por si
+llegara, el `.htaccess` la bloquea por HTTP.
 
 ## SEO
 

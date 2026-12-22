@@ -7,6 +7,14 @@ define('APP_NAME',   'Parroquia Nuestra Señora de la Paz');
 define('APP_CORTO',  'Parroquia N. S. de la Paz');
 define('APP_VERSION', '0.1.5');
 
+// Lo que cambia de una máquina a otra vive en config/entorno.php, que no se
+// versiona: este archivo llega igual a todas partes, y lo que se le corrigiera
+// en el servidor se perdería en la siguiente publicación. Es opcional; sin él
+// valen los valores de producción. Ver config/entorno.example.php
+if (is_file(__DIR__ . '/entorno.php')) {
+    require_once __DIR__ . '/entorno.php';
+}
+
 // Subcarpeta donde vive el sitio: '/WebParroquia' en XAMPP, '' en la raíz de un
 // dominio. Se deduce de dónde está index.php, que es lo que cambia entre un
 // entorno y otro; así no hay que acordarse de editarla al desplegar, que es de
@@ -20,10 +28,10 @@ unset($directorioBase);
 
 // URLs amigables (/pastorales/coro en vez de ?area=publico&modulo=pastorales…).
 // Requiere mod_rewrite y el .htaccess incluido. Si el hosting no lo soporta,
-// poner en false: los helpers url_publica()/url_admin() emiten query strings y
-// el sitio funciona igual. Ninguna vista construye URLs a mano precisamente
-// para que este interruptor baste.
-define('URLS_AMIGABLES', true);
+// ponerla en false en config/entorno.php: los helpers url_publica()/url_admin()
+// emiten query strings y el sitio funciona igual. Ninguna vista construye URLs a
+// mano precisamente para que este interruptor baste.
+defined('URLS_AMIGABLES') || define('URLS_AMIGABLES', true);
 
 // Segmento de URL distinto al nombre interno del módulo, cuando conviene que
 // la dirección sea más legible. Clave = módulo interno, valor = segmento.
@@ -34,8 +42,11 @@ define('ALIAS_URL', [
 // Zona horaria
 date_default_timezone_set('America/Hermosillo');
 
-// Mostrar errores solo en desarrollo
-define('APP_DEBUG', true);           // En producción: false
+// Mostrar errores solo en desarrollo. Apagado mientras nadie diga lo contrario,
+// para que un servidor recién publicado no enseñe rutas ni consultas. Se enciende
+// solo en la línea de órdenes (herramientas/) y con `php -S`, que nunca son
+// producción; en XAMPP se enciende en config/entorno.php.
+defined('APP_DEBUG') || define('APP_DEBUG', in_array(PHP_SAPI, ['cli', 'cli-server'], true));
 
 if (APP_DEBUG) {
     ini_set('display_errors', 1);

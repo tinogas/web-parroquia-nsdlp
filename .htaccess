@@ -2,19 +2,32 @@
 # Parroquia Nuestra Señora de la Paz — Configuración Apache
 # ============================================================
 #
-# AL DESPLEGAR EN CPANEL: cambiar RewriteBase a /
-# Ver docs/DESPLIEGUE.md
+# El mismo archivo sirve en XAMPP y en cPanel: no hay nada que ajustar a mano al
+# desplegar. Ver docs/DESPLIEGUE.md
 
 Options -Indexes
 Options -ExecCGI
 
 DirectoryIndex index.php
 
+# Sin RewriteBase, a propósito: Apache deduce la carpeta de dónde está este
+# archivo, así que las reglas valen igual en /WebParroquia/ y en la raíz de un
+# dominio. Escribirla obligaría a corregirla en el servidor después de cada
+# publicación desde el repositorio.
 RewriteEngine On
-RewriteBase /WebParroquia/
 
 # ---- Carpetas de código: nunca accesibles por HTTP ----
-RewriteRule ^(config|core|modules|shared|docs|cli|backups)/ - [F,L]
+# herramientas/ y node_modules/ no deberían subirse; se bloquean por si llegan.
+RewriteRule ^(config|core|modules|shared|docs|cli|backups|herramientas|node_modules)(/|$) - [F,L,NC]
+
+# ---- Todo lo que empieza con punto (.git, .env, .gitignore…) ----
+# Salvo .well-known, que es por donde se valida el certificado SSL.
+RewriteRule (^|/)\.(?!well-known(/|$)) - [F,L]
+
+# ---- Archivos sueltos de la raíz que no son del sitio ----
+# router.php es del servidor de desarrollo; error_log es donde el PHP de cPanel
+# suele anotar los errores, en la misma carpeta y sin extensión.
+RewriteRule ^(router\.php|error_log)$ - [F,L,NC]
 
 # ---- Lo que existe en disco se sirve tal cual (assets, uploads) ----
 RewriteCond %{REQUEST_FILENAME} -f [OR]
