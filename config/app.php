@@ -15,6 +15,12 @@ if (is_file(__DIR__ . '/entorno.php')) {
     require_once __DIR__ . '/entorno.php';
 }
 
+// Carpeta donde se guardan los respaldos de la base. Por defecto, backups/ dentro
+// del proyecto (XAMPP). En el servidor conviene ponerla FUERA de public_html, para
+// que el .sql no se pueda descargar desde internet: en config/entorno.php, así:
+//     define('RESPALDOS_DIR', '/home/USUARIO/respaldos_parroquia');
+defined('RESPALDOS_DIR') || define('RESPALDOS_DIR', BASE_PATH . '/backups');
+
 // Subcarpeta donde vive el sitio: '/WebParroquia' en XAMPP, '' en la raíz de un
 // dominio. Se deduce de dónde está index.php, que es lo que cambia entre un
 // entorno y otro; así no hay que acordarse de editarla al desplegar, que es de

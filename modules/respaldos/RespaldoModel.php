@@ -352,6 +352,6 @@ class RespaldoModel extends Model
 
     private function dirAbs(): string
     {
-        return rtrim(BASE_PATH, '/\\') . '/' . self::DIR_REL . '/';
+        return rtrim(RESPALDOS_DIR, '/\\') . '/';
     }
 }

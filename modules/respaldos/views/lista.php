@@ -69,7 +69,7 @@ $formatoTamano = function (?int $bytes): string {
                 <?php
                 $esRespaldo = $respaldo['tipo'] === 'respaldo';
                 $existe     = $respaldo['estado'] === 'completado'
-                    && is_file(BASE_PATH . '/backups/' . $respaldo['archivo']);
+                    && is_file(RESPALDOS_DIR . '/' . $respaldo['archivo']);
                 ?>
                 <tr>
                     <td class="small text-nowrap"><?= e(fecha_con_dia($respaldo['created_at'])) ?></td>
@@ -126,7 +126,7 @@ $formatoTamano = function (?int $bytes): string {
 
 <?php foreach ($respaldos as $respaldo): ?>
     <?php $esRespaldo = $respaldo['tipo'] === 'respaldo'; ?>
-    <?php $existe = $respaldo['estado'] === 'completado' && is_file(BASE_PATH . '/backups/' . $respaldo['archivo']); ?>
+    <?php $existe = $respaldo['estado'] === 'completado' && is_file(RESPALDOS_DIR . '/' . $respaldo['archivo']); ?>
 
     <?php if ($esRespaldo && $existe && Auth::tienePermiso('respaldos.restaurar')): ?>
     <div class="modal fade" id="restaurar<?= (int) $respaldo['id'] ?>" tabindex="-1" aria-hidden="true">
