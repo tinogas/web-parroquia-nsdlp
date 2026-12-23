@@ -1,6 +1,7 @@
 <?php
 require_once BASE_PATH . '/core/Controller.php';
 require_once BASE_PATH . '/modules/mesc/MescModel.php';
+require_once BASE_PATH . '/modules/mesc/ImportadorTurnos.php';
 require_once BASE_PATH . '/modules/personas/PersonaModel.php';
 require_once BASE_PATH . '/core/CambiosTurnoAcciones.php';
 require_once BASE_PATH . '/core/EnlacePersonalAcciones.php';
@@ -700,6 +701,123 @@ class MescController extends Controller
         }
 
         $this->redirect(url_admin('mesc', 'turnos'));
+    }
+
+    // ── Importar turnos desde CSV ────────────────────────────────────────
+    // Dos pasos: el archivo se revisa primero (nada se guarda) y solo al confirmar
+    // se escriben los turnos nuevos. Lo revisado queda en la sesión y se usa una vez.
+
+    public function turnosImportar(): void
+    {
+        $this->requirePermiso('mesc.crear');
+
+        $pastoralId = $this->pastoralIdOFallar();
+        if ($pastoralId === null) {
+            return;
+        }
+
+        $resultado = null;
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $this->validarCsrf();
+            $contenido = $this->leerCsvImportar();
+            if ($contenido !== null) {
+                $resultado = ImportadorTurnos::analizar(
+                    $contenido,
+                    $this->modelo->ministrosActivos($pastoralId),
+                    $this->modelo->clavesDeTurnos($pastoralId)
+                );
+                // Solo se guarda para confirmar si el archivo entero es válido.
+                if ($resultado['error_archivo'] === null && $resultado['errores'] === 0 && $resultado['nuevos'] > 0) {
+                    Session::set('mesc_importar', ['pastoral_id' => $pastoralId, 'filas' => $resultado['filas']]);
+                } else {
+                    Session::delete('mesc_importar');
+                }
+            }
+        }
+
+        $this->render('mesc/turnos_importar', [
+            'titulo'     => 'Importar turnos',
+            'resultado'  => $resultado,
+            'pastoralId' => $pastoralId,
+        ]);
+    }
+
+    public function turnosImportarConfirmar(): void
+    {
+        $this->requirePermiso('mesc.crear');
+
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            $this->redirect(url_admin('mesc', 'turnos_importar'));
+            return;
+        }
+        $this->validarCsrf();
+
+        $pastoralId = $this->pastoralIdOFallar();
+        if ($pastoralId === null) {
+            return;
+        }
+
+        $revisado = Session::get('mesc_importar');
+        Session::delete('mesc_importar');
+        if (!is_array($revisado) || ($revisado['pastoral_id'] ?? null) !== $pastoralId) {
+            Session::flash('error', 'No hay un archivo revisado para guardar. Súbelo de nuevo.');
+            $this->redirect(url_admin('mesc', 'turnos_importar'));
+            return;
+        }
+
+        // Se vuelve a mirar el calendario: si alguien capturó un turno mientras tanto, no se duplica.
+        $ocupadas = array_flip($this->modelo->clavesDeTurnos($pastoralId));
+        $usuarioId = (int) Auth::usuario()['id'];
+        $creados = 0;
+        $omitidos = 0;
+        $primera = null;
+
+        foreach ($revisado['filas'] as $fila) {
+            if ($fila['estado'] !== 'nuevo') {
+                continue;
+            }
+            $clave = rtrim($fila['fecha'] . ' ' . ($fila['hora'] !== null ? substr($fila['hora'], 0, 5) : ''));
+            if (isset($ocupadas[$clave])) {
+                $omitidos++;
+                continue;
+            }
+            $this->modelo->crearTurno([
+                'pastoral_id'        => $pastoralId,
+                'fecha'              => $fila['fecha'],
+                'hora'               => $fila['hora'],
+                'descripcion'        => $fila['descripcion'],
+                'color_liturgico_id' => null,
+            ], $fila['ministro_ids'], $usuarioId);
+            $ocupadas[$clave] = true;
+            $creados++;
+            $primera ??= $fila['fecha'];
+        }
+
+        $this->auditoria('importar', 'mesc_turnos', 0, "{$creados} turnos desde CSV");
+        Session::flash('success', "Se registraron {$creados} turnos. Se omitieron {$omitidos} que ya estaban.");
+
+        $fecha = $primera ?? date('Y-m-d');
+        $this->redirect(url_admin('mesc', 'turnos', ['anio' => (int) substr($fecha, 0, 4), 'mes' => (int) substr($fecha, 5, 2)]));
+    }
+
+    /** Lee el CSV subido. Devuelve null y avisa si el archivo no sirve. */
+    private function leerCsvImportar(): ?string
+    {
+        $archivo = $_FILES['archivo'] ?? null;
+        if (!is_array($archivo) || ($archivo['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
+            Session::flash('error', 'Elige un archivo CSV.');
+            return null;
+        }
+        if (($archivo['size'] ?? 0) > ImportadorTurnos::TAMANO_MAXIMO) {
+            Session::flash('error', 'El archivo es demasiado grande.');
+            return null;
+        }
+        if (!in_array(strtolower(pathinfo((string) $archivo['name'], PATHINFO_EXTENSION)), ['csv', 'txt'], true)) {
+            Session::flash('error', 'El archivo debe ser .csv.');
+            return null;
+        }
+        $contenido = file_get_contents($archivo['tmp_name']);
+        return $contenido === false ? null : $contenido;
     }
 
     // ── Colores litúrgicos ───────────────────────────────────────────────
