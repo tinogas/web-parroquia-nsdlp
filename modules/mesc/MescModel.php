@@ -326,6 +326,19 @@ class MescModel extends Model
         return $this->fetchOne('SELECT * FROM mesc_turnos WHERE id = :id', [':id' => $id]);
     }
 
+    /** Claves «AAAA-MM-DD HH:MM» (o «AAAA-MM-DD» sin hora) de los turnos de la pastoral. Para no duplicar al importar. */
+    public function clavesDeTurnos(int $pastoralId): array
+    {
+        $filas = $this->fetchAll(
+            'SELECT fecha, hora FROM mesc_turnos WHERE pastoral_id = :id',
+            [':id' => $pastoralId]
+        );
+        return array_map(
+            static fn (array $f): string => rtrim($f['fecha'] . ' ' . ($f['hora'] ? substr($f['hora'], 0, 5) : '')),
+            $filas
+        );
+    }
+
     public function ministrosDeTurno(int $turnoId): array
     {
         return $this->fetchAll(

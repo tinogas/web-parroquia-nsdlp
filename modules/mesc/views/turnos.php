@@ -32,6 +32,9 @@ if (!function_exists('mesc_texto_legible')) {
             <i class="bi bi-palette me-1"></i>Colores litúrgicos
         </a>
         <?php if (Auth::tienePermiso('mesc.crear')): ?>
+        <a href="<?= e(url_admin('mesc', 'turnos_importar')) ?>" class="btn btn-outline-secondary">
+            <i class="bi bi-filetype-csv me-1"></i>Importar CSV
+        </a>
         <a href="<?= e(url_admin('mesc', 'turno_nuevo')) ?>" class="btn btn-primary">
             <i class="bi bi-plus-lg me-1"></i>Nuevo turno
         </a>
