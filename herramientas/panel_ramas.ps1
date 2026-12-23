@@ -25,6 +25,9 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+# git escribe en UTF-8; sin esto PowerShell 5.1 lo lee con la página de códigos
+# de la consola y los acentos y las comillas «» salen rotos en el panel.
+try { [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false) } catch {}
 $repo = Split-Path -Parent $PSScriptRoot
 $publicar = Join-Path $PSScriptRoot 'publicar_rama.ps1'
 $prefijo = "http://127.0.0.1:$Puerto/"
@@ -196,7 +199,9 @@ function Enviar {
 }
 
 function Get-Ramas {
-    & git fetch --quiet origin
+    # Sin mantenimiento automático: si git no puede borrar un pack pregunta (y/n)
+    # en la ventana y el panel se queda sin mostrar las ramas.
+    & git -c maintenance.auto=false -c gc.auto=0 fetch --quiet origin
     $actual = (& git branch --show-current)
     $limpio = @(& git status --porcelain).Count -eq 0
     $lineas = @(& git for-each-ref --format='%(refname)|%(committerdate:short)|%(subject)' refs/heads refs/remotes/origin)

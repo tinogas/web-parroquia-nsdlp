@@ -45,7 +45,7 @@ $ErrorActionPreference = 'Stop'
 
 function Invoke-Git {
     param([Parameter(ValueFromRemainingArguments = $true)][string[]]$GitArgs)
-    & git @GitArgs
+    & git -c maintenance.auto=false -c gc.auto=0 @GitArgs
     if ($LASTEXITCODE -ne 0) {
         throw "git $($GitArgs -join ' ') falló (código $LASTEXITCODE)."
     }
