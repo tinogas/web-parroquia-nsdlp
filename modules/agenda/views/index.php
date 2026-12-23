@@ -13,7 +13,7 @@ require BASE_PATH . '/shared/views/parciales/encabezado_reporte.php';
     <div>
         <h1 class="h4 fw-bold mb-1">Agenda</h1>
         <p class="text-muted mb-0 small">
-            Eventos y cursos de todas las pastorales y todas las sedes. Cada quien edita lo suyo; aquí se ve todo.
+            Eventos y cursos de todas las pastorales y la sede y centros. Cada quien edita lo suyo; aquí se ve todo.
         </p>
     </div>
     <div class="d-flex gap-2">
@@ -62,7 +62,7 @@ require BASE_PATH . '/shared/views/parciales/encabezado_reporte.php';
         <label for="centro" class="form-label small fw-semibold mb-1">Sede</label>
         <select name="centro" id="centro" class="form-select form-select-sm"
                 onchange="this.form.submit()">
-            <option value="">Todas las sedes</option>
+            <option value="">Todas</option>
             <?php foreach ($centros as $unCentro): ?>
             <option value="<?= (int) $unCentro['id'] ?>"
                     <?= $filtroCentro === (string) $unCentro['id'] ? 'selected' : '' ?>>

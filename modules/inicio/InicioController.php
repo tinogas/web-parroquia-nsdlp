@@ -244,16 +244,27 @@ class InicioController extends ControllerPublico
      */
     private function heroEditorial(array $bloques, array $centros, array $cortos, array $proximasMisas, array $avisosPortada): string
     {
-        $numeros = [1 => 'una', 2 => 'dos', 3 => 'tres', 4 => 'cuatro', 5 => 'cinco', 6 => 'seis'];
-        $nombres = array_map(static fn (array $c): string => $cortos[(int) $c['id']], $centros);
-        $ultimo  = array_pop($nombres);
-        $sedes   = $nombres ? implode(', ', $nombres) . ' y ' . $ultimo : (string) $ultimo;
+        // La sede parroquial se nombra como la parroquia y lo demás como sus
+        // centros, según el «tipo» de cada uno.
+        $sedes = $filiales = [];
+        foreach ($centros as $c) {
+            if ($c['tipo'] === 'sede') {
+                $sedes[] = $cortos[(int) $c['id']];
+            } else {
+                $filiales[] = $cortos[(int) $c['id']];
+            }
+        }
+        $enLista = static function (array $nombres): string {
+            $ultimo = array_pop($nombres);
+            return $nombres ? implode(', ', $nombres) . ' y ' . $ultimo : (string) $ultimo;
+        };
 
         // La parroquia pertenece a la Arquidiócesis de Hermosillo; no hay un
         // campo de configuración para la arquidiócesis, solo para el decanato.
         $lema = implode(' · ', array_filter([rtrim(Config::get('parroquia_diocesis'), '. '), 'Arquidiócesis de Hermosillo'])) . '.';
-        if (count($centros) > 1) {
-            $lema .= ' Una parroquia, ' . ($numeros[count($centros)] ?? count($centros)) . ' sedes: ' . $sedes . '.';
+        if ($sedes && $filiales) {
+            $lema .= ' Una parroquia: ' . $enLista($sedes) . ' y ' . count($filiales)
+                   . (count($filiales) === 1 ? ' Centro: ' : ' Centros: ') . $enLista($filiales) . '.';
         }
 
         $presentacion = $bloques['inicio_intro']['contenido'] ?? '';

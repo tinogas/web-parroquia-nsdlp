@@ -45,8 +45,8 @@ sencillamente no aparece, sin dejar hueco. De arriba abajo:
 **La cabecera.** Una ilustración del templo al atardecer, con el Cerro de la
 Campana al fondo. Debajo, a todo lo ancho y en letra grande, el lema *Una
 comunidad en camino hacia la santidad*, y bajo él dos columnas: a la izquierda
-el decanato, la arquidiócesis y las sedes de la parroquia («Una parroquia, tres
-sedes: Villa Bonita, San Pío y Jesús el Señor»); en medio una presentación
+el decanato, la arquidiócesis y los centros de la parroquia («Una parroquia: Villa Bonita y 2
+Centros: San Pío y Jesús el Señor»); en medio una presentación
 breve y dos botones, **Ver horarios de misa** y **Requisitos de sacramentos**,
 que bajan a esas franjas de la misma portada; y a la derecha el recuadro de
 **Avisos**.
@@ -216,7 +216,7 @@ Cada día tiene tres columnas: **Misas**, **Confesiones** y **Oración y grupos*
 (rosarios, adoración, catequesis…). Cada renglón dice la hora, qué es —«Santa Misa», «Misa para
 niños»— y en qué sede, con la hora de término si se capturó.
 
-Arriba a la derecha están las **fichas de sede** —*Todas las sedes*, *Villa
+Arriba a la derecha están las **fichas de sede** —*Todos*, *Villa
 Bonita*, *San Pío*, *Jesús el Señor*— para quedarse con una sola sin recargar
 la página. Si en esa sede no hay nada ese día, la columna lo dice: «Sin
 confesiones este día en esta sede».

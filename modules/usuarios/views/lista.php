@@ -101,7 +101,7 @@
                         <?php /* Sin sedes marcadas administra su pastoral en toda la parroquia. */ ?>
                         <div class="text-body-tertiary">
                             <i class="bi bi-geo-alt me-1"></i>
-                            <?= $usuario['centros_nombres'] ? e($usuario['centros_nombres']) : 'Todas las sedes' ?>
+                            <?= $usuario['centros_nombres'] ? e($usuario['centros_nombres']) : 'Todas' ?>
                         </div>
                         <?php endif; ?>
                     </td>

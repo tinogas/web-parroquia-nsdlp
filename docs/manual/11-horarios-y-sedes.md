@@ -24,7 +24,7 @@ posada— no es un horario, es un evento (capítulo 6).
 - **Sede o centro.** En cuál de los templos. Es lo que hace funcionar las
   fichas de sede —*Villa Bonita*, *San Pío*, *Jesús el Señor*— de la portada y
   de la página de horarios. Un horario sin sede sale con su **Lugar**, o como
-  «En las comunidades», y solo con la ficha *Todas las sedes*.
+  «En las comunidades», y solo con la ficha *Todos*.
 - **Hora** y **Hora de término.** La segunda es opcional; se usa para lo que
   dura un rato, como la adoración o la oficina.
 - **Lugar** y **Nota**, los dos en texto libre: «capilla del Santísimo»,

@@ -507,7 +507,7 @@ $vinculada = !$esNuevo && $cuenta['persona_id'] !== null;
                 <div class="mb-2">
                     <label class="form-label small fw-semibold">Sede</label>
                     <select name="centro_id" id="perfilCentro" class="form-select form-select-sm">
-                        <option value="">Todas las sedes</option>
+                        <option value="">Todas</option>
                         <?php foreach ($centros as $unCentro): ?>
                         <option value="<?= (int) $unCentro['id'] ?>"><?= e($unCentro['nombre']) ?></option>
                         <?php endforeach; ?>

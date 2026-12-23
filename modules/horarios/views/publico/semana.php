@@ -52,7 +52,7 @@ $queEs = static function (array $h): string {
     <?php if (count($centros) > 1): ?>
     <div class="fichas-sede solo-con-js" role="group" aria-label="Filtrar por sede" data-filtro-sedes>
         <button type="button" class="ficha-sede <?= $sedeInicial === null ? 'activa' : '' ?>" data-sede="todas"
-                aria-pressed="<?= $sedeInicial === null ? 'true' : 'false' ?>">Todas las sedes</button>
+                aria-pressed="<?= $sedeInicial === null ? 'true' : 'false' ?>">Todos</button>
         <?php foreach ($centros as $centro): ?>
         <?php $elegida = $sedeInicial === (int) $centro['id']; ?>
         <button type="button" class="ficha-sede <?= $elegida ? 'activa' : '' ?>" data-sede="<?= (int) $centro['id'] ?>"

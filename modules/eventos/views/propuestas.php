@@ -105,7 +105,7 @@ $fila = static function (?array $pastoral, string $nombre, int $nivel, bool $esC
         <div class="col-auto">
             <label for="centro" class="form-label small fw-semibold mb-1">Sede</label>
             <select name="centro" id="centro" class="form-select form-select-sm" onchange="this.form.submit()">
-                <option value="">Todas las sedes</option>
+                <option value="">Todas</option>
                 <?php foreach ($centros as $unCentro): ?>
                 <option value="<?= (int) $unCentro['id'] ?>" <?= $filtroCentro === (string) $unCentro['id'] ? 'selected' : '' ?>>
                     <?= e($unCentro['nombre']) ?>
