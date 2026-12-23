@@ -1,6 +1,7 @@
 # Despliegue desde cPanel (Git™ Version Control → Deploy HEAD Commit).
-# El repositorio ya vive dentro de public_html, así que no hay nada que copiar:
-# este archivo solo confirma el despliegue y no toca config/, uploads/ ni .htaccess.
+# El repositorio ya vive dentro de public_html, así que no hay nada que copiar.
+# La tarea no hace nada sobre los archivos: no toca config/, uploads/ ni .htaccess.
 deployment:
   tasks:
-    - 'echo "Despliegue: $(git rev-parse --short HEAD) listo en public_html"'
+    - export DEPLOYPATH=$HOME/public_html/
+    - /bin/true
