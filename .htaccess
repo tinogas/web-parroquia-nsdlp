@@ -16,6 +16,13 @@ DirectoryIndex index.php
 # publicación desde el repositorio.
 RewriteEngine On
 
+# ---- Forzar HTTPS (cPanel no lo deja activar con www y el dominio sin www en la misma carpeta) ----
+# No aplica en localhost (XAMPP) ni a .well-known, que AutoSSL usa por HTTP para renovar el certificado.
+RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)
+RewriteCond %{REQUEST_URI} !\.well-known/
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
 # ---- Carpetas de código: nunca accesibles por HTTP ----
 # herramientas/ y node_modules/ no deberían subirse; se bloquean por si llegan.
 RewriteRule ^(config|core|modules|shared|docs|cli|backups|herramientas|node_modules)(/|$) - [F,L,NC]
