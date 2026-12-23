@@ -3,4 +3,4 @@
 # este archivo solo confirma el despliegue y no toca config/, uploads/ ni .htaccess.
 deployment:
   tasks:
-    - echo "Despliegue: $(git rev-parse --short HEAD) listo en public_html"
+    - 'echo "Despliegue: $(git rev-parse --short HEAD) listo en public_html"'
