@@ -53,6 +53,11 @@ button:disabled { opacity: .5; cursor: default; }
 <h1>Ramas con cambios que main no tiene</h1>
 <p>Rama actual: <strong id="actual">...</strong></p>
 <p class="aviso" id="aviso"></p>
+<div id="subir" hidden style="background:#fff8e6;border:1px solid #e8c770;border-radius:6px;padding:.8rem 1rem;margin-bottom:1rem;">
+  <p style="margin:0 0 .4rem 0;"><strong id="subirTexto"></strong></p>
+  <pre id="subirLista" style="margin:0 0 .6rem 0;font-size:.85rem;white-space:pre-wrap;"></pre>
+  <button id="subirBoton">Subir main a GitHub</button>
+</div>
 <p id="estado">Cargando ramas...</p>
 <table id="tabla" hidden>
   <thead><tr><th>Rama</th><th>Commits</th><th>Último cambio</th><th>Dónde está</th><th>Acciones</th></tr></thead>
@@ -88,6 +93,17 @@ async function cargar() {
     document.getElementById('actual').textContent = d.actual || '(ninguna)';
     aviso.textContent = d.limpio ? '' : 'Hay cambios sin confirmar en el proyecto. Guárdalos o haz commit antes de unir una rama.';
     cuerpo.textContent = '';
+    const caja = document.getElementById('subir');
+    if (d.mainSinSubir.length > 0) {
+      caja.hidden = false;
+      document.getElementById('subirTexto').textContent = 'main tiene ' + d.mainSinSubir.length + ' commit(s) que GitHub todavía no tiene:';
+      document.getElementById('subirLista').textContent = d.mainSinSubir.join('\n');
+      const b = document.getElementById('subirBoton');
+      b.disabled = false;
+      b.onclick = subirMain;
+    } else {
+      caja.hidden = true;
+    }
     if (d.ramas.length === 0) {
       estado.textContent = 'No hay ramas con cambios pendientes de unir a main.';
       tabla.hidden = true;
@@ -135,6 +151,25 @@ async function ejecutar(nombre, subir) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ rama: nombre, subir: subir })
+    });
+    const d = await r.json();
+    salida.textContent = (d.ok ? 'Listo.\n\n' : 'No se completó.\n\n') + d.texto;
+  } catch (e) {
+    salida.textContent = 'Error: ' + e.message;
+  }
+  await cargar();
+}
+
+async function subirMain() {
+  if (!confirm('¿Subir main a GitHub? Queda publicado en el repositorio.')) return;
+  document.querySelectorAll('button').forEach(b => b.disabled = true);
+  salida.style.display = 'block';
+  salida.textContent = 'Subiendo main...';
+  try {
+    const r = await fetch('/api/subir-main', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: '{}'
     });
     const d = await r.json();
     salida.textContent = (d.ok ? 'Listo.\n\n' : 'No se completó.\n\n') + d.texto;
@@ -204,7 +239,17 @@ function Get-Ramas {
         }
     }
     $ordenadas = @($ramas | Sort-Object -Property fecha -Descending)
-    return [pscustomobject]@{ actual = $actual; limpio = $limpio; ramas = $ordenadas }
+    # Commits que main tiene y GitHub no (por ejemplo, después de unir una rama en local).
+    $sinSubir = @(& git log --format='%h %s' 'origin/main..main')
+    return [pscustomobject]@{ actual = $actual; limpio = $limpio; ramas = $ordenadas; mainSinSubir = $sinSubir }
+}
+
+function Invoke-SubirMain {
+    # cmd junta stdout y stderr de git en texto plano; así PowerShell no los trata como errores.
+    $salida = cmd.exe /c 'git push origin main 2>&1' | Out-String
+    $ok = ($LASTEXITCODE -eq 0)
+    if ($ok) { $salida += "`nmain subido a GitHub.`nSiguiente paso en el hosting: cPanel → Git™ Version Control → Update from Remote → Deploy HEAD Commit." }
+    return [pscustomobject]@{ ok = $ok; texto = $salida }
 }
 
 function Invoke-Unir {
@@ -276,6 +321,15 @@ try {
                     $lector = New-Object System.IO.StreamReader($req.InputStream, [System.Text.Encoding]::UTF8)
                     $pedido = $lector.ReadToEnd() | ConvertFrom-Json
                     $resultado = Invoke-Unir -Rama ([string]$pedido.rama) -Subir ([bool]$pedido.subir)
+                    Enviar $res 200 'application/json; charset=utf-8' (ConvertTo-Json -InputObject $resultado)
+                }
+            }
+            elseif ($req.HttpMethod -eq 'POST' -and $ruta -eq '/api/subir-main') {
+                if ($req.Headers['Origin'] -ne $origenPermitido) {
+                    Enviar $res 403 'application/json; charset=utf-8' '{"ok":false,"texto":"Origen no permitido."}'
+                }
+                else {
+                    $resultado = Invoke-SubirMain
                     Enviar $res 200 'application/json; charset=utf-8' (ConvertTo-Json -InputObject $resultado)
                 }
             }
