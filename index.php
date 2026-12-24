@@ -10,6 +10,11 @@ if (!is_file(BASE_PATH . '/config/database.php')) {
 }
 require_once BASE_PATH . '/config/database.php';
 
+// MySQL usa el reloj de su equipo, que en un hosting suele ser UTC: NOW() y
+// CURDATE() saldrían 7 horas adelante de PHP. Se le pasa el mismo desfase que
+// fijó config/app.php. Va aquí porque config/database.php no se versiona.
+Database::getInstance()->exec("SET time_zone = '" . date('P') . "'");
+
 // Núcleo
 require_once BASE_PATH . '/core/helpers.php';
 require_once BASE_PATH . '/core/Session.php';
