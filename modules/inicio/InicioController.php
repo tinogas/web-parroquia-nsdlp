@@ -237,8 +237,8 @@ class InicioController extends ControllerPublico
      * funde con el fondo; debajo, el lema a la izquierda y el título, la
      * presentación y los dos botones a la derecha; al pie, las próximas misas.
      *
-     * La ilustración es provisional: al cambiar assets/img/portada.svg por una
-     * foto del templo, la portada la toma sin tocar código. La presentación
+     * La imagen es la que se suba en Configuración → Identidad; sin ella, la
+     * ilustración de assets/img/portada.svg. La presentación
      * sale del bloque "Presentación" del panel si se captura; mientras esté
      * vacío, va el texto de la propuesta.
      */
@@ -274,11 +274,13 @@ class InicioController extends ControllerPublico
             $presentacion = '';
         }
 
+        $foto = Config::get('portada_imagen');
+
         ob_start(); ?>
         <section class="portada-editorial">
-            <div class="portada-imagen aparece">
-                <img src="<?= e(url_activo('assets/img/portada.svg')) ?>"
-                     alt="Ilustración del templo al atardecer, con el Cerro de la Campana al fondo"
+            <div class="portada-imagen <?= $foto !== '' ? 'portada-foto' : '' ?> aparece">
+                <img src="<?= e(url_activo($foto !== '' ? $foto : 'assets/img/portada.svg')) ?>"
+                     alt="<?= $foto !== '' ? e(Config::get('parroquia_nombre', APP_NAME)) : 'Ilustración del templo al atardecer, con el Cerro de la Campana al fondo' ?>"
                      width="1800" height="800" decoding="async">
             </div>
             <div class="container portada-texto">

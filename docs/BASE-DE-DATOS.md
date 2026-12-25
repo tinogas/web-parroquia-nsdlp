@@ -174,7 +174,7 @@ Pares clave-valor globales, agrupados por `grupo` (`general`, `contacto`, `redes
 Claves sembradas: `parroquia_nombre`, `parroquia_diocesis`, `direccion`, `ciudad`, `cp`,
 `telefono`, `whatsapp`, `email`, `mapa_embed`, `latitud`, `longitud`, `horario_oficina`,
 `facebook`, `instagram`, `youtube`, `logo`, `favicon`, `og_imagen`, `meta_descripcion`,
-`aviso_privacidad_version`, `organigrama_imagen`, `cursos_activo`.
+`aviso_privacidad_version`, `organigrama_imagen`, `portada_imagen`, `cursos_activo`.
 
 **`cursos_activo`** (`'1'`/`'0'`, tipo `booleano` en `ConfiguracionModel::CAMPOS`, grupo
 `secciones`): interruptor manual e independiente del contenido para ocultar la sección

@@ -27,6 +27,8 @@ class ConfiguracionModel extends Model
         'parroquia_diocesis' => ['Diócesis o decanato',    'texto',  'general', ''],
         'logo'               => ['Logotipo',               'imagen', 'general',
                                  'Se muestra en la barra superior del sitio. Se recomienda PNG con fondo transparente, de unos 200 píxeles de ancho.'],
+        'portada_imagen'     => ['Imagen de portada',      'imagen', 'general',
+                                 'La foto grande de la página de inicio. Se muestra completa, a todo el ancho. Conviene muy horizontal, de unos 1600 × 600 píxeles, para que no empuje el texto hacia abajo; máximo 4 MB. Si no subes ninguna, se muestra la ilustración del templo. Mientras haya diapositivas activas en el Carrusel, se muestra el carrusel en su lugar.'],
         'favicon'            => ['Icono del navegador',    'imagen', 'general',
                                  'El icono pequeño de la pestaña. Cuadrado, de 64 × 64 píxeles.'],
         'organigrama_imagen' => ['Organigrama en imagen',  'imagen', 'general',
@@ -68,7 +70,7 @@ class ConfiguracionModel extends Model
     ];
 
     /** Claves cuyo valor es una ruta de imagen subida. */
-    public const CAMPOS_IMAGEN = ['logo', 'favicon', 'organigrama_imagen', 'og_imagen'];
+    public const CAMPOS_IMAGEN = ['logo', 'portada_imagen', 'favicon', 'organigrama_imagen', 'og_imagen'];
 
     public function todas(): array
     {
@@ -96,9 +98,12 @@ class ConfiguracionModel extends Model
         if (!isset(self::CAMPOS[$clave])) {
             return;
         }
+        // Con alta incluida: una clave nueva se puede guardar en una base que
+        // todavía no tiene su renglón, sin correr una migración.
         $this->execute(
-            'UPDATE configuracion SET valor = :valor WHERE clave = :clave',
-            [':valor' => $valor, ':clave' => $clave]
+            'INSERT INTO configuracion (clave, valor, grupo) VALUES (:clave, :valor, :grupo)
+             ON DUPLICATE KEY UPDATE valor = VALUES(valor)',
+            [':clave' => $clave, ':valor' => $valor, ':grupo' => self::CAMPOS[$clave][2]]
         );
     }
 

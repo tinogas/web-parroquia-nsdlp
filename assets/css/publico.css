@@ -376,6 +376,13 @@
     .portada-imagen img { aspect-ratio: 9 / 4; max-height: 34rem; }
 }
 
+/* El recorte es para la ilustración; una foto subida se ve completa, con su
+   propia proporción. */
+.portada-imagen.portada-foto img {
+    aspect-ratio: auto;
+    max-height: none;
+}
+
 .portada-texto {
     padding-top: 2.5rem;
     padding-bottom: 1rem;

@@ -1396,6 +1396,7 @@ INSERT IGNORE INTO configuracion (clave, valor, grupo) VALUES
     ('logo',                     '',   'general'),
     ('favicon',                  '',   'general'),
     ('organigrama_imagen',       '',   'general'),
+    ('portada_imagen',           '',   'general'),
 
     ('direccion',                '',   'contacto'),
     ('ciudad',                   '',   'contacto'),
