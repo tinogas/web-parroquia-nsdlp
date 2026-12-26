@@ -183,6 +183,21 @@ class AvisoModel extends Model
         );
     }
 
+    /**
+     * El video de la portada: el aviso destacado más reciente que lo tenga.
+     * Solo cuentan los generales, para que el de una pastoral no ocupe el
+     * lugar del mensaje del párroco.
+     */
+    public function videoDestacado(): ?array
+    {
+        return $this->fetchOne(
+            'SELECT slug, titulo, video_url, video_vertical FROM avisos
+              WHERE ' . self::VIGENTE . " AND destacado = 1 AND pastoral_id IS NULL
+                AND video_url IS NOT NULL AND video_url <> ''
+              ORDER BY fecha_publicacion DESC, id DESC LIMIT 1"
+        );
+    }
+
     /** Avisos vigentes de una pastoral, para su ficha pública (issue #3). */
     public function publicadosPorPastoral(int $pastoralId, int $limite = 6): array
     {
@@ -252,11 +267,11 @@ class AvisoModel extends Model
     {
         $this->execute(
             'INSERT INTO avisos
-                (slug, titulo, resumen, contenido, imagen, tipo, archivo_pdf, pastoral_id,
+                (slug, titulo, resumen, contenido, imagen, video_url, video_vertical, tipo, archivo_pdf, pastoral_id,
                  fecha_publicacion, vigente_hasta, destacado,
                  publicado_interno, publicado_interno_at, publicado, usuario_id)
              VALUES
-                (:slug, :titulo, :resumen, :contenido, :imagen, :tipo, :pdf, :pastoral,
+                (:slug, :titulo, :resumen, :contenido, :imagen, :video, :videoVertical, :tipo, :pdf, :pastoral,
                  :fecha, :vigenteHasta, :destacado,
                  :interno, :internoAt, :publicado, :usuario)',
             $this->parametros($datos) + [':usuario' => $usuarioId]
@@ -269,7 +284,7 @@ class AvisoModel extends Model
         return $this->execute(
             'UPDATE avisos
                 SET slug = :slug, titulo = :titulo, resumen = :resumen, contenido = :contenido,
-                    imagen = :imagen, tipo = :tipo, archivo_pdf = :pdf, pastoral_id = :pastoral,
+                    imagen = :imagen, video_url = :video, video_vertical = :videoVertical, tipo = :tipo, archivo_pdf = :pdf, pastoral_id = :pastoral,
                     fecha_publicacion = :fecha, vigente_hasta = :vigenteHasta,
                     destacado = :destacado,
                     publicado_interno = :interno, publicado_interno_at = :internoAt,
@@ -374,6 +389,8 @@ class AvisoModel extends Model
             ':resumen'      => $datos['resumen'],
             ':contenido'    => $datos['contenido'],
             ':imagen'       => $datos['imagen'],
+            ':video'        => $datos['video_url'],
+            ':videoVertical' => $datos['video_vertical'],
             ':tipo'         => $datos['tipo'],
             ':pdf'          => $datos['archivo_pdf'],
             ':pastoral'     => $datos['pastoral_id'],

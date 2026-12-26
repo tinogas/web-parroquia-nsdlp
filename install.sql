@@ -341,6 +341,9 @@ CREATE TABLE IF NOT EXISTS avisos (
     resumen           VARCHAR(300) NULL,
     contenido         MEDIUMTEXT   NULL,
     imagen            VARCHAR(255) NULL,
+    -- Liga de un video de Facebook; el archivo no vive en el hosting.
+    video_url         VARCHAR(500) NULL,
+    video_vertical    TINYINT(1)   NOT NULL DEFAULT 0,
     tipo              ENUM('noticia','boletin','comunicado') NOT NULL DEFAULT 'noticia',
     archivo_pdf       VARCHAR(255) NULL,
     pastoral_id       TINYINT UNSIGNED NULL,

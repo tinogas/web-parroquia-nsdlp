@@ -101,6 +101,26 @@ $puedePublicar = Auth::tienePermiso('avisos.publicar');
                     require BASE_PATH . '/shared/views/parciales/campo_imagen.php';
                     ?>
 
+                    <div class="mb-3">
+                        <label for="video_url" class="form-label fw-semibold">
+                            Liga del video <span class="text-muted fw-normal">(Facebook, opcional)</span>
+                        </label>
+                        <input type="url" name="video_url" id="video_url" class="form-control" maxlength="500"
+                               placeholder="https://www.facebook.com/…/videos/…"
+                               value="<?= e($esNuevo ? '' : (string) $aviso['video_url']) ?>">
+                        <div class="form-text">
+                            El video debe ser público. Copia la dirección completa de la barra del navegador.
+                            Con «Destacado» y sin pastoral, sale en la portada como «Mensaje del párroco».
+                        </div>
+                        <div class="form-check mt-2">
+                            <input class="form-check-input" type="checkbox" name="video_vertical" id="video_vertical"
+                                   value="1" <?= (!$esNuevo && $aviso['video_vertical']) ? 'checked' : '' ?>>
+                            <label class="form-check-label small" for="video_vertical">
+                                El video es vertical (grabado con el celular de pie)
+                            </label>
+                        </div>
+                    </div>
+
                     <?php if ((!$esNuevo && $aviso['tipo'] === 'boletin') || $esNuevo): ?>
                     <div class="mb-3">
                         <label for="archivo_pdf" class="form-label fw-semibold">Boletín en PDF</label>

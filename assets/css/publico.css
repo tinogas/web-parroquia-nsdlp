@@ -1926,6 +1926,24 @@ html.js .solo-con-js { display: flex !important; }
     .franja { padding: 7rem 0; }
 }
 
+/* Reproductor de Facebook: la caja fija la proporción y el iframe la llena. */
+.video-facebook {
+    max-width: 48rem;
+    margin-inline: auto;
+    aspect-ratio: 16 / 9;
+}
+
+.video-facebook.video-vertical {
+    max-width: 22rem;
+    aspect-ratio: 9 / 16;
+}
+
+.video-facebook iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
 /* Cada franja se distingue de la vecina por su fondo, no por un filete. */
 .franja-blanca {
     background: #fff;

@@ -46,6 +46,24 @@ $oficinaEnPares   = $renglonesOficina && count($renglonesOficina) % 2 === 0;
 <?php endif; ?>
 
 
+<?php if (!empty($videoPortada)): ?>
+<section id="mensaje" class="franja" aria-labelledby="mensaje-titulo">
+    <div class="container text-center">
+        <h2 id="mensaje-titulo" class="titulo-seccion">Mensaje del párroco</h2>
+        <p class="mb-4">
+            <a href="<?= e(url_publica('avisos', ['slug' => $videoPortada['slug']])) ?>"><?= e($videoPortada['titulo']) ?></a>
+        </p>
+        <?php
+        $vf_url      = $videoPortada['video_url'];
+        $vf_vertical = (bool) $videoPortada['video_vertical'];
+        $vf_titulo   = 'Video: ' . $videoPortada['titulo'];
+        require BASE_PATH . '/shared/views/parciales/video_facebook.php';
+        ?>
+    </div>
+</section>
+<?php endif; ?>
+
+
 <?php /* ================================================================
          EVANGELIO DEL DÍA — el evangelio a la izquierda y la reflexión del
          párroco a la derecha. Cada columna enseña su título y el principio

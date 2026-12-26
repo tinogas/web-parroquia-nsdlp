@@ -1047,6 +1047,10 @@ Boletín semanal y noticias. `slug` con `uq_avi_slug`, `titulo`, `resumen` VARCH
 `archivo_pdf` para el boletín, `pastoral_id`, `fecha_publicacion`, `vigente_hasta`,
 `destacado`, `publicado`, `vistas`, `usuario_id`.
 
+`video_url` (liga de un video de Facebook, NULL si no lleva) y `video_vertical` se agregaron
+con `docs/migraciones/2026-12-25-avisos-video.sql`. La portada muestra el aviso vigente,
+destacado y sin pastoral más reciente que tenga video.
+
 `publicado` arranca en **0**: todo entra como borrador. `pastoral_id NULL` significa aviso
 parroquial global, que un coordinador nunca puede tocar. Índices
 `idx_avi_pub (publicado, fecha_publicacion)` e `idx_avi_pastoral`.

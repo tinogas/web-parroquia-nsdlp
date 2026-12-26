@@ -125,6 +125,15 @@ class AvisoController extends Controller
             Session::flash('warning', 'El aviso se guardó, pero hubo un problema con un archivo: ' . $e->getMessage());
         }
 
+        // Una liga que no sirve no tumba el aviso: se conserva la que había.
+        $video = $this->postStr('video_url');
+        if ($video !== '' && !$this->esVideoDeFacebook($video)) {
+            Session::flash('warning', 'El aviso se guardó sin cambiar el video: la liga no es de un video '
+                . 'de Facebook. Abre el video y copia la dirección completa de la barra del navegador '
+                . '(no sirven las ligas cortas fb.watch ni /share/).');
+            $video = (string) ($existente['video_url'] ?? '');
+        }
+
         $escalon = $this->escalonPublicacion('avisos.publicar', $existente);
 
         $datos = $escalon + [
@@ -133,6 +142,8 @@ class AvisoController extends Controller
             'resumen'           => $this->postStr('resumen') ?: null,
             'contenido'         => SanitizadorHtml::limpiar($this->postHtml('contenido')) ?: null,
             'imagen'            => $imagen,
+            'video_url'         => $video ?: null,
+            'video_vertical'    => $this->postBool('video_vertical'),
             'tipo'              => $this->postStr('tipo'),
             'archivo_pdf'       => $pdf,
             'pastoral_id'       => $pastoralId,
@@ -148,8 +159,10 @@ class AvisoController extends Controller
         } else {
             $id = $this->modelo->crear($datos, (int) Auth::usuario()['id']);
             $this->auditoria('crear', 'avisos', $id, $titulo);
-            Session::flash('success', 'Aviso creado como «'
-                . ESTADOS_PUBLICACION[estado_publicacion($datos)] . '».');
+            if (!Session::hayFlash()) {
+                Session::flash('success', 'Aviso creado como «'
+                    . ESTADOS_PUBLICACION[estado_publicacion($datos)] . '».');
+            }
         }
 
         $this->redirect(url_admin('avisos'));
@@ -220,6 +233,21 @@ class AvisoController extends Controller
         }
 
         $this->redirect(url_admin('avisos'));
+    }
+
+    /**
+     * El reproductor incrustado solo entiende la dirección completa de un
+     * video: con una liga corta o la de una página sale un recuadro vacío.
+     */
+    private function esVideoDeFacebook(string $liga): bool
+    {
+        $partes = parse_url($liga);
+
+        return strlen($liga) <= 500
+            && ($partes['scheme'] ?? '') === 'https'
+            && preg_match('/^((www|web|m)\.)?facebook\.com$/i', $partes['host'] ?? '')
+            && preg_match('#^/(watch|reel/|[^/]+/videos/)#', $partes['path'] ?? '')
+            && filter_var($liga, FILTER_VALIDATE_URL) !== false;
     }
 
     private function procesarImagen(?string $actual): ?string

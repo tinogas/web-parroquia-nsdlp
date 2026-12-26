@@ -89,6 +89,7 @@ class InicioController extends ControllerPublico
             ),
             'evangelioHoy'     => (new EvangelioModel())->deHoy(),
             'avisosPortada'    => $avisosPortada,
+            'videoPortada'     => (new AvisoModel())->videoDestacado(),
             'proximosCursos'   => (new CursoModel())->proximos(3),
             'jsonLd'           => $this->datosEstructurados(),
         ]);
