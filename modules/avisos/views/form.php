@@ -109,7 +109,7 @@ $puedePublicar = Auth::tienePermiso('avisos.publicar');
                                placeholder="https://www.facebook.com/…/videos/…"
                                value="<?= e($esNuevo ? '' : (string) $aviso['video_url']) ?>">
                         <div class="form-text">
-                            El video debe ser público. Copia la dirección completa de la barra del navegador.
+                            El video debe ser público. Sirve la liga del botón «Compartir» o la de la barra del navegador.
                             Con «Destacado» y sin pastoral, sale en la portada como «Mensaje del párroco».
                         </div>
                         <div class="form-check mt-2">

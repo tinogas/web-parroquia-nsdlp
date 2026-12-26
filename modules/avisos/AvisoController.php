@@ -126,12 +126,16 @@ class AvisoController extends Controller
         }
 
         // Una liga que no sirve no tumba el aviso: se conserva la que había.
-        $video = $this->postStr('video_url');
+        $video    = $this->ligaCompleta($this->postStr('video_url'));
+        $vertical = $this->postBool('video_vertical');
+        $anterior = (string) ($existente['video_url'] ?? '');
         if ($video !== '' && !$this->esVideoDeFacebook($video)) {
-            Session::flash('warning', 'El aviso se guardó sin cambiar el video: la liga no es de un video '
-                . 'de Facebook. Abre el video y copia la dirección completa de la barra del navegador '
-                . '(no sirven las ligas cortas fb.watch ni /share/).');
-            $video = (string) ($existente['video_url'] ?? '');
+            Session::flash('warning', 'El aviso se guardó sin cambiar el video: no se reconoció la liga como un '
+                . 'video público de Facebook. Abre el video y copia la dirección completa de la barra del navegador.');
+            $video = $anterior;
+        } elseif ($video !== $anterior && str_contains($video, 'facebook.com/reel/')) {
+            // Los reels se graban de pie. Solo al poner la liga: después se puede desmarcar.
+            $vertical = 1;
         }
 
         $escalon = $this->escalonPublicacion('avisos.publicar', $existente);
@@ -143,7 +147,7 @@ class AvisoController extends Controller
             'contenido'         => SanitizadorHtml::limpiar($this->postHtml('contenido')) ?: null,
             'imagen'            => $imagen,
             'video_url'         => $video ?: null,
-            'video_vertical'    => $this->postBool('video_vertical'),
+            'video_vertical'    => $vertical,
             'tipo'              => $this->postStr('tipo'),
             'archivo_pdf'       => $pdf,
             'pastoral_id'       => $pastoralId,
@@ -233,6 +237,38 @@ class AvisoController extends Controller
         }
 
         $this->redirect(url_admin('avisos'));
+    }
+
+    /**
+     * El botón «Compartir» de Facebook da ligas cortas (/share/…, fb.watch) que
+     * el reproductor no abre. Se le pregunta a Facebook a dónde llevan y se
+     * guarda esa dirección, sin los parámetros de rastreo. Si no contesta, se
+     * devuelve la liga tal cual y no pasa la validación.
+     */
+    private function ligaCompleta(string $liga): string
+    {
+        $corta = preg_match('#^https://(((www|web|m)\.)?facebook\.com/share/|fb\.watch/)#i', $liga);
+        if (!$corta || !function_exists('curl_init')) {
+            return $liga;
+        }
+
+        $consulta = curl_init($liga);
+        curl_setopt_array($consulta, [
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_TIMEOUT        => 10,
+            CURLOPT_PROTOCOLS      => CURLPROTO_HTTPS,
+            // Sin identificarse, Facebook responde «navegador no compatible».
+            CURLOPT_USERAGENT      => 'curl/' . curl_version()['version'],
+        ]);
+        curl_exec($consulta);
+        $destino = (string) curl_getinfo($consulta, CURLINFO_REDIRECT_URL);
+        curl_close($consulta);
+
+        if (!$this->esVideoDeFacebook($destino)) {
+            return $liga;
+        }
+        // En /watch el número del video va en los parámetros.
+        return str_contains($destino, '/watch') ? $destino : strtok($destino, '?');
     }
 
     /**

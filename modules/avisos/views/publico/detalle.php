@@ -24,10 +24,11 @@
         </div>
         <?php endif; ?>
 
-        <?php if ($aviso['imagen']): ?>
+        <?php if ($aviso['imagen'] && empty($aviso['video_url'])): ?>
         <?php /* La imagen completa, sin recortar y sin pasar del alto de la
                  pantalla: un cartel vertical se ve entero. Al tocarla se abre
-                 en su tamaño original. */ ?>
+                 en su tamaño original. Con video no sale: se verían dos
+                 portadas una tras otra. */ ?>
         <figure class="aviso-imagen mb-4">
             <a href="<?= e(url_activo($aviso['imagen'])) ?>" target="_blank" rel="noopener"
                title="Ver la imagen en tamaño completo">

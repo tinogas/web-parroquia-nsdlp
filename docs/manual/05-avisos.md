@@ -100,9 +100,10 @@ aparece.
   portada, el ícono del tipo de aviso.
 - **Liga del video (Facebook).** Para acompañar el aviso con un video, por
   ejemplo el mensaje del párroco. Publícalo primero en Facebook como
-  **público**, ábrelo y copia la dirección completa de la barra del navegador
-  (las ligas cortas `fb.watch` o `/share/` no sirven). Se reproduce en la
-  página del aviso. Si grabaste con el celular de pie, marca **El video es
+  **público** y pega la liga del botón **Compartir** o la de la barra del
+  navegador; al guardar, el panel la cambia por la dirección completa. Se
+  reproduce en la página del aviso, en lugar de la foto, que se sigue usando en
+  la lista y al compartir. Si grabaste con el celular de pie, marca **El video es
   vertical**. Para que salga además en la portada, como «Mensaje del párroco»,
   el aviso tiene que estar publicado, vigente, marcado **Destacado** y sin
   pastoral. Sale uno solo, el más reciente.
