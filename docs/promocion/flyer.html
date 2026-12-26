@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Flyer del sitio web de la parroquia</title>
+<style>
+  @font-face { font-family: Inter; src: url('../../assets/fonts/inter-latin-wght-normal.woff2'); font-weight: 100 900; }
+  @font-face { font-family: Fraunces; src: url('../../assets/fonts/fraunces-latin-wght-normal.woff2'); font-weight: 100 900; }
+  @page { size: 816px 1056px; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .hoja { width: 816px; height: 1056px; display: flex; flex-direction: column; overflow: hidden;
+          background: #f8f6f1; color: #16233a; font-family: Inter, sans-serif; }
+  .cabeza { position: relative; height: 316px; flex: none; }
+  .cabeza .templo { width: 816px; height: 316px; object-fit: cover; object-position: 50% 70%; display: block; }
+  .cabeza .logo { position: absolute; left: 48px; top: 28px; width: 180px; height: 124px; }
+  .cuerpo { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: 0 56px; }
+  h1, h2, p { margin: 0; }
+  h1, h2, .camara { font-family: Fraunces, serif; font-weight: 600; }
+  h1 { font-size: 62px; line-height: 1.04; }
+  h2 { font-size: 27px; }
+  .entrada { font-size: 20px; line-height: 1.4; color: #5a6375; }
+  .tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 20px; }
+  .tres > div { border-top: 3px solid #c9a227; padding-top: 8px; font-size: 15px; color: #5a6375; }
+  .tres b { display: block; font-size: 18px; color: #16233a; }
+  .bloque { display: flex; flex-direction: column; gap: 10px; }
+  .sacramentos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .sacramentos div { font-size: 17px; font-weight: 600; background: #fff; border: 1px solid #e6dfcf;
+                     border-radius: 8px; padding: 8px 10px; text-align: center; }
+  .nota { font-size: 15px; color: #5a6375; }
+  .pie { flex: none; display: flex; align-items: center; gap: 32px; background: #16233a; color: #fff; padding: 32px 56px; }
+  .pie img { width: 184px; height: 184px; flex: none; }
+  .pie > div { display: flex; flex-direction: column; gap: 10px; }
+  .camara { font-size: 34px; line-height: 1.15; }
+  .liga { font-size: 30px; font-weight: 700; color: #e7b75a; }
+  .guarda { font-size: 15px; color: #d5dae4; }
+</style>
+</head>
+<body>
+<div class="hoja">
+  <div class="cabeza">
+    <img class="templo" src="../../assets/img/portada.svg" alt="Ilustración del templo al atardecer">
+    <img class="logo" src="logo-blanco.png" alt="Parroquia Nuestra Señora de la Paz">
+  </div>
+  <div class="cuerpo">
+    <h1>Tu parroquia,<br>en tu celular</h1>
+    <p class="entrada">Ya está en línea la página de Nuestra Señora de la Paz. Entra cuando quieras, sin cuenta ni contraseña.</p>
+    <div class="tres">
+      <div><b>Horarios</b>Misas y confesiones</div>
+      <div><b>Avisos y eventos</b>Calendario parroquial</div>
+      <div><b>Pastorales</b>Dónde participar</div>
+    </div>
+    <div class="bloque">
+      <h2>Sacramentos: qué necesitas</h2>
+      <div class="sacramentos">
+        <div>Bautizo</div><div>Primera Comunión</div><div>Confirmación</div>
+        <div>Matrimonio</div><div>Confesión</div><div>Unción de los Enfermos</div>
+      </div>
+      <div class="nota">Consulta los detalles en la página o en la oficina parroquial.</div>
+    </div>
+  </div>
+  <div class="pie">
+    <img src="qr.png" alt="Código QR que abre www.pnspazhmo.org">
+    <div>
+      <div class="camara">Apunta tu cámara<br>y entra</div>
+      <div class="liga">www.pnspazhmo.org</div>
+      <div class="guarda">Guárdala en la pantalla de inicio de tu teléfono.</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

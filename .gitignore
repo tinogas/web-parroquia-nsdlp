@@ -107,3 +107,7 @@ docs/videos/*.wav
 docs/videos/.voz/
 docs/videos/.cuadricula/
 docs/videos/index.html
+
+# Promoción: se rehace con herramientas/promocion.py
+docs/promocion/*.mp4
+__pycache__/

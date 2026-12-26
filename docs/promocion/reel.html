@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Reel del sitio web de la parroquia</title>
+<style>
+  @font-face { font-family: Inter; src: url('../../assets/fonts/inter-latin-wght-normal.woff2'); font-weight: 100 900; }
+  @font-face { font-family: Fraunces; src: url('../../assets/fonts/fraunces-latin-wght-normal.woff2'); font-weight: 100 900; }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1080px; height: 1920px; overflow: hidden; background: #16233a; color: #f8f6f1; font-family: Inter, sans-serif; }
+  canvas, .escena { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  .escena { display: none; }
+  .words { position: absolute; left: 90px; width: 900px; display: flex; flex-direction: column; gap: 20px; align-items: center; text-align: center; }
+  h1, h2, .bar div, .sec { font-family: Fraunces, serif; font-weight: 600; }
+  h1 { font-size: 108px; line-height: 1.05; }
+  h2 { font-size: 92px; line-height: 1.05; text-wrap: balance; }
+  .sub { font-size: 42px; line-height: 1.3; }
+  .phone { position: absolute; left: 180px; top: 500px; width: 720px; height: 1000px; border-radius: 72px; background: #1a1830; padding: 18px; box-shadow: 0 40px 90px rgba(20,18,38,.7); }
+  .screen { width: 100%; height: 100%; border-radius: 56px; overflow: hidden; background: #f8f6f1; color: #16233a; display: flex; flex-direction: column; }
+  .bar { background: #16233a; color: #f8f6f1; display: flex; align-items: center; gap: 24px; padding: 34px 40px 28px; }
+  .bar img { width: 120px; height: 83px; }
+  .bar div { font-size: 36px; line-height: 1.15; }
+  .body { padding: 36px 40px; display: flex; flex-direction: column; gap: 26px; }
+  .sec { font-size: 50px; line-height: 1.1; }
+  .row { display: flex; justify-content: space-between; align-items: center; border-top: 3px solid #c9a227; padding-top: 22px; font-size: 40px; font-weight: 700; }
+  .row span { font-weight: 400; font-size: 36px; color: #5a6375; }
+  .dias { display: flex; justify-content: space-between; }
+  .dias i { width: 72px; height: 72px; border-radius: 36px; display: flex; align-items: center; justify-content: center; font: 700 36px Inter; background: #e6dfcf; }
+  .dias i:first-child { background: #1e4d8b; color: #f8f6f1; }
+  .mes { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .mes i { height: 62px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font: 400 36px Inter; }
+  .nota { font-size: 36px; line-height: 1.3; color: #5a6375; margin-top: 12px; }
+</style>
+</head>
+<body>
+<canvas id="cielo" width="1080" height="1920"></canvas>
+
+<div class="escena" id="inicio">
+  <div class="words" style="top:290px"><h1>Tu parroquia,</h1><h1>en tu celular</h1></div>
+</div>
+<div class="escena" id="horarios" data-titulo="¿A qué hora es misa?">
+  <div class="sec">Horarios</div>
+  <div class="dias"><i>D</i><i>L</i><i>M</i><i>M</i><i>J</i><i>V</i><i>S</i></div>
+  <div class="row">Misas<span>Por sede</span></div>
+  <div class="row">Confesiones<span>Por día</span></div>
+  <div class="row">Oración y grupos<span>Semana</span></div>
+</div>
+<div class="escena" id="eventos" data-titulo="Que no se te pase nada">
+  <div class="sec">Enero 2027</div>
+  <div class="mes"></div>
+  <div class="row">Avisos<span>Lo más nuevo</span></div>
+  <div class="row">Eventos<span>Calendario</span></div>
+</div>
+<div class="escena" id="servir" data-titulo="Sacramentos: qué necesitas">
+  <div class="row">Bautizo<span>Ver</span></div>
+  <div class="row">Primera Comunión<span>Ver</span></div>
+  <div class="row">Confirmación<span>Ver</span></div>
+  <div class="row">Matrimonio<span>Ver</span></div>
+  <div class="row">Confesión<span>Ver</span></div>
+  <div class="row">Unción de los Enfermos<span>Ver</span></div>
+  <div class="nota">Más informes en la oficina parroquial</div>
+</div>
+<div class="escena" id="pastorales" data-titulo="Hay una pastoral para ti">
+  <div class="sec">Pastorales</div>
+  <div class="row">Litúrgica<span>Celebrar</span></div>
+  <div class="row">Profética<span>Anunciar</span></div>
+  <div class="row">Pastoral Social<span>Servir</span></div>
+  <div class="row">De la Familia<span>Acompañar</span></div>
+</div>
+<div class="escena" id="entra">
+  <img src="logo-blanco.png" alt="" style="position:absolute;left:345px;top:230px;width:390px;height:269px">
+  <div class="words" style="top:540px;gap:12px"><p class="sub">Entra hoy, sin cuenta</p><p style="font-size:74px;font-weight:700;line-height:1.2;color:#f3d68a">www.pnspazhmo.org</p></div>
+  <div class="words" style="top:1425px"><p class="sub">Guárdala en tu celular</p></div>
+</div>
+
+<script>
+// Las secciones con data-titulo se arman dentro de un celular.
+document.querySelectorAll('.escena[data-titulo]').forEach(function (e) {
+  var mes = e.querySelector('.mes');
+  if (mes) {
+    for (var i = 0; i < 35; i++) {
+      var n = i - 4, c = document.createElement('i');
+      c.textContent = n >= 1 && n <= 31 ? n : '';
+      if (n === 24) { c.style.background = '#c9a227'; }
+      mes.appendChild(c);
+    }
+  }
+  var dentro = e.innerHTML;
+  e.innerHTML = '<div class="words" style="top:270px"><h2>' + e.dataset.titulo + '</h2></div>'
+    + '<div class="phone"><div class="screen"><div class="bar"><img src="logo-blanco.png" alt="">'
+    + '<div>Nuestra Señora<br>de la Paz</div></div><div class="body">' + dentro + '</div></div></div>';
+});
+
+var W = 1080, H = 1920, lienzo = document.getElementById('cielo').getContext('2d');
+var TAU = Math.PI * 2;
+function acota(x) { return Math.max(0, Math.min(1, x)); }
+function seg(t, a, b) { return acota((t - a) / (b - a)); }
+function eo(k) { return 1 - Math.pow(1 - k, 3); }
+
+function brillo(c, x, y, r, rgb, a) {
+  var g = c.createRadialGradient(x, y, 0, x, y, r);
+  g.addColorStop(0, 'rgba(' + rgb + ',' + a + ')');
+  g.addColorStop(1, 'rgba(' + rgb + ',0)');
+  c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2);
+}
+
+// El atardecer sobre el templo: la misma ilustración de la portada, en vertical.
+function cielo(T, velo) {
+  var c = lienzo, s = 1.5, ox = -790 * s, oy = 1400 - 655 * s;
+  var g = c.createLinearGradient(0, 0, 0, 1420);
+  [[0, '#16233a'], [.42, '#1e4d8b'], [.7, '#c77d4a'], [.88, '#e7b75a'], [1, '#f3d68a']]
+    .forEach(function (p) { g.addColorStop(p[0], p[1]); });
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+
+  var semilla = 7;
+  function azar() { semilla = (semilla * 16807) % 2147483647; return semilla / 2147483647; }
+  for (var i = 0; i < 70; i++) {
+    var x = azar() * W, y = azar() * 720, a = .35 + .35 * Math.sin(T * 1.6 + azar() * TAU);
+    c.fillStyle = 'rgba(255,255,255,' + Math.max(.08, a) + ')';
+    c.beginPath(); c.arc(x, y, 1.2 + azar() * 2, 0, TAU); c.fill();
+  }
+
+  var sx = 1240 * s + ox, sy = 560 * s + oy - 14 * Math.min(T, 14) / 14;
+  brillo(c, sx, sy, 520, '246,210,122', .85);
+  c.fillStyle = '#fff1c4'; c.beginPath(); c.arc(sx, sy, 117, 0, TAU); c.fill();
+
+  function traza(d, color, dx) {
+    c.save(); c.translate(ox + (dx || 0), oy); c.scale(s, s);
+    c.fillStyle = color; c.fill(new Path2D(d)); c.restore();
+  }
+  traza('M0 560 L120 520 L230 545 L360 480 L470 520 L600 470 L720 515 L860 485 L1000 530 L1130 495 L1280 540 L1420 490 L1560 525 L1700 480 L1800 505 L1800 800 L0 800 Z', 'rgba(122,79,92,.9)');
+  traza('M0 610 L90 590 L180 520 L250 470 L300 455 L350 470 L420 520 L520 585 L640 615 L1800 640 L1800 800 L0 800 Z', '#3a2e4a', 1080);
+  traza('M900 520h380v140h-380Z M880 525L1090 430L1300 525Z M1290 420h90v240h-90Z M1280 410h110v18h-110Z M1300 330h70v85h-70Z M1295 335L1335 270L1375 335Z M1331 215h8v58h-8Z M1316 232h38v8h-38Z M1086 378h8v56h-8Z M1072 394h36v8h-36Z', '#1a1830');
+  var mezcla = .55 + .2 * Math.sin(T * 1.1);
+  var luz = 'rgb(' + [201 + 42 * mezcla, 162 + 52 * mezcla, 39 + 99 * mezcla].map(Math.round).join(',') + ')';
+  traza('M1060 660L1060 585Q1090 555 1120 585L1120 660Z M950 620L950 575Q965 560 980 575L980 620Z M1200 620L1200 575Q1215 560 1230 575L1230 620Z M1320 400L1320 360Q1335 345 1350 360L1350 400Z M1110 488a20 20 0 1 1-40 0a20 20 0 1 1 40 0Z', luz);
+  brillo(c, 1090 * s + ox, 640 * s + oy, 170, '243,214,138', .3);
+  c.fillStyle = '#141226'; c.fillRect(0, 1405, W, H - 1405);
+  traza('M0 660 Q450 640 900 655 T1800 650 L1800 800 L0 800 Z', '#141226');
+  traza('M840 662V540q0-20 14-20t14 20v122Z M840 600h-22q-12 0-12-12v-30q0-12 11-12t10 12v24h13Z M868 612h22q12 0 12-12v-26q0-12-11-12t-10 12v18h-13Z M1440 662V570q0-15 12-15t12 15v92Z M1464 618h16q10 0 10-10v-18q0-10-9-10t-9 10v13h-8Z', '#141226');
+
+  if (velo) { c.fillStyle = 'rgba(22,35,58,' + velo + ')'; c.fillRect(0, 0, W, H); }
+  var v = c.createRadialGradient(W / 2, H / 2, H * .3, W / 2, H / 2, H * .7);
+  v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.18)');
+  c.fillStyle = v; c.fillRect(0, 0, W, H);
+}
+
+function mueve(el, k, eje, dist) {
+  el.style.opacity = k;
+  el.style.transform = 'translate' + eje + '(' + (1 - k) * dist + 'px)';
+}
+
+// Pinta el instante «t» (segundos) de la escena «id»; T es el tiempo del video.
+window.cuadro = function (id, t, T) {
+  document.querySelectorAll('.escena').forEach(function (e) {
+    e.style.display = e.id === id ? 'block' : 'none';
+  });
+  var e = document.getElementById(id);
+  cielo(T, id === 'inicio' ? 0 : id === 'entra' ? .12 : .42);
+  e.style.opacity = id === 'entra' ? seg(t, 0, .5) : 1;
+
+  if (id === 'inicio') {
+    e.querySelectorAll('h1').forEach(function (l, i) { mueve(l, eo(seg(t, -.45 + i * .6, .15 + i * .6)), 'Y', 40); });
+  } else if (id === 'entra') {
+    e.querySelectorAll('.words').forEach(function (w, i) { mueve(w, eo(seg(t, .3 + i * .9, .8 + i * .9)), 'Y', 30); });
+  } else {
+    var a = id === 'horarios' ? eo(seg(t, -.1, .55)) : 1;
+    e.querySelector('.phone').style.transform = 'translateY(' + (1 - a) * 180 + 'px)';
+    mueve(e.querySelector('.words'), eo(seg(t, -.25, .3)), 'Y', 30);
+    e.querySelectorAll('.row').forEach(function (r, i) { mueve(r, eo(seg(t, .15 + i * .2, .55 + i * .2)), 'X', 60); });
+  }
+};
+</script>
+</body>
+</html>
