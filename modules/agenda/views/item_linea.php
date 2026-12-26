@@ -14,7 +14,7 @@ $dura = !empty($it['fecha_fin'])
 $marca = $it['url'] ? 'a' : 'span';
 ?>
 <<?= $marca ?> <?= $it['url'] ? 'href="' . e($it['url']) . '"' : '' ?>
-   class="evento-linea d-flex gap-2 text-decoration-none <?= $it['publicado'] ? '' : 'es-borrador' ?>"
+   class="evento-linea d-flex gap-2 text-decoration-none <?= $it['publicado'] ? '' : ($it['estado'] === 'autorizado' ? 'es-autorizado' : 'es-borrador') ?>"
    style="border-left-color:<?= e($it['color']) ?>">
     <span class="evento-linea-hora">
         <?= $it['todo_el_dia'] ? 'Todo el día' : e(hora_corta(substr((string) $it['fecha_inicio'], 11))) ?>
@@ -27,7 +27,9 @@ $marca = $it['url'] ? 'a' : 'span';
             <?php if (!empty($it['centro_nombre'])): ?>
             <span class="badge bg-light text-secondary border me-1"><?= e($it['centro_nombre']) ?></span>
             <?php endif; ?>
-            <?php if ($it['estado'] !== 'publico'): ?>
+            <?php if ($it['estado'] === 'autorizado'): ?>
+            <span class="me-1"><span class="badge bg-info-subtle text-info-emphasis">Autorizado</span></span>
+            <?php elseif ($it['estado'] !== 'publico'): ?>
             <span class="me-1"><?= badge_escalon(['publicado' => 0, 'publicado_interno' => $it['estado'] === 'interno']) ?></span>
             <?php endif; ?>
             <?php if (!empty($it['horario'])): ?>

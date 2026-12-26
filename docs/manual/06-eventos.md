@@ -84,6 +84,18 @@ agenda interna (capítulo 8): aquí se mira todo, y se toca lo tuyo.
 > junta también los cursos— y que el filtro de borradores es de verdad: la
 > agenda los atenúa, este calendario puede quedarse solo con ellos.
 
+**Borrador, autorizado, publicado.** Todo evento nace en borrador. El
+administrador lo **autoriza** (el párroco revisa y él lo marca) y hasta entonces
+no se puede publicar. En la lista se autoriza o publica de uno en uno con los
+botones de cada fila, o varios a la vez marcando las casillas; **Todos los de
+este filtro** incluye las demás páginas. Si alguien que no es administrador
+cambia título, fecha, hora o lugar, el evento vuelve a borrador.
+
+**Horario ocupado.** No se puede guardar un evento si a esa hora ya hay otro en
+el mismo lugar, sea borrador o publicado; el panel dice cuál es y conserva lo
+que habías escrito. Los de todo el día solo se rechazan si además tienen el
+mismo título.
+
 ## Las propuestas del año que viene
 
 ![Las propuestas de las pastorales para el año que viene](img/eventos-propuestas.webp)
@@ -100,6 +112,9 @@ dimensiones.
 
 **Los filtros:**
 
+- **Año.** Salen los años que tienen eventos, el actual y el siguiente. El
+  botón **+** abre uno más; en cuanto le capturas una fecha, se queda en la
+  lista y aparece el botón del que sigue.
 - **Año.** Por omisión, el que viene. Se puede ver también el actual, el
   anterior o los siguientes.
 - **Mostrar.** Por omisión *Solo borradores*, que son las propuestas. Con
@@ -242,3 +257,10 @@ administra el sitio o es editor, si va destacado o con cuenta regresiva.
 Para algo que se repite todas las semanas —la misa, la hora santa, el ensayo
 del coro— **no se capturan eventos uno por uno**: eso son horarios, y viven en
 Parroquia → Horarios, que es el capítulo 11.
+
+## Avisos en la campanita
+
+- Al **administrador** le llega un aviso por cada evento que se sube, con su pastoral y quién lo subió; y otro si un evento ya autorizado vuelve a borrador porque lo cambiaron.
+- A **quien lo subió** y a **quien coordina esa pastoral** les llega uno cuando se autoriza y otro cuando se publica.
+- Nadie recibe aviso de lo que hizo él mismo. Lo que se autoriza, publica o importa de un golpe llega resumido: un aviso por pastoral.
+- Al abrir un aviso se marca como leído. En «Ver todos» está el botón para marcarlos todos.

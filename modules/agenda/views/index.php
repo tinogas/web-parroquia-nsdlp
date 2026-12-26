@@ -110,6 +110,12 @@ require BASE_PATH . '/shared/views/parciales/encabezado_reporte.php';
         </label>
     </div>
     <div class="form-check form-check-inline mb-0">
+        <input class="form-check-input" type="checkbox" id="verAutorizados" checked>
+        <label class="form-check-label" for="verAutorizados">
+            <span class="badge bg-info-subtle text-info-emphasis">Autorizados</span>
+        </label>
+    </div>
+    <div class="form-check form-check-inline mb-0">
         <input class="form-check-input" type="checkbox" id="verBorradores" checked>
         <label class="form-check-label" for="verBorradores">
             <span class="badge bg-warning-subtle text-warning-emphasis">Borradores</span>
@@ -121,17 +127,21 @@ require BASE_PATH . '/shared/views/parciales/encabezado_reporte.php';
     'use strict';
     var casillaPublicados = document.getElementById('verPublicados');
     var casillaBorradores = document.getElementById('verBorradores');
-    if (!casillaPublicados || !casillaBorradores) { return; }
+    var casillaAutorizados = document.getElementById('verAutorizados');
+    if (!casillaPublicados || !casillaBorradores || !casillaAutorizados) { return; }
 
     function aplicar() {
         document.querySelectorAll('.evento-punto, .evento-linea').forEach(function (item) {
-            var esBorrador = item.classList.contains('es-borrador');
-            var visible = esBorrador ? casillaBorradores.checked : casillaPublicados.checked;
+            var casilla = item.classList.contains('es-borrador') ? casillaBorradores
+                        : item.classList.contains('es-autorizado') ? casillaAutorizados
+                        : casillaPublicados;
+            var visible = casilla.checked;
             item.classList.toggle('oculto-por-filtro', !visible);
         });
     }
     casillaPublicados.addEventListener('change', aplicar);
     casillaBorradores.addEventListener('change', aplicar);
+    casillaAutorizados.addEventListener('change', aplicar);
 })();
 </script>
 <?php endif; ?>

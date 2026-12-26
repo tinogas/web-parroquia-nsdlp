@@ -26,6 +26,7 @@ backups/*.sql
 # su extracción no —son datos personales, además: fechas de nacimiento—.
 *.xlsx
 agenda-2026.json
+agenda-*.csv
 proclamadores.json
 
 # El rol de turnos que la coordinación de MESC venía armando a mano, del que

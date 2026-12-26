@@ -28,16 +28,16 @@
                     <?php
                     $titulo = $it['titulo'] . ' · ' . ($it['pastoral_nombre'] ?? 'General')
                             . (empty($it['centro_nombre']) ? '' : ' · ' . $it['centro_nombre'])
-                            . ($it['estado'] === 'publico' ? '' : ' (' . mb_strtolower(ESTADOS_PUBLICACION[$it['estado']]) . ')');
+                            . ($it['estado'] === 'publico' ? '' : ' (' . mb_strtolower(ESTADOS_PUBLICACION[$it['estado']] ?? $it['estado']) . ')');
                     ?>
                     <?php if ($it['url']): ?>
                     <a href="<?= e($it['url']) ?>"
-                       class="evento-punto <?= $it['publicado'] ? '' : 'es-borrador' ?>"
+                       class="evento-punto <?= $it['publicado'] ? '' : ($it['estado'] === 'autorizado' ? 'es-autorizado' : 'es-borrador') ?>"
                        style="background:<?= e($it['color']) ?>" title="<?= e($titulo) ?>">
                         <?= e($it['titulo']) ?>
                     </a>
                     <?php else: ?>
-                    <span class="evento-punto <?= $it['publicado'] ? '' : 'es-borrador' ?>"
+                    <span class="evento-punto <?= $it['publicado'] ? '' : ($it['estado'] === 'autorizado' ? 'es-autorizado' : 'es-borrador') ?>"
                           style="background:<?= e($it['color']) ?>" title="<?= e($titulo) ?>">
                         <?= e($it['titulo']) ?>
                     </span>

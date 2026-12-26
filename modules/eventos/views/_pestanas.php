@@ -7,11 +7,10 @@
  *   $pestana — 'lista' | 'calendario' | 'propuestas'
  *   $subtitulo — texto bajo el título (opcional)
  */
-$proximoAnio = (int) date('Y') + 1;
 $pestanas = [
     'lista'      => ['Lista',      'bi-list-ul',        url_admin('eventos')],
     'calendario' => ['Calendario', 'bi-calendar3',      url_admin('eventos', 'calendario')],
-    'propuestas' => ['Propuestas ' . $proximoAnio, 'bi-calendar2-range', url_admin('eventos', 'propuestas')],
+    'propuestas' => ['Propuestas Anuales', 'bi-calendar2-range', url_admin('eventos', 'propuestas')],
 ];
 
 // En papel, en lugar del título de pantalla, el encabezado con el logo.
@@ -19,7 +18,7 @@ $rep_titulo = [
     'lista'      => 'Eventos',
     'calendario' => 'Eventos — Calendario',
     'propuestas' => isset($anio, $estado)
-        ? 'Propuestas ' . $anio . ' · ' . (['borradores' => 'solo borradores', 'todos' => 'borradores y publicados',
+        ? 'Propuestas ' . $anio . ' · ' . (['borradores' => 'solo borradores', 'autorizados' => 'solo autorizados', 'todos' => 'todos',
                                             'publicados' => 'solo publicados'][$estado] ?? '')
         : 'Propuestas',
 ][$pestana] ?? 'Eventos';
@@ -32,9 +31,16 @@ require BASE_PATH . '/shared/views/parciales/encabezado_reporte.php';
         <p class="text-muted mb-0 small"><?= e($subtitulo ?? 'Celebraciones y actividades con fecha concreta.') ?></p>
     </div>
     <?php if (Auth::tienePermiso('eventos.crear')): ?>
-    <a href="<?= e(url_admin('eventos', 'nuevo')) ?>" class="btn btn-primary">
-        <i class="bi bi-plus-lg me-1"></i>Nuevo evento
-    </a>
+    <div class="d-flex flex-wrap gap-2">
+        <?php if (Auth::tienePermiso('eventos.publicar') && Auth::tieneAlcanceGlobal()): ?>
+        <a href="<?= e(url_admin('eventos', 'importar')) ?>" class="btn btn-outline-secondary">
+            <i class="bi bi-upload me-1"></i>Importar agenda
+        </a>
+        <?php endif; ?>
+        <a href="<?= e(url_admin('eventos', 'nuevo')) ?>" class="btn btn-primary">
+            <i class="bi bi-plus-lg me-1"></i>Nuevo evento
+        </a>
+    </div>
     <?php endif; ?>
 </div>
 

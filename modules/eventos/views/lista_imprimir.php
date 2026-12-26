@@ -85,7 +85,7 @@ $publicados = count(array_filter($eventos, static fn ($ev) => (int) $ev['publica
     <?php $rep_titulo = 'Eventos'; require BASE_PATH . '/shared/views/parciales/encabezado_reporte.php'; ?>
     <p class="li-datos">
         <?= count($eventos) === 1 ? '1 evento' : count($eventos) . ' eventos' ?>
-        <?php if ($eventos): ?>(<?= $publicados ?> publicados, <?= count($eventos) - $publicados ?> en borrador)<?php endif; ?>
+        <?php if ($eventos): ?>(<?= $publicados ?> publicados, <?= count($eventos) - $publicados ?> sin publicar)<?php endif; ?>
         <?php if ($filtros): ?> · <?= e(implode(' · ', $filtros)) ?><?php endif; ?>
         · Impreso el <?= e(fecha_larga(date('Y-m-d'))) ?>
     </p>
@@ -140,7 +140,7 @@ $publicados = count(array_filter($eventos, static fn ($ev) => (int) $ev['publica
                     <div class="li-sub"><?= e($ev['pastoral_nombre'] ?? 'General de la parroquia') ?></div>
                 </td>
                 <td class="li-sub"><?= e($lugar ? implode(' · ', $lugar) : '—') ?></td>
-                <td class="li-estado <?= $ev['publicado'] ? '' : 'li-borrador' ?>"><?= $ev['publicado'] ? 'Publicado' : 'Borrador' ?></td>
+                <td class="li-estado <?= $ev['publicado'] ? '' : 'li-borrador' ?>"><?= e(EventoModel::ESTADOS[EventoModel::estado($ev)][0]) ?></td>
             </tr>
             <?php endforeach; ?>
         </tbody>

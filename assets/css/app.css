@@ -676,6 +676,8 @@ a.evento-linea:hover {
     );
 }
 
+.evento-punto.es-autorizado::before { content: '✓ '; }
+
 .evento-punto.es-borrador {
     opacity: .65;
     border: 1px dashed rgba(255, 255, 255, .8);

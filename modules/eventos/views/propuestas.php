@@ -14,8 +14,9 @@ $subtitulo = $global
 require __DIR__ . '/_pestanas.php';
 
 $MESES_CORTOS = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
-$ESTADOS = ['borradores' => 'Solo borradores', 'todos' => 'Borradores y publicados', 'publicados' => 'Solo publicados'];
-$comunes = ($estado !== 'borradores' ? ['estado' => $estado] : [])
+$ESTADOS = ['todos' => 'Todos', 'borradores' => 'Solo borradores',
+            'autorizados' => 'Solo autorizados', 'publicados' => 'Solo publicados'];
+$comunes = ($estado !== 'todos' ? ['estado' => $estado] : [])
          + ($filtroCentro !== '' ? ['centro' => $filtroCentro] : []);
 
 /**
@@ -57,13 +58,13 @@ $fila = static function (?array $pastoral, string $nombre, int $nivel, bool $esC
                      . ($ev['todo_el_dia'] ? '' : ' · ' . hora_corta(substr((string) $ev['fecha_inicio'], 11)))
                      . ($ev['lugar'] ? ' · ' . $ev['lugar'] : '')
                      . ($ev['centro_nombre'] ? ' · ' . $ev['centro_nombre'] : '')
-                     . ($ev['publicado'] ? ' · publicado' : ' · borrador');
+                     . ' · ' . mb_strtolower(EventoModel::ESTADOS[EventoModel::estado($ev)][0]);
             $marca = $ev['url'] ? 'a' : 'span';
             ?>
             <<?= $marca ?> <?= $ev['url'] ? 'href="' . e($ev['url']) . '"' : '' ?>
-                class="propuesta <?= $ev['publicado'] ? '' : 'es-borrador' ?>"
+                class="propuesta es-<?= EventoModel::estado($ev) ?>"
                 style="--color:<?= e($ev['color'] ?: '#1e4d8b') ?>" title="<?= e($detalle) ?>">
-                <span class="propuesta-dia"><?= e($dias) ?></span>
+                <span class="propuesta-dia"><?= ['borrador' => '', 'autorizado' => '✓ ', 'publicado' => '● '][EventoModel::estado($ev)] ?><?= e($dias) ?></span>
                 <span class="propuesta-titulo"><?= e($ev['titulo']) ?></span>
             </<?= $marca ?>>
             <?php endforeach; ?>
@@ -83,6 +84,12 @@ $fila = static function (?array $pastoral, string $nombre, int $nivel, bool $esC
             <a href="<?= e(url_admin('eventos', 'propuestas', ['anio' => $unAnio] + $comunes)) ?>"
                class="btn <?= $anio === $unAnio ? 'btn-primary' : 'btn-outline-secondary' ?>"><?= (int) $unAnio ?></a>
             <?php endforeach; ?>
+            <?php if ($siguiente !== null): ?>
+            <a href="<?= e(url_admin('eventos', 'propuestas', ['anio' => $siguiente] + $comunes)) ?>"
+               class="btn btn-outline-secondary" title="Abrir las propuestas de <?= (int) $siguiente ?>">
+                <i class="bi bi-plus-lg"></i> <?= (int) $siguiente ?>
+            </a>
+            <?php endif; ?>
         </div>
     </div>
 
@@ -125,10 +132,14 @@ $fila = static function (?array $pastoral, string $nombre, int $nivel, bool $esC
     </form>
 </div>
 
+<p class="small text-muted mb-2">
+    Borrador: borde punteado. <strong>✓</strong> Autorizado, falta publicar. <strong>●</strong> Publicado.
+</p>
+
 <div class="row g-3 mb-3">
     <div class="col-sm-4 col-lg-3">
         <div class="card border-0 shadow-sm h-100"><div class="card-body py-3">
-            <div class="small text-muted"><?= ['borradores' => 'Fechas propuestas (borrador)', 'todos' => 'Fechas capturadas', 'publicados' => 'Eventos publicados'][$estado] ?> en <?= (int) $anio ?></div>
+            <div class="small text-muted"><?= ['borradores' => 'Fechas en borrador', 'autorizados' => 'Fechas autorizadas', 'todos' => 'Fechas capturadas', 'publicados' => 'Eventos publicados'][$estado] ?> en <?= (int) $anio ?></div>
             <div class="h3 fw-bold mb-0"><?= (int) $total ?></div>
         </div></div>
     </div>

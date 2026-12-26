@@ -36,6 +36,7 @@ import calendar
 import datetime
 import io
 import os
+import posixpath
 import re
 import sys
 import unicodedata
@@ -46,9 +47,9 @@ from collections import Counter, defaultdict
 SS = '{http://schemas.openxmlformats.org/spreadsheetml/2006/main}'
 XDR = '{http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing}'
 DML = '{http://schemas.openxmlformats.org/drawingml/2006/main}'
+RID = '{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id'
 
-ANIO = 2026
-AMARILLO = 'FFFFFF00'
+ANIO = 2026                     # --anio lo cambia
 # Un cuadro se considera "sobre" una celda si la cubre al menos este tanto por
 # uno de lo que cubre la celda que más solapa. Los cuadros de texto se dibujan
 # más anchos que la celda y desbordan a las vecinas.
@@ -75,6 +76,7 @@ CENTROS = [
     (r'(?:casa\s+de\s+oraci[oó]n\s+)?santo\s+tom[aá]s', 'Casa de Oración Santo Tomás', None),
     (r'(?:casa\s+de\s+oraci[oó]n\s+)?san\s+jos[eé]', 'Casa de Oración San José', None),
     (r'(?:c\.?\s*|centro\s+)?jes[uú]s\s+el\s+(?:se[nñ]or|sr\.?)', 'Jesús el Señor', 3),
+    (r'(?:(?:c\.|centro)\s*)?c?jsr', 'Jesús el Señor', 3),
     (r'(?:c\.?\s*|centro\s+)?san\s+p[ií]o(?:\s+de\s+pietrelcina)?',
      'San Pío de Pietrelcina', 2),
     (r'sede', 'Parroquia Nuestra Señora de la Paz', 1),
@@ -84,7 +86,7 @@ CENTROS = [
 PASTORALES = [
     (16, 'MESC', ['mesc', 'ministro extraordinario', 'ministros']),
     (18, 'Catecismo', ['catequesis', 'catequista', 'catecismo', 'prebautismal']),
-    (21, 'Lectores', ['proclamador', 'lector']),
+    (21, 'Proclamadores', ['proclamador', 'lector']),
     (22, 'AMA', ['club ama', 'grupo ama', 'adulto mayor', 'abuelos']),
     (23, 'Raíces', ['raices', 'raíces']),
     (24, 'Grupo JECSA', ['jecsa']),
@@ -144,49 +146,58 @@ def desespaciar(texto: str) -> tuple[str, bool]:
 # --------------------------------------------------------------------------- #
 # lectura del xlsx
 # --------------------------------------------------------------------------- #
+def _relaciones(z, parte):
+    """{Id: (tipo, ruta dentro del zip)} de una parte del xlsx."""
+    carpeta, nombre = posixpath.split(parte)
+    raiz = ET.fromstring(z.read(f'{carpeta}/_rels/{nombre}.rels'))
+    salida = {}
+    for r in raiz:
+        destino = r.get('Target')
+        ruta = (destino.lstrip('/') if destino.startswith('/')
+                else posixpath.normpath(posixpath.join(carpeta, destino)))
+        salida[r.get('Id')] = (r.get('Type', '').rsplit('/', 1)[-1], ruta)
+    return salida
+
+
+def _partes_de_la_agenda(z):
+    """(hoja, dibujo) de la pestaña «AGENDA <año>»; si el libro no tiene una con
+    ese nombre, de la primera. El libro de 2027 trae otras pestañas delante."""
+    libro = ET.fromstring(z.read('xl/workbook.xml'))
+    pestanas = list(libro.find(SS + 'sheets'))
+    elegida = next((p for p in pestanas
+                    if p.get('name', '').strip().upper() == f'AGENDA {ANIO}'), pestanas[0])
+    hoja = _relaciones(z, 'xl/workbook.xml')[elegida.get(RID)][1]
+    dibujo = next(ruta for tipo, ruta in _relaciones(z, hoja).values() if tipo == 'drawing')
+    return hoja, dibujo
+
+
 class Hoja:
-    """Rejilla y cuadros de texto de la hoja AGENDA 2026."""
+    """Rejilla y cuadros de texto de la hoja de la agenda."""
 
     def __init__(self, ruta: str):
         with zipfile.ZipFile(ruta) as z:
-            self.styles = ET.fromstring(z.read('xl/styles.xml'))
-            self.sheet = ET.fromstring(z.read('xl/worksheets/sheet1.xml'))
-            self.drawing = ET.fromstring(z.read('xl/drawings/drawing1.xml'))
+            hoja, dibujo = _partes_de_la_agenda(z)
+            self.sheet = ET.fromstring(z.read(hoja))
+            self.drawing = ET.fromstring(z.read(dibujo))
             try:
                 shared = ET.fromstring(z.read('xl/sharedStrings.xml'))
             except KeyError:
                 shared = []
         self.cadenas = [''.join(t.text or '' for t in si.iter(SS + 't')) for si in shared]
-        self._leer_estilos()
         self._leer_celdas()
         self._leer_dimensiones()
         self.cuadros = list(self._leer_cuadros())
 
-    # -- estilos ------------------------------------------------------------ #
-    def _leer_estilos(self):
-        rellenos = []
-        for f in self.styles.find(SS + 'fills'):
-            pf = f.find(SS + 'patternFill')
-            color = None
-            if pf is not None and pf.get('patternType') not in (None, 'none'):
-                fg = pf.find(SS + 'fgColor')
-                if fg is not None:
-                    color = fg.get('rgb') or ('tema' + str(fg.get('theme')))
-            rellenos.append(color)
-        self._xf = [int(x.get('fillId') or 0) for x in self.styles.find(SS + 'cellXfs')]
-        self._rellenos = rellenos
-
     def _leer_celdas(self):
-        self.valor, self.relleno = {}, {}
+        self.valor = {}
         for fila in self.sheet.find(SS + 'sheetData'):
             for c in fila:
-                ref, s, t = c.get('r'), int(c.get('s') or 0), c.get('t')
+                ref, t = c.get('r'), c.get('t')
                 v = c.find(SS + 'v')
                 x = v.text if v is not None else None
                 if t == 's' and x is not None:
                     x = self.cadenas[int(x)]
                 self.valor[ref] = x or ''
-                self.relleno[ref] = self._rellenos[self._xf[s]] if s < len(self._xf) else None
 
     def _leer_dimensiones(self):
         # Ancho de columna: unidades de carácter -> píxeles -> EMU (1 px = 9525).
@@ -335,7 +346,7 @@ class Calendario:
             if nombre not in MESES or not c['filas'] or not c['cols']:
                 continue
             fila = c['filas'][0][0]
-            if fila not in (1, 2, 9, 10):
+            if fila not in (1, 2, 8, 9, 10):
                 continue
             banda = 1 if fila <= 2 else 2
             bloque = self._bloque(c['cols'][0][0])
@@ -353,15 +364,8 @@ class Calendario:
                 for i, dia in [(0, 'DOM'), (1, 'LUN'), (2, 'MAR'), (3, 'MIE')]:
                     if blanco and self.hoja.valor.get(f'{col_nombre(b + i)}{f_dias}'):
                         self.colmes[(banda, b + i)] = (blanco, dia)
-                amarilla = any(self.hoja.relleno.get(f'{col_nombre(b + i)}{f_dias}') == AMARILLO
-                               for i in (5, 6, 7))
-                if not amarilla:
-                    for i, dia in [(5, 'JUE'), (6, 'VIE'), (7, 'SAB')]:
-                        if blanco and self.hoja.valor.get(f'{col_nombre(b + i)}{f_dias}'):
-                            self.colmes[(banda, b + i)] = (blanco, dia)
-                    continue
-                # Mitad amarilla: se deduce del patrón de números de día y se
-                # confirma con la regla «mes amarillo = 12 - mes blanco».
+                # Jueves a sábado es otro mes. No se reconoce por el color de
+                # fondo (en 2027 no viene), sino por los números de día.
                 posibles = None
                 for i, dia in [(5, 'JUE'), (6, 'VIE'), (7, 'SAB')]:
                     col = col_nombre(b + i)
@@ -1164,7 +1168,7 @@ def escribir(ruta_salida, hoja, cal, eventos, semanales, n_paneles):
 
     # --- Resumen ---
     ws = wb.create_sheet('Resumen')
-    ws.append(['Agenda 2026 — extracción automática'])
+    ws.append([f'Agenda {ANIO} — extracción automática'])
     ws['A1'].font = Font(bold=True, size=13)
     ws.append([])
     ws.append(['Cuadros de texto en la hoja', len(hoja.cuadros)])
@@ -1193,11 +1197,9 @@ def escribir(ruta_salida, hoja, cal, eventos, semanales, n_paneles):
                 if v and v[0] not in amarillo:
                     amarillo.append(v[0])
             blanco = cal.dommie.get((banda, b))
-            hay = any(hoja.relleno.get(f'{col_nombre(b + i)}{f_dias}') == AMARILLO
-                      for i in (5, 6, 7))
             ws.append([banda, f'{col_nombre(b)}-{col_nombre(b + 7)}',
                        NOMMES.get(blanco, '—'),
-                       ', '.join(NOMMES[x] for x in amarillo) + ('' if hay else ' (sin amarillo)')
+                       ', '.join(NOMMES[x] for x in amarillo) 
                        if amarillo else '—'])
     anchos(ws, [42, 12, 12, 30])
     ws.column_dimensions['A'].width = 46
@@ -1296,6 +1298,51 @@ def a_json(ruta_xlsx: str, ruta_json: str):
     print(f'\nEscrito: {ruta_json}')
 
 
+# Nombre de la pestaña «Pastoral» → nombre en la tabla `pastorales`, que es el
+# que busca el importador del panel.
+PASTORAL_EN_EL_SITIO = {
+    'MESC': 'Ministro Extraordinario de la Sagrada Comunión',
+    'Catecismo': 'Catequesis',
+    'Grupo JECSA': 'JECSA',
+}
+
+COLUMNAS_CSV = ['fecha', 'fecha_fin', 'hora', 'hora_fin', 'titulo', 'lugar', 'pastoral',
+                'tipo', 'descripcion', 'omitir', 'revisar']
+
+
+def a_csv(ruta_xlsx: str, ruta_csv: str):
+    """Pasa el xlsx ya revisado al CSV que se sube en el panel (Eventos → Importar).
+
+    Dos columnas opcionales de la hoja «Eventos» viajan tal cual: «Omitir»
+    (cualquier texto: la fila llega desmarcada a la revisión) y «Revisar»
+    (una nota para quien autoriza).
+    """
+    import csv
+    from openpyxl import load_workbook
+
+    ws = load_workbook(ruta_xlsx, data_only=True)['Eventos']
+    cabeceras = [c.value for c in next(ws.iter_rows(max_row=1))]
+    n = 0
+    with io.open(ruta_csv, 'w', encoding='utf-8-sig', newline='') as salida:
+        w = csv.DictWriter(salida, COLUMNAS_CSV)
+        w.writeheader()
+        for fila in ws.iter_rows(min_row=2, values_only=True):
+            f = {k: ('' if v is None else str(v).strip()) for k, v in zip(cabeceras, fila)}
+            if not f.get('Fecha inicio'):
+                continue
+            pastoral = f.get('Pastoral', '')
+            w.writerow(dict(
+                fecha=f['Fecha inicio'][:10], fecha_fin=f.get('Fecha fin', '')[:10],
+                hora=f.get('Hora', '')[:5], hora_fin=f.get('Hora fin', '')[:5],
+                titulo=f.get('Título', ''), lugar=f.get('Lugar', ''),
+                pastoral=PASTORAL_EN_EL_SITIO.get(pastoral, pastoral),
+                tipo=f.get('Clasificación', '') or 'evento',
+                descripcion=f.get('Texto original', ''),
+                omitir=f.get('Omitir', ''), revisar=f.get('Revisar', '')))
+            n += 1
+    print(f'Filas ......................... {n}\nEscrito: {ruta_csv}')
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -1304,11 +1351,28 @@ def main():
     p.add_argument('--a-json', metavar='ARCHIVO.json',
                    help='no extrae: convierte el xlsx ya revisado al JSON que '
                         'lee importar_agenda.php')
+    p.add_argument('--a-csv', metavar='ARCHIVO.csv',
+                   help='no extrae: convierte el xlsx ya revisado (-o) al CSV que se '
+                        'sube en el panel')
+    p.add_argument('--anio', type=int, default=2026, help='año de la agenda')
     args = p.parse_args()
+
+    global ANIO
+    ANIO = args.anio
+    if args.entrada == 'agenda 2026.xlsx':
+        args.entrada = f'agenda {ANIO}.xlsx'
+    if args.salida == 'agenda-2026-extraida.xlsx':
+        args.salida = f'agenda-{ANIO}-extraida.xlsx'
+
+    if args.a_csv:
+        if not os.path.isfile(args.salida):
+            sys.exit(f'No encuentro «{args.salida}».')
+        a_csv(args.salida, args.a_csv)
+        return
 
     if args.a_json:
         revisado = args.entrada if args.entrada.endswith('.xlsx') and os.path.isfile(
-            args.entrada) and args.entrada != 'agenda 2026.xlsx' else args.salida
+            args.entrada) and args.entrada != f'agenda {ANIO}.xlsx' else args.salida
         if not os.path.isfile(revisado):
             sys.exit(f'No encuentro «{revisado}».')
         print(f'Leyendo el xlsx revisado: {revisado}')

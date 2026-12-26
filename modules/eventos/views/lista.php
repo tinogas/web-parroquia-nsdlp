@@ -11,6 +11,10 @@ $porEstado   = $filtro !== 'todos' ? ['filtro' => $filtro] : [];
 $porPastoral = $filtroPastoral !== '' ? ['pastoral' => $filtroPastoral] : [];
 $porCentro   = $filtroCentro !== '' ? ['centro' => $filtroCentro] : [];
 $porAmbito   = $porPastoral + $porCentro;   // pastoral y sede viajan juntas
+$puedeAutorizar = Auth::esAdmin();
+$puedePublicar  = Auth::tienePermiso('eventos.publicar');
+$conLote        = $puedeAutorizar || $puedePublicar;
+$porLote        = $porEstado + $porFecha + $porAmbito;
 $MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio',
           'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 ?>
@@ -23,6 +27,8 @@ $MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio',
            class="btn <?= $filtro === 'publicados' ? 'btn-primary' : 'btn-outline-secondary' ?>">Publicados</a>
         <a href="<?= e(url_admin('eventos', '', ['filtro' => 'borradores'] + $porFecha + $porAmbito)) ?>"
            class="btn <?= $filtro === 'borradores' ? 'btn-primary' : 'btn-outline-secondary' ?>">Borradores</a>
+        <a href="<?= e(url_admin('eventos', '', ['filtro' => 'autorizados'] + $porFecha + $porAmbito)) ?>"
+           class="btn <?= $filtro === 'autorizados' ? 'btn-primary' : 'btn-outline-secondary' ?>">Autorizados</a>
     </div>
 
     <form method="GET" action="<?= e(url_admin('eventos')) ?>" class="row g-2 align-items-end">
@@ -143,6 +149,32 @@ $MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio',
 </p>
 <?php endif; ?>
 
+<?php if ($conLote && $listado['filas']): ?>
+<?php /* Las casillas y botones de la tabla pertenecen a este formulario por su
+         atributo form: así no se anida con los de eliminar. */ ?>
+<form method="POST" accept-charset="UTF-8" id="lote" class="d-flex flex-wrap align-items-center gap-3 mb-2">
+    <input type="hidden" name="_csrf" value="<?= e($csrf) ?>">
+    <div class="form-check mb-0">
+        <input class="form-check-input" type="checkbox" name="todo_filtro" id="todo_filtro" value="1">
+        <label class="form-check-label small" for="todo_filtro">
+            Todos los <?= (int) $listado['total'] ?> de este filtro, no solo los marcados
+        </label>
+    </div>
+    <?php if ($puedeAutorizar): ?>
+    <button type="submit" class="btn btn-sm btn-outline-info" data-lote="autorizar"
+            formaction="<?= e(url_post('admin', 'eventos', 'autorizar', $porLote)) ?>">
+        <i class="bi bi-check2-circle me-1"></i>Autorizar
+    </button>
+    <?php endif; ?>
+    <?php if ($puedePublicar): ?>
+    <button type="submit" class="btn btn-sm btn-outline-success" data-lote="publicar"
+            formaction="<?= e(url_post('admin', 'eventos', 'publicar', $porLote)) ?>">
+        <i class="bi bi-globe me-1"></i>Publicar
+    </button>
+    <?php endif; ?>
+</form>
+<?php endif; ?>
+
 <div class="card border-0 shadow-sm">
     <?php if (!$listado['filas']): ?>
         <div class="card-body text-center py-5">
@@ -161,6 +193,10 @@ $MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio',
         <table class="table table-hover align-middle mb-0">
             <thead class="table-light">
                 <tr>
+                    <?php if ($conLote): ?>
+                    <th style="width:2rem"><input class="form-check-input" type="checkbox" id="marcar_todos"
+                                               aria-label="Marcar todos los de esta página"></th>
+                    <?php endif; ?>
                     <th>Evento</th>
                     <th class="d-none d-md-table-cell">Fecha</th>
                     <th class="d-none d-lg-table-cell">Lugar</th>
@@ -182,6 +218,11 @@ $MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio',
                 $puedeDuplicar = $suyo && Auth::tienePermiso('eventos.crear');
                 ?>
                 <tr>
+                    <?php if ($conLote): ?>
+                    <td><input class="form-check-input casilla-evento" type="checkbox" form="lote" name="ids[]"
+                               value="<?= (int) $evento['id'] ?>" <?= $suyo ? '' : 'disabled' ?>
+                               aria-label="Marcar «<?= e($evento['titulo']) ?>»"></td>
+                    <?php endif; ?>
                     <td>
                         <span class="badge rounded-pill me-1" style="background:<?= e($evento['color'] ?: '#1e4d8b') ?>;width:.6rem;height:.6rem;padding:0"></span>
                         <span class="fw-semibold"><?= e($evento['titulo']) ?></span>
@@ -206,13 +247,20 @@ $MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio',
                     </td>
                     <td class="d-none d-lg-table-cell small text-muted"><?= e($evento['lugar'] ?: '—') ?></td>
                     <td class="d-none d-md-table-cell">
-                        <?php if ($evento['publicado']): ?>
-                            <span class="badge bg-success-subtle text-success-emphasis">Publicado</span>
-                        <?php else: ?>
-                            <span class="badge bg-warning-subtle text-warning-emphasis">Borrador</span>
-                        <?php endif; ?>
+                        <?php [$etiqueta, $color] = EventoModel::ESTADOS[EventoModel::estado($evento)]; ?>
+                        <span class="badge bg-<?= $color ?>-subtle text-<?= $color ?>-emphasis"><?= e($etiqueta) ?></span>
                     </td>
                     <td class="text-end text-nowrap">
+                        <?php if ($puedeAutorizar && $suyo && !$evento['autorizado']): ?>
+                        <button type="submit" form="lote" name="uno" value="<?= (int) $evento['id'] ?>"
+                                formaction="<?= e(url_post('admin', 'eventos', 'autorizar', $porLote)) ?>"
+                                class="btn btn-sm btn-outline-info" title="Autorizar"><i class="bi bi-check2-circle"></i></button>
+                        <?php endif; ?>
+                        <?php if ($puedePublicar && $suyo && $evento['autorizado'] && !$evento['publicado']): ?>
+                        <button type="submit" form="lote" name="uno" value="<?= (int) $evento['id'] ?>"
+                                formaction="<?= e(url_post('admin', 'eventos', 'publicar', $porLote)) ?>"
+                                class="btn btn-sm btn-outline-success" title="Publicar"><i class="bi bi-globe"></i></button>
+                        <?php endif; ?>
                         <?php if ($evento['publicado']): ?>
                         <a href="<?= e(url_publica('eventos', ['slug' => $evento['slug']])) ?>"
                            class="btn btn-sm btn-outline-secondary" target="_blank" title="Ver en el sitio">
@@ -279,3 +327,28 @@ require BASE_PATH . '/shared/views/parciales/paginacion.php';
         </div>
     </div>
 <?php endforeach; ?>
+
+<script>
+(function () {
+    'use strict';
+    var todos = document.getElementById('marcar_todos');
+    var lote  = document.getElementById('lote');
+    if (!lote) { return; }
+    if (todos) {
+        todos.addEventListener('change', function () {
+            document.querySelectorAll('.casilla-evento:not(:disabled)').forEach(function (c) { c.checked = todos.checked; });
+        });
+    }
+    // Cambiar muchos de golpe pide confirmación.
+    lote.addEventListener('submit', function (ev) {
+        var boton = ev.submitter;
+        if (!boton || !boton.dataset.lote) { return; }
+        var cuantos = document.getElementById('todo_filtro').checked
+            ? <?= (int) $listado['total'] ?>
+            : document.querySelectorAll('.casilla-evento:checked').length;
+        if (cuantos && !window.confirm('¿Seguro que quieres ' + boton.dataset.lote + ' ' + cuantos + ' evento(s)?')) {
+            ev.preventDefault();
+        }
+    });
+})();
+</script>

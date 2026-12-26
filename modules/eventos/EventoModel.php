@@ -61,6 +61,22 @@ class EventoModel extends Model
         );
     }
 
+    /** estado => [etiqueta, color de Bootstrap] */
+    public const ESTADOS = [
+        'borrador'   => ['Borrador',   'warning'],
+        'autorizado' => ['Autorizado', 'info'],
+        'publicado'  => ['Publicado',  'success'],
+    ];
+
+    /** 'borrador', 'autorizado' (falta publicarlo) o 'publicado'. */
+    public static function estado(array $evento): string
+    {
+        if (!empty($evento['publicado'])) {
+            return 'publicado';
+        }
+        return !empty($evento['autorizado']) ? 'autorizado' : 'borrador';
+    }
+
     private const SELECT_LISTA =
         'SELECT e.*, u.nombre AS autor, p.nombre AS pastoral_nombre, c.nombre AS centro_nombre
            FROM eventos e
@@ -82,8 +98,10 @@ class EventoModel extends Model
 
         if ($filtro === 'publicados') {
             $condiciones[] = 'e.publicado = 1';
+        } elseif ($filtro === 'autorizados') {
+            $condiciones[] = 'e.publicado = 0 AND e.autorizado = 1';
         } elseif ($filtro === 'borradores') {
-            $condiciones[] = 'e.publicado = 0';
+            $condiciones[] = 'e.publicado = 0 AND e.autorizado = 0';
         }
 
         [$condicionFecha, $paramsFecha] = $this->condicionFecha($anio, $mes, $dia);
@@ -192,6 +210,57 @@ class EventoModel extends Model
     public function porId(int $id): ?array
     {
         return $this->fetchOne('SELECT * FROM eventos WHERE id = :id', [':id' => $id]);
+    }
+
+    /**
+     * El evento que ya ocupa ese horario en ese lugar, o null. Cuenta borradores
+     * y publicados. El lugar es la sede más el texto de «Lugar»; si va vacío, el
+     * nombre de la sede.
+     *
+     * Con hora, choca lo que se encima. Los de todo el día solo chocan con uno
+     * del mismo título: un mismo día lleva varias celebraciones y avisos.
+     *
+     * @param array $datos titulo, fecha_inicio, fecha_fin, todo_el_dia, lugar, centro_id
+     */
+    public function choqueDeHorario(array $datos, int $exceptoId = 0): ?array
+    {
+        $lugar  = trim((string) $datos['lugar']);
+        $params = [
+            ':id'      => $exceptoId,
+            ':centro'  => $datos['centro_id'],
+            ':centro2' => $datos['centro_id'],
+            ':lugar'   => $lugar,
+        ];
+
+        if ($datos['todo_el_dia']) {
+            $cuando = 'e.todo_el_dia = 1 AND DATE(e.fecha_inicio) = :dia AND e.titulo = :titulo';
+            $params += [':dia' => substr($datos['fecha_inicio'], 0, 10), ':titulo' => $datos['titulo']];
+        } else {
+            $cuando = 'e.todo_el_dia = 0 AND (e.fecha_inicio = :inicio
+                       OR (e.fecha_inicio < :fin AND COALESCE(e.fecha_fin, e.fecha_inicio) > :inicio2))';
+            $params += [
+                ':inicio'  => $datos['fecha_inicio'],
+                ':inicio2' => $datos['fecha_inicio'],
+                ':fin'     => $datos['fecha_fin'] ?: $datos['fecha_inicio'],
+            ];
+            // Sin sede ni lugar no hay espacio que ocupar: solo la copia exacta.
+            if ($lugar === '' && $datos['centro_id'] === null) {
+                $cuando .= ' AND e.titulo = :titulo';
+                $params[':titulo'] = $datos['titulo'];
+            }
+        }
+
+        return $this->fetchOne(
+            "SELECT e.id, e.titulo, e.fecha_inicio, e.todo_el_dia,
+                    COALESCE(NULLIF(TRIM(e.lugar), ''), c.nombre, '') AS donde
+               FROM eventos e LEFT JOIN centros c ON c.id = e.centro_id
+              WHERE e.id <> :id AND e.centro_id <=> :centro
+                AND COALESCE(NULLIF(TRIM(e.lugar), ''), c.nombre, '')
+                    = COALESCE(NULLIF(:lugar, ''), (SELECT nombre FROM centros WHERE id = :centro2), '')
+                AND {$cuando}
+              ORDER BY e.fecha_inicio LIMIT 1",
+            $params
+        );
     }
 
     public function porSlugPublicado(string $slug): ?array
@@ -376,7 +445,7 @@ class EventoModel extends Model
 
         return $this->fetchAll(
             'SELECT e.id, e.slug, e.titulo, e.fecha_inicio, e.fecha_fin, e.todo_el_dia,
-                    e.lugar, e.color, e.publicado, e.pastoral_id, e.centro_id,
+                    e.lugar, e.color, e.publicado, e.autorizado, e.pastoral_id, e.centro_id,
                     p.nombre AS pastoral_nombre, c.nombre AS centro_nombre
                FROM eventos e
                LEFT JOIN pastorales p ON p.id = e.pastoral_id
@@ -397,16 +466,83 @@ class EventoModel extends Model
         return $this->entreFechas($primero, $ultimo, $pastoralId);
     }
 
+    /** Lo que ImportadorAgenda necesita para no duplicar. */
+    public function paraImportar(): array
+    {
+        return $this->fetchAll('SELECT titulo, fecha_inicio, pastoral_id, publicado FROM eventos');
+    }
+
+    /**
+     * Crea las filas ya revisadas por ImportadorAgenda, todas o ninguna. Vuelve
+     * a mirar el calendario por si alguien capturó algo mientras se revisaba.
+     *
+     * @return array{0: int, 1: int, 2: int[]} creadas, omitidas y los ids creados
+     */
+    public function importar(array $filas, int $publicado, int $usuarioId): array
+    {
+        $clave = static fn (string $inicio, string $titulo): string =>
+            $inicio . '|' . ImportadorAgenda::comparable($titulo);
+        $antes = [];
+        foreach ($this->paraImportar() as $e) {
+            $antes[$clave($e['fecha_inicio'], $e['titulo'])] = true;
+        }
+
+        $creadas = $omitidas = 0;
+        $ids = [];
+        $this->beginTransaction();
+        try {
+            foreach ($filas as $f) {
+                $inicio = $f['fecha'] . ' ' . ($f['hora'] ?: '00:00') . ':00';
+                if (isset($antes[$clave($inicio, $f['titulo'])])) {
+                    $omitidas++;
+                    continue;
+                }
+                $fin = null;
+                if ($f['fecha_fin'] !== '') {
+                    $fin = $f['fecha_fin'] . ' ' . ($f['hora_fin'] ?: '23:59') . ':00';
+                } elseif ($f['hora_fin'] !== '') {
+                    $fin = $f['fecha'] . ' ' . $f['hora_fin'] . ':00';
+                }
+                $descripcion = ImportadorAgenda::comparable($f['descripcion']) === ImportadorAgenda::comparable($f['titulo'])
+                    ? '' : $f['descripcion'];
+
+                $nuevo = $this->crear([
+                    'slug'         => Slug::unico($f['titulo'] . ' ' . $f['fecha'], 'eventos'),
+                    'titulo'       => $f['titulo'],
+                    'descripcion'  => $descripcion !== '' ? '<p>' . htmlspecialchars($descripcion, ENT_QUOTES, 'UTF-8') . '</p>' : null,
+                    'imagen'       => null,
+                    'lugar'        => $f['lugar'] ?: null,
+                    'fecha_inicio' => $inicio,
+                    'fecha_fin'    => $fin,
+                    'todo_el_dia'  => $f['hora'] === '' ? 1 : 0,
+                    'pastoral_id'  => $f['pastoral_id'],
+                    'centro_id'    => $f['centro_id'],
+                    'color'        => $f['color'],
+                    'publicado'    => $publicado,
+                ], $usuarioId);
+                $this->sellarAutorizacion($nuevo, $usuarioId);
+                $creadas++;
+                $ids[] = $nuevo;
+            }
+            $this->commit();
+        } catch (Throwable $e) {
+            $this->rollback();
+            throw $e;
+        }
+
+        return [$creadas, $omitidas, $ids];
+    }
+
     public function crear(array $datos, int $usuarioId): int
     {
         $this->execute(
             'INSERT INTO eventos
                 (slug, titulo, descripcion, imagen, lugar, fecha_inicio, fecha_fin,
-                 todo_el_dia, pastoral_id, centro_id, color, publicado,
+                 todo_el_dia, pastoral_id, centro_id, color, publicado, autorizado,
                  destacado, cuenta_regresiva, usuario_id)
              VALUES
                 (:slug, :titulo, :descripcion, :imagen, :lugar, :inicio, :fin,
-                 :todoDia, :pastoral, :centro, :color, :publicado,
+                 :todoDia, :pastoral, :centro, :color, :publicado, :autorizado,
                  :destacado, :cuentaRegresiva, :usuario)',
             $this->parametros($datos) + [':usuario' => $usuarioId]
         );
@@ -420,9 +556,40 @@ class EventoModel extends Model
                 SET slug = :slug, titulo = :titulo, descripcion = :descripcion, imagen = :imagen,
                     lugar = :lugar, fecha_inicio = :inicio, fecha_fin = :fin, todo_el_dia = :todoDia,
                     pastoral_id = :pastoral, centro_id = :centro, color = :color, publicado = :publicado,
-                    destacado = :destacado, cuenta_regresiva = :cuentaRegresiva
+                    autorizado = :autorizado, destacado = :destacado, cuenta_regresiva = :cuentaRegresiva
               WHERE id = :id',
             $this->parametros($datos) + [':id' => $id]
+        );
+    }
+
+    /** Anota quién y cuándo autorizó; si ya no está autorizado, lo borra. */
+    public function sellarAutorizacion(int $id, int $usuarioId): void
+    {
+        $this->execute(
+            'UPDATE eventos
+                SET autorizado_por = IF(autorizado = 1, COALESCE(autorizado_por, :usuario), NULL),
+                    autorizado_at  = IF(autorizado = 1, COALESCE(autorizado_at, NOW()), NULL)
+              WHERE id = :id',
+            [':usuario' => $usuarioId, ':id' => $id]
+        );
+    }
+
+    /** Autoriza uno. Devuelve 1 si cambió, 0 si ya lo estaba. */
+    public function autorizar(int $id, int $usuarioId): int
+    {
+        return $this->execute(
+            'UPDATE eventos SET autorizado = 1, autorizado_por = :usuario, autorizado_at = NOW()
+              WHERE id = :id AND autorizado = 0',
+            [':usuario' => $usuarioId, ':id' => $id]
+        );
+    }
+
+    /** Publica uno. El que no está autorizado no se toca. */
+    public function publicar(int $id): int
+    {
+        return $this->execute(
+            'UPDATE eventos SET publicado = 1 WHERE id = :id AND autorizado = 1 AND publicado = 0',
+            [':id' => $id]
         );
     }
 
@@ -446,6 +613,8 @@ class EventoModel extends Model
             ':centro'      => $datos['centro_id'] ?? null,   // el importador no la manda
             ':color'       => $datos['color'],
             ':publicado'   => $datos['publicado'],
+            // Sin dato, lo que entra publicado entra autorizado (importadores).
+            ':autorizado'  => (int) ($datos['autorizado'] ?? $datos['publicado']),
             // Con ?? porque herramientas/importar_agenda.php no las manda, y
             // un NULL explícito en una columna NOT NULL no toma el DEFAULT.
             ':destacado'       => (int) ($datos['destacado'] ?? 0),

@@ -95,9 +95,24 @@
             }
         }
 
-        $sinLeerTotal = $mensajesSinLeer + $avisosSinLeer + $campanaCambios['total'];
+        // Eventos subidos (al administrador), autorizados y publicados (a su
+        // pastoral). Ver NotificacionModel. Sin la migración, la campana sigue.
+        $eventosSinLeer = 0;
+        $eventosUltimos = [];
+        if (Auth::estaAutenticado() && Auth::tienePermiso('eventos.ver')) {
+            try {
+                require_once BASE_PATH . '/modules/eventos/NotificacionModel.php';
+                $notificacionModel = new NotificacionModel();
+                $eventosSinLeer = $notificacionModel->contarSinLeer((int) $usuario['id']);
+                $eventosUltimos = $eventosSinLeer ? $notificacionModel->sinLeer((int) $usuario['id'], 5) : [];
+            } catch (PDOException $e) {
+                $eventosSinLeer = 0;
+            }
+        }
+
+        $sinLeerTotal = $mensajesSinLeer + $avisosSinLeer + $campanaCambios['total'] + $eventosSinLeer;
         $puedeVerCampana = Auth::tienePermiso('mensajes.ver') || Auth::tienePermiso('avisos.ver')
-                        || $campanaCambios['total'] > 0;
+                        || Auth::tienePermiso('eventos.ver') || $campanaCambios['total'] > 0;
         ?>
         <?php if ($puedeVerCampana): ?>
         <div class="dropdown">
@@ -128,6 +143,30 @@
                 <span class="dropdown-item-text text-muted small mb-0">
                     <i class="bi bi-check2-circle me-1"></i>Nada sin leer.
                 </span>
+                <?php endif; ?>
+
+                <?php if ($eventosUltimos): ?>
+                <h6 class="dropdown-header">
+                    Eventos
+                    <span class="badge rounded-pill bg-danger"><?= (int) $eventosSinLeer ?></span>
+                </h6>
+                <?php foreach ($eventosUltimos as $nt): ?>
+                <a class="dropdown-item d-flex gap-2 align-items-start py-2"
+                   href="<?= e(url_admin('eventos', 'notificacion', ['id' => $nt['id']])) ?>">
+                    <i class="bi <?= e(NotificacionModel::icono($nt['tipo'])) ?> text-dorado mt-1"></i>
+                    <span class="flex-grow-1" style="white-space:normal">
+                        <span class="d-block small fw-semibold"><?= e($nt['titulo']) ?></span>
+                        <span class="d-block small text-muted"><?= e(resumen($nt['detalle'], 110)) ?></span>
+                    </span>
+                </a>
+                <?php endforeach; ?>
+                <a class="dropdown-item small text-muted" href="<?= e(url_admin('eventos', 'notificaciones')) ?>">
+                    <?= $eventosSinLeer > count($eventosUltimos)
+                        ? 'y ' . (int) ($eventosSinLeer - count($eventosUltimos)) . ' más…' : 'Ver todos' ?>
+                </a>
+                <?php if ($campanaCambios['grupos'] || $avisosUltimos || $mensajesUltimos): ?>
+                <hr class="dropdown-divider">
+                <?php endif; ?>
                 <?php endif; ?>
 
                 <?php foreach ($campanaCambios['grupos'] as $grupoCambios): ?>

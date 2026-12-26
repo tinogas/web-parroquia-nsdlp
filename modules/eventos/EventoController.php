@@ -4,6 +4,8 @@ require_once BASE_PATH . '/modules/eventos/EventoModel.php';
 require_once BASE_PATH . '/modules/pastorales/PastoralModel.php';
 require_once BASE_PATH . '/modules/centros/CentroModel.php';
 require_once BASE_PATH . '/core/Calendario.php';
+require_once BASE_PATH . '/modules/eventos/ImportadorAgenda.php';
+require_once BASE_PATH . '/modules/eventos/NotificacionModel.php';
 
 class EventoController extends Controller
 {
@@ -61,7 +63,7 @@ class EventoController extends Controller
                 $ev['pastoral_nombre'] ?? 'General',
                 $ev['centro_nombre'] ?? '',
                 $ev['lugar'] ?? '',
-                $ev['publicado'] ? 'Publicado' : 'Borrador',
+                EventoModel::ESTADOS[EventoModel::estado($ev)][0],
                 $ev['autor'] ?? '',
             ]);
         }
@@ -100,7 +102,7 @@ class EventoController extends Controller
     {
         $filtros = [];
         if ($f['filtro'] !== 'todos') {
-            $filtros[] = $f['filtro'] === 'publicados' ? 'Solo publicados' : 'Solo borradores';
+            $filtros[] = 'Solo ' . $f['filtro'];
         }
         if ($f['anio'] !== null || $f['mes'] !== null || $f['dia'] !== null) {
             $filtros[] = 'Con fecha de inicio ' . $this->descripcionFecha($f['anio'], $f['mes'], $f['dia']);
@@ -129,7 +131,7 @@ class EventoController extends Controller
      */
     private function filtrosDeLista(): array
     {
-        $filtro = in_array($this->getStr('filtro'), ['publicados', 'borradores'], true)
+        $filtro = in_array($this->getStr('filtro'), ['publicados', 'autorizados', 'borradores'], true)
             ? $this->getStr('filtro') : 'todos';
 
         // Cada quien trabaja sobre lo de su pastoral y su sede, más lo general de
@@ -311,16 +313,27 @@ class EventoController extends Controller
     {
         $this->requirePermiso('eventos.ver');
 
-        $hoy    = (int) date('Y');
-        $anio   = $this->getInt('anio', $hoy + 1);
-        $anio   = ($anio >= $hoy - 1 && $anio <= $hoy + 3) ? $anio : $hoy + 1;
-        $estado = $this->estadoSolicitado('borradores');
+        $estado = $this->estadoSolicitado('todos');
 
         $centros = (new CentroModel())->activos();
         [$filtroCentro, $idsCentro] = $this->filtroCentro($centros);
 
         $global     = Auth::tieneAlcanceGlobal();
         $permitidas = $global ? null : Auth::pastoralesPermitidas();
+
+        // Los años salen de lo capturado, más el actual y el que viene. Se puede
+        // abrir uno más que el último: en cuanto tiene una fecha, ya cuenta y
+        // aparece el que le sigue.
+        $hoy        = (int) date('Y');
+        $conEventos = $this->modelo->aniosConEventos($permitidas);
+        $anios      = array_merge($conEventos, [$hoy, $hoy + 1]);
+        $siguiente  = max($anios) + 1;
+        $anio       = $this->getInt('anio', $hoy + 1);
+        if (!in_array($anio, $anios, true) && $anio !== $siguiente) {
+            $anio = $hoy + 1;
+        }
+        $anios = array_unique(array_merge($anios, [$anio]));
+        sort($anios);
 
         $eventos = $this->delEstado(
             $this->modelo->agenda($anio . '-01-01', $anio . '-12-31', $permitidas, $idsCentro),
@@ -362,7 +375,8 @@ class EventoController extends Controller
         $this->render('eventos/propuestas', [
             'titulo'        => 'Eventos — Propuestas ' . $anio,
             'anio'          => $anio,
-            'anios'         => range($hoy - 1, $hoy + 3),
+            'anios'         => $anios,
+            'siguiente'     => in_array($siguiente, $anios, true) ? null : $siguiente,
             'estado'        => $estado,
             'centros'       => $centros,
             'filtroCentro'  => $filtroCentro,
@@ -379,7 +393,7 @@ class EventoController extends Controller
     private function estadoSolicitado(string $omision): string
     {
         $estado = $this->getStr('estado');
-        return in_array($estado, ['todos', 'publicados', 'borradores'], true) ? $estado : $omision;
+        return in_array($estado, ['todos', 'publicados', 'autorizados', 'borradores'], true) ? $estado : $omision;
     }
 
     private function delEstado(array $eventos, string $estado): array
@@ -387,10 +401,10 @@ class EventoController extends Controller
         if ($estado === 'todos') {
             return $eventos;
         }
-        $quierePublicados = $estado === 'publicados';
+        $buscado = ['publicados' => 'publicado', 'autorizados' => 'autorizado', 'borradores' => 'borrador'][$estado];
         return array_values(array_filter(
             $eventos,
-            static fn (array $e): bool => (bool) $e['publicado'] === $quierePublicados
+            static fn (array $e): bool => EventoModel::estado($e) === $buscado
         ));
     }
 
@@ -407,7 +421,9 @@ class EventoController extends Controller
             'lugar'           => $evento['lugar'],
             'color'           => $evento['color'] ?: self::COLOR_EVENTO,
             'publicado'       => (int) $evento['publicado'],
-            'estado'          => $evento['publicado'] ? 'publico' : 'borrador',
+            'autorizado'      => (int) $evento['autorizado'],
+            'estado'          => $evento['publicado'] ? 'publico'
+                                 : ($evento['autorizado'] ? 'autorizado' : 'borrador'),
             'pastoral_id'     => $evento['pastoral_id'] !== null ? (int) $evento['pastoral_id'] : null,
             'pastoral_nombre' => $evento['pastoral_nombre'],
             'centro_nombre'   => $evento['centro_nombre'],
@@ -592,6 +608,30 @@ class EventoController extends Controller
             return;
         }
 
+        // No se aparta dos veces el mismo horario en el mismo lugar. Al editar
+        // solo se revisa si cambió algo de eso, para que un choque que ya venía
+        // (de la agenda importada) no impida corregir lo demás.
+        $horario = [
+            'titulo'       => $titulo,
+            'fecha_inicio' => str_replace('T', ' ', $inicio) . ':00',
+            'fecha_fin'    => $this->postStr('fecha_fin') !== '' ? str_replace('T', ' ', $this->postStr('fecha_fin')) . ':00' : null,
+            'todo_el_dia'  => $this->postBool('todo_el_dia'),
+            'lugar'        => $this->postStr('lugar') ?: null,
+            'centro_id'    => $centroId,
+        ];
+        $cambiaHorario = !$existente;
+        foreach ($horario as $campo => $valor) {
+            if ($existente && ($campo !== 'titulo' || $horario['todo_el_dia'])
+                && (string) $existente[$campo] !== (string) $valor) {
+                $cambiaHorario = true;
+            }
+        }
+        $choque = $cambiaHorario ? $this->modelo->choqueDeHorario($horario, $id) : null;
+        if ($choque) {
+            $this->formularioConChoque($choque, $existente, $original, $horario + ['pastoral_id' => $pastoralId]);
+            return;
+        }
+
         $slugPedido = $this->postStr('slug');
         $slug = $slugPedido !== ''
             ? Slug::unico($slugPedido, 'eventos', $id ?: null)
@@ -611,7 +651,25 @@ class EventoController extends Controller
         $fin = $this->postStr('fecha_fin');
 
         $puedePublicar = Auth::tienePermiso('eventos.publicar');
-        $publicado = $puedePublicar ? $this->postBool('publicado') : ($existente['publicado'] ?? 0);
+        $publicado = $puedePublicar ? $this->postBool('publicado') : (int) ($existente['publicado'] ?? 0);
+
+        // Sin autorización del administrador no se publica. Él la da al marcar
+        // «Autorizado» o al publicar; a los demás, cambiar qué, cuándo o dónde
+        // les quita la que tenía, porque lo autorizado fue otra cosa.
+        if (Auth::esAdmin()) {
+            $autorizado = (int) ($this->postBool('autorizado') || $publicado);
+        } else {
+            $autorizado = (int) ($existente['autorizado'] ?? 0);
+            foreach ($horario as $campo => $valor) {
+                if ($autorizado && (string) $existente[$campo] !== (string) $valor) {
+                    $autorizado = 0;
+                    Session::flash('warning', 'El evento volvió a borrador: cambió lo que se había autorizado.');
+                }
+            }
+            if (!$autorizado) {
+                $publicado = 0;
+            }
+        }
 
         // Lo que sale en la portada de toda la parroquia lo deciden quienes
         // llevan el contenido general (administrador y editor), no cada
@@ -635,25 +693,211 @@ class EventoController extends Controller
             'centro_id'    => $centroId,
             'color'        => $this->postStr('color') ?: '#1e4d8b',
             'publicado'    => $publicado,
+            'autorizado'   => $autorizado,
             'destacado'        => $destacado,
             'cuenta_regresiva' => $cuentaRegresiva,
         ];
 
         if ($existente) {
             $this->modelo->actualizar($id, $datos);
+            $this->modelo->sellarAutorizacion($id, (int) Auth::usuario()['id']);
             $this->auditoria('editar', 'eventos', $id, $titulo);
             if (!Session::hayFlash()) { Session::flash('success', 'Evento actualizado.'); }
         } else {
             $id = $this->modelo->crear($datos, (int) Auth::usuario()['id']);
+            $this->modelo->sellarAutorizacion($id, (int) Auth::usuario()['id']);
             $this->auditoria('crear', 'eventos', $id, $original ? $titulo . ' (copia del #' . (int) $original['id'] . ')' : $titulo);
             Session::flash('success', match (true) {
-                !$puedePublicar    => 'Evento enviado como borrador para revisión.',
+                !$autorizado       => 'Evento guardado como borrador; falta que el administrador lo autorice.',
                 $original !== null => 'Evento duplicado.',
                 default            => 'Evento creado.',
             });
         }
 
+        $this->avisarDeGuardado($id, $existente, $publicado, $autorizado);
         $this->redirect(url_admin('eventos'));
+    }
+
+    /** La campanita: ver NotificacionModel. $antes es null en un evento nuevo. */
+    private function avisarDeGuardado(int $id, ?array $antes, int $publicado, int $autorizado): void
+    {
+        $avisos  = new NotificacionModel();
+        $usuario = (int) Auth::usuario()['id'];
+
+        if (!$antes) {
+            $avisos->avisar('nuevo', [$id], $usuario);
+        } elseif (!$autorizado && !empty($antes['autorizado'])) {
+            $avisos->avisar('revision', [$id], $usuario);
+        }
+        if ($publicado && empty($antes['publicado'])) {
+            $avisos->avisar('publicado', [$id], $usuario);
+        } elseif ($autorizado && empty($antes['autorizado'])) {
+            $avisos->avisar('autorizado', [$id], $usuario);
+        }
+    }
+
+    /**
+     * Vuelve a pintar el formulario con lo que se había escrito y el aviso de
+     * que el horario está ocupado. Sin redirigir: se perdería la captura.
+     */
+    private function formularioConChoque(array $choque, ?array $existente, ?array $original, array $horario): void
+    {
+        $cuando = fecha_larga(substr($choque['fecha_inicio'], 0, 10))
+            . ($choque['todo_el_dia'] ? '' : ' a las ' . substr($choque['fecha_inicio'], 11, 5));
+
+        Session::flash('error', 'No se guardó: ese horario ya está ocupado'
+            . ($choque['donde'] !== '' ? ' en ' . $choque['donde'] : '')
+            . ' por «' . $choque['titulo'] . '» (' . $cuando . '). Cambia la hora, la fecha o el lugar.');
+
+        $base      = $existente ?? $original;
+        $capturado = $horario + [
+            'descripcion'      => SanitizadorHtml::limpiar($this->postHtml('descripcion')),
+            'imagen'           => $base['imagen'] ?? null,
+            'color'            => $this->postStr('color') ?: '#1e4d8b',
+            'publicado'        => $this->postBool('publicado'),
+            'autorizado'       => $this->postBool('autorizado'),
+            'destacado'        => $this->postBool('destacado'),
+            'cuenta_regresiva' => $this->postBool('cuenta_regresiva'),
+        ];
+
+        $this->render('eventos/form', array_merge($this->opcionesPastoral(), $this->opcionesCentro(), [
+            'titulo'      => $existente ? $existente['titulo'] : 'Nuevo evento',
+            'evento'      => $existente,
+            'original'    => $original,
+            'capturado'   => $capturado,
+            'scriptExtra' => $this->scriptEditor(),
+        ]));
+    }
+
+    // ── Autorizar y publicar, de uno o de varios ────────────────────────
+
+    public function autorizar(): void
+    {
+        $this->requirePermiso('eventos.ver');
+        if (!Auth::esAdmin()) {
+            Session::flash('error', 'Solo el administrador autoriza eventos.');
+            $this->redirect(url_admin('eventos'));
+            return;
+        }
+        $this->cambiarEnLote('autorizar');
+    }
+
+    public function publicar(): void
+    {
+        $this->requirePermiso('eventos.publicar');
+        $this->cambiarEnLote('publicar');
+    }
+
+    /**
+     * Sobre el botón de una fila («uno»), las casillas marcadas («ids») o todo
+     * lo que da el filtro puesto, que viaja en la URL del formulario.
+     */
+    private function cambiarEnLote(string $accion): void
+    {
+        $f     = $this->filtrosDeLista();
+        $volver = url_admin('eventos', '', $this->parametrosDeLista($f));
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            $this->redirect($volver);
+            return;
+        }
+        $this->validarCsrf();
+
+        if ($this->postInt('uno')) {
+            $ids = [$this->postInt('uno')];
+        } elseif ($this->postBool('todo_filtro')) {
+            $ids = array_column($this->eventosDeLista($f), 'id');
+        } else {
+            $ids = (array) ($_POST['ids'] ?? []);
+        }
+        $ids = array_unique(array_filter(array_map('intval', $ids)));
+
+        $usuario = (int) Auth::usuario()['id'];
+        $hechos  = [];
+        $sinAutorizar = 0;
+        foreach ($ids as $id) {
+            $ev = $this->modelo->porId($id);
+            if (!$ev || !$this->urlDeEdicion($ev)) {
+                continue;   // ajeno o borrado mientras tanto
+            }
+            if ($accion === 'autorizar') {
+                $cambio = $this->modelo->autorizar($id, $usuario);
+            } else {
+                $cambio = $this->modelo->publicar($id);
+                $sinAutorizar += $ev['autorizado'] ? 0 : 1;
+            }
+            if ($cambio) {
+                $this->auditoria($accion, 'eventos', $id, $ev['titulo']);
+                $hechos[] = $id;
+            }
+        }
+
+        (new NotificacionModel())->avisar($accion === 'autorizar' ? 'autorizado' : 'publicado', $hechos, $usuario);
+        $hechos = count($hechos);
+
+        if (!$ids) {
+            Session::flash('error', 'No marcaste ningún evento.');
+        } else {
+            $como = $accion === 'autorizar' ? 'autorizado' : 'publicado';
+            Session::flash($hechos ? 'success' : 'warning',
+                $hechos === 1 ? "1 evento {$como}." : "{$hechos} eventos {$como}s.");
+            if ($sinAutorizar) {
+                Session::flash('warning', "{$sinAutorizar} sin autorizar no se publicaron.");
+            }
+        }
+        $this->redirect($volver);
+    }
+
+    // ── Avisos de la campanita ──────────────────────────────────────────
+
+    public function notificaciones(): void
+    {
+        $this->requirePermiso('eventos.ver');
+
+        $modelo  = new NotificacionModel();
+        $usuario = (int) Auth::usuario()['id'];
+        $this->render('eventos/notificaciones', [
+            'titulo'         => 'Mis avisos de eventos',
+            'notificaciones' => $modelo->recientes($usuario),
+            'hayPendientes'  => $modelo->contarSinLeer($usuario) > 0,
+        ]);
+    }
+
+    /** Abrir un aviso: se marca leído (salvo con «Usar como…») y lleva a lo suyo. */
+    public function notificacion(): void
+    {
+        $this->requirePermiso('eventos.ver');
+
+        $modelo  = new NotificacionModel();
+        $usuario = (int) Auth::usuario()['id'];
+        $aviso   = $modelo->de($this->getInt('id'), $usuario);
+        if (!$aviso) {
+            $this->redirect(url_admin('eventos', 'notificaciones'));
+            return;
+        }
+        if (!Auth::estaImpersonando()) {
+            $modelo->marcarLeida((int) $aviso['id'], $usuario);
+        }
+
+        $evento = $aviso['evento_id'] ? $this->modelo->porId((int) $aviso['evento_id']) : null;
+        $url    = $evento ? $this->urlDeEdicion($evento) : null;
+        // Sin un evento que abrir (resume varios, o no puede editarlo): la lista.
+        $this->redirect($url ?? url_admin('eventos', '', array_filter([
+            'pastoral' => $aviso['pastoral_id'],
+            'filtro'   => ['nuevo' => 'borradores', 'revision' => 'borradores',
+                           'autorizado' => 'autorizados', 'publicado' => 'publicados'][$aviso['tipo']],
+        ])));
+    }
+
+    public function notificacionesLeidas(): void
+    {
+        $this->requirePermiso('eventos.ver');
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $this->validarCsrf();
+            if (!Auth::estaImpersonando()) {
+                (new NotificacionModel())->marcarTodas((int) Auth::usuario()['id']);
+            }
+        }
+        $this->redirect(url_admin('eventos', 'notificaciones'));
     }
 
     public function eliminar(): void
@@ -680,6 +924,114 @@ class EventoController extends Controller
         }
 
         $this->redirect(url_admin('eventos'));
+    }
+
+    // ── Importar la agenda desde CSV ────────────────────────────────────
+    // Dos pasos: el archivo se revisa primero (nada se guarda) y solo al
+    // autorizar se crean las actividades elegidas. Lo revisado queda en la
+    // sesión y se usa una vez.
+
+    /** Cargar la agenda de toda la parroquia: administrador o editor. */
+    private function requireImportar(): void
+    {
+        $this->requirePermiso('eventos.crear');
+        $this->requirePermiso('eventos.publicar');
+        if (!Auth::tieneAlcanceGlobal()) {
+            Session::flash('error', 'Importar la agenda de toda la parroquia es del administrador o del editor.');
+            $this->redirect(url_admin('eventos'));
+            exit;
+        }
+    }
+
+    public function importar(): void
+    {
+        $this->requireImportar();
+
+        $resultado = null;
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $this->validarCsrf();
+            Session::delete('agenda_importar');
+            $contenido = $this->leerCsvImportar();
+            if ($contenido !== null) {
+                $resultado = ImportadorAgenda::analizar(
+                    $contenido,
+                    (new PastoralModel())->paraSelector(),
+                    (new CentroModel())->activos(),
+                    $this->modelo->paraImportar()
+                );
+                if ($resultado['error_archivo'] === null && empty($resultado['conteo']['error'])) {
+                    Session::set('agenda_importar', $resultado['filas']);
+                }
+            }
+        }
+
+        $this->render('eventos/importar', [
+            'titulo'    => 'Importar agenda',
+            'resultado' => $resultado,
+        ]);
+    }
+
+    public function importarConfirmar(): void
+    {
+        $this->requireImportar();
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            $this->redirect(url_admin('eventos', 'importar'));
+            return;
+        }
+        $this->validarCsrf();
+
+        $revisado = Session::get('agenda_importar');
+        $publicar = $this->postStr('publicar');
+        if (!Auth::esAdmin() && $publicar === '1') {
+            $publicar = '0';   // sin autorización del administrador no se publica
+        }
+        $lineas   = array_flip(array_map('intval', explode(',', $this->postStr('lineas'))));
+        Session::delete('agenda_importar');
+        if (!is_array($revisado) || !in_array($publicar, ['0', '1'], true)) {
+            Session::flash('error', 'No hay un archivo revisado para guardar. Súbelo de nuevo.');
+            $this->redirect(url_admin('eventos', 'importar'));
+            return;
+        }
+
+        $elegidas = array_values(array_filter($revisado, static fn (array $f): bool =>
+            in_array($f['estado'], ['nuevo', 'parecido', 'revisar'], true) && isset($lineas[$f['linea']])));
+        if (!$elegidas) {
+            Session::flash('error', 'No elegiste ninguna actividad.');
+            $this->redirect(url_admin('eventos', 'importar'));
+            return;
+        }
+
+        set_time_limit(300);
+        $usuario = (int) Auth::usuario()['id'];
+        [$creados, $omitidos, $ids] = $this->modelo->importar($elegidas, (int) $publicar, $usuario);
+        $avisos = new NotificacionModel();
+        $avisos->avisar('nuevo', $ids, $usuario);
+        if ($publicar === '1') {
+            $avisos->avisar('publicado', $ids, $usuario);
+        }
+
+        $como = $publicar === '1' ? 'publicadas' : 'como borrador';
+        $this->auditoria('importar', 'eventos', 0, "{$creados} actividades {$como} desde CSV");
+        Session::flash('success', "Se importaron {$creados} actividades {$como}."
+            . ($omitidos ? " Se omitieron {$omitidos} que ya estaban." : ''));
+        $this->redirect(url_admin('eventos', '', ['anio' => (int) substr($elegidas[0]['fecha'], 0, 4)]));
+    }
+
+    /** Lee el CSV subido. Devuelve null y avisa si el archivo no sirve. */
+    private function leerCsvImportar(): ?string
+    {
+        $archivo = $_FILES['archivo'] ?? null;
+        if (!is_array($archivo) || ($archivo['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
+            Session::flash('error', 'Elige un archivo CSV.');
+            return null;
+        }
+        if (($archivo['size'] ?? 0) > ImportadorAgenda::TAMANO_MAXIMO
+            || !in_array(strtolower(pathinfo((string) $archivo['name'], PATHINFO_EXTENSION)), ['csv', 'txt'], true)) {
+            Session::flash('error', 'El archivo debe ser un .csv de hasta 512 KB.');
+            return null;
+        }
+        $contenido = file_get_contents($archivo['tmp_name']);
+        return $contenido === false ? null : $contenido;
     }
 
     private function procesarImagen(?string $actual): ?string

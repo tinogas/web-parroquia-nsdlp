@@ -10,7 +10,8 @@ $puedeDestacar = Auth::tieneAlcanceGlobal();
 // donde salen los valores: el evento que se edita, el original, o nada.
 $original = $original ?? null;
 $esCopia  = $esNuevo && $original !== null;
-$base     = $evento ?? $original;
+// $capturado: lo que se había escrito, cuando no se pudo guardar.
+$base     = $capturado ?? $evento ?? $original;
 
 /** El input datetime-local espera "YYYY-MM-DDTHH:MM"; la BD guarda "YYYY-MM-DD HH:MM:SS". */
 $paraInput = static fn (?string $valor): string => $valor ? str_replace(' ', 'T', substr($valor, 0, 16)) : '';
@@ -145,18 +146,37 @@ $paraInput = static fn (?string $valor): string => $valor ? str_replace(' ', 'T'
                                value="<?= e($base ? ($base['color'] ?: '#1e4d8b') : '#1e4d8b') ?>">
                     </div>
 
+                    <?php
+                    // Un evento nuevo, o una copia, nace en borrador.
+                    $marcas     = $capturado ?? $evento ?? [];
+                    $esAdmin    = Auth::esAdmin();
+                    $autorizado = !empty($marcas['autorizado']);
+                    $estadoAct  = EventoModel::ESTADOS[EventoModel::estado($evento ?? [])];
+                    ?>
+                    <p class="mb-2">
+                        <span class="badge bg-<?= $estadoAct[1] ?>-subtle text-<?= $estadoAct[1] ?>-emphasis"><?= e($estadoAct[0]) ?></span>
+                    </p>
+                    <?php if ($esAdmin): ?>
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" role="switch"
+                               name="autorizado" id="autorizado" value="1" <?= $autorizado ? 'checked' : '' ?>>
+                        <label class="form-check-label fw-semibold" for="autorizado">Autorizado</label>
+                    </div>
+                    <?php endif; ?>
                     <?php if ($puedePublicar): ?>
                     <div class="form-check form-switch">
                         <input class="form-check-input" type="checkbox" role="switch"
                                name="publicado" id="publicado" value="1"
-                               <?= (!$base || $base['publicado']) ? 'checked' : '' ?>>
+                               <?= !empty($marcas['publicado']) ? 'checked' : '' ?>
+                               <?= $esAdmin || $autorizado ? '' : 'disabled' ?>>
                         <label class="form-check-label fw-semibold" for="publicado">Publicado</label>
                     </div>
-                    <?php else: ?>
-                    <p class="small text-muted mb-0">
-                        <i class="bi bi-info-circle me-1"></i>Este evento se enviará como borrador para que un editor lo publique.
-                    </p>
                     <?php endif; ?>
+                    <p class="small text-muted mt-2 mb-0">
+                        <i class="bi bi-info-circle me-1"></i><?= $esAdmin
+                            ? 'Publicarlo también lo autoriza.'
+                            : 'Se publica cuando el administrador lo autorice. Cambiar título, fecha, hora o lugar pide autorizarlo otra vez.' ?>
+                    </p>
 
                     <?php if ($puedeDestacar): ?>
                     <fieldset class="border-top pt-3 mt-3">

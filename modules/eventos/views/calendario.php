@@ -9,7 +9,7 @@ $pestana   = 'calendario';
 $subtitulo = 'Todos los eventos de la parroquia, publicados y en borrador. Cada quien edita lo suyo; aquí se ve todo.';
 require __DIR__ . '/_pestanas.php';
 
-$ESTADOS = ['todos' => 'Todos', 'publicados' => 'Publicados', 'borradores' => 'Borradores'];
+$ESTADOS = ['todos' => 'Todos', 'borradores' => 'Borradores', 'autorizados' => 'Autorizados', 'publicados' => 'Publicados'];
 $sinEstado = array_diff_key($comunes, ['estado' => true]);
 ?>
 <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
@@ -78,8 +78,9 @@ $sinEstado = array_diff_key($comunes, ['estado' => true]);
 
 <p class="small text-muted mb-3">
     <span class="evento-punto d-inline-block" style="background:#1e4d8b">Publicado</span>
+    <span class="evento-punto es-autorizado d-inline-block" style="background:#1e4d8b">Autorizado</span>
     <span class="evento-punto es-borrador d-inline-block" style="background:#1e4d8b">Borrador</span>
-    <span class="ms-1">Los borradores van con el borde punteado. Al pasar el ratón se ve la pastoral.</span>
+    <span class="ms-1">Borrador: borde punteado. Autorizado (falta publicar): palomita. Al pasar el ratón se ve la pastoral.</span>
 </p>
 
 <?php require BASE_PATH . '/modules/agenda/views/calendario.php'; ?>

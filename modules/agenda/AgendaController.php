@@ -104,10 +104,10 @@ class AgendaController extends Controller
             'lugar'           => $evento['lugar'],
             'color'           => $evento['color'] ?: self::COLOR_EVENTO,
             'publicado'       => (int) $evento['publicado'],
-            // Los eventos siguen teniendo dos posiciones, no tres: aquí el
-            // escalón intermedio no existe. Se normaliza igual para que las
-            // vistas de la agenda no tengan que preguntar de qué tipo es.
-            'estado'          => $evento['publicado'] ? 'publico' : 'borrador',
+            // El escalón intermedio de un evento es «autorizado»: revisado por
+            // el administrador y todavía sin publicar.
+            'estado'          => $evento['publicado'] ? 'publico'
+                                 : ($evento['autorizado'] ? 'autorizado' : 'borrador'),
             'pastoral_id'     => $evento['pastoral_id'] !== null ? (int) $evento['pastoral_id'] : null,
             'pastoral_nombre' => $evento['pastoral_nombre'],
             'centro_nombre'   => $evento['centro_nombre'],

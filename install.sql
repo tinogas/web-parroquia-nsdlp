@@ -417,6 +417,10 @@ CREATE TABLE IF NOT EXISTS eventos (
     centro_id    SMALLINT UNSIGNED NULL,
     color        VARCHAR(7)   NULL,
     publicado    TINYINT(1)   NOT NULL DEFAULT 0,
+    -- Sin autorización del administrador no se publica.
+    autorizado     TINYINT(1)   NOT NULL DEFAULT 0,
+    autorizado_por INT UNSIGNED NULL,
+    autorizado_at  DATETIME     NULL,
     -- Los marcan solo los roles con alcance global. destacado: estrella en la
     -- agenda de la portada desde 60 días antes. cuenta_regresiva: franja con
     -- los días que faltan. Ver docs/ARQUITECTURA.md, "La portada".
@@ -432,6 +436,24 @@ CREATE TABLE IF NOT EXISTS eventos (
     KEY idx_eve_centro (centro_id),
     CONSTRAINT fk_eve_pastoral FOREIGN KEY (pastoral_id) REFERENCES pastorales(id) ON DELETE SET NULL,
     CONSTRAINT fk_eve_centro   FOREIGN KEY (centro_id)   REFERENCES centros(id)    ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Avisos de la campanita sobre eventos (modules/eventos/NotificacionModel.php).
+CREATE TABLE IF NOT EXISTS notificaciones (
+    id          INT UNSIGNED     NOT NULL AUTO_INCREMENT,
+    usuario_id  INT UNSIGNED     NOT NULL,
+    tipo        ENUM('nuevo','revision','autorizado','publicado') NOT NULL,
+    -- NULL cuando el aviso resume varios eventos de una sola vez.
+    evento_id   INT UNSIGNED     NULL,
+    pastoral_id TINYINT UNSIGNED NULL,
+    titulo      VARCHAR(200)     NOT NULL,
+    detalle     VARCHAR(300)     NOT NULL,
+    leida_at    DATETIME         NULL,
+    created_at  DATETIME         NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    KEY idx_not_usuario (usuario_id, leida_at),
+    CONSTRAINT fk_not_usuario FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE,
+    CONSTRAINT fk_not_evento  FOREIGN KEY (evento_id)  REFERENCES eventos(id)  ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Mensajes del formulario de contacto. Contienen datos personales de quien
