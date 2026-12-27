@@ -1443,7 +1443,9 @@ INSERT IGNORE INTO configuracion (clave, valor, grupo) VALUES
 
     ('aviso_privacidad_version', '1.0', 'legal'),
 
-    ('cursos_activo',            '1',  'secciones');
+    ('cursos_activo',            '1',  'secciones'),
+
+    ('construccion_activa',      '0',  'construccion');
 
 -- ------------------------------------------------------------
 -- SEMILLAS DE BLOQUES DE CONTENIDO

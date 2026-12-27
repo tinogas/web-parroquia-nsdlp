@@ -137,6 +137,13 @@ $activo = 'general';
                             <?php endif; ?>
 
                         <?php endforeach; ?>
+
+                        <?php if ($grupo === 'construccion'): ?>
+                        <a href="<?= e(url_publica('inicio') . (URLS_AMIGABLES ? '?' : '&') . 'ver_construccion=1') ?>"
+                           target="_blank" rel="noopener" class="btn btn-outline-secondary btn-sm">
+                            <i class="bi bi-eye me-1"></i>Ver cómo la ve un visitante
+                        </a>
+                        <?php endif; ?>
                     </div>
 
                     <div class="card-footer bg-white border-top-0 pb-4 px-4">

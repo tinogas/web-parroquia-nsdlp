@@ -28,9 +28,13 @@ require_once BASE_PATH . '/core/AntiSpam.php';
 require_once BASE_PATH . '/core/Controller.php';
 require_once BASE_PATH . '/core/ControllerPublico.php';
 require_once BASE_PATH . '/core/Router.php';
+require_once BASE_PATH . '/core/Construccion.php';
 
 // La sesión se abre solo si hace falta: un visitante anónimo que consulta los
 // horarios de misa no debe recibir cookie ni perder la caché por ello.
 Session::iniciarSiNecesario(Router::area());
+
+// Con la página en construcción encendida, el visitante no pasa de aquí.
+Construccion::atender();
 
 Router::dispatch();

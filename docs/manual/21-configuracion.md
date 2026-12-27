@@ -58,3 +58,18 @@ Interruptores para partes opcionales del menú público. Hoy el que hay es
 **«Mostrar Cursos en el menú»**: apagarlo esconde la sección del sitio sin
 borrar nada ni tener que despublicar los cursos uno por uno. Es lo que se usa
 cuando no hay convocatorias abiertas.
+
+## Página en construcción
+
+Con **«Activar la página en construcción»** encendido, quien entre al sitio solo
+ve el logotipo, el aviso **«Página en Creación. Iniciamos el 1ro. de Enero del
+2027.»** y una cuenta regresiva hasta esa fecha.
+
+Mientras está encendida:
+
+- El panel funciona igual, y quien haya iniciado sesión ve el sitio completo.
+- El botón **«Ver cómo la ve un visitante»** la muestra sin cerrar sesión.
+- Los enlaces personales de los integrantes siguen abriendo.
+
+**No se apaga sola.** Al llegar el 1 de enero la cuenta queda en ceros y hay que
+apagar el interruptor para que se vea el sitio.
