@@ -466,6 +466,34 @@ class EventoModel extends Model
         return $this->entreFechas($primero, $ultimo, $pastoralId);
     }
 
+    /**
+     * Los eventos de un periodo con lo que necesita la agenda impresa. Sin
+     * borradores salvo que se pidan, para revisar antes de autorizar.
+     */
+    public function paraAgendaImpresa(string $desde, string $hasta, bool $conBorradores): array
+    {
+        return $this->fetchAll(
+            'SELECT id, titulo, fecha_inicio, fecha_fin, todo_el_dia, lugar, texto_impreso, resaltar_impreso
+               FROM eventos
+              WHERE omitir_impreso = 0 AND DATE(fecha_inicio) <= :hasta
+                AND DATE(COALESCE(fecha_fin, fecha_inicio)) >= :desde'
+                . ($conBorradores ? '' : ' AND (autorizado = 1 OR publicado = 1)') . '
+              ORDER BY fecha_inicio, id',
+            [':desde' => $desde, ':hasta' => $hasta]
+        );
+    }
+
+    /** @param int[] $ids */
+    public function resaltarImpreso(array $ids, int $valor): void
+    {
+        foreach ($ids as $id) {
+            $this->execute(
+                'UPDATE eventos SET resaltar_impreso = :valor WHERE id = :id',
+                [':valor' => $valor, ':id' => $id]
+            );
+        }
+    }
+
     /** Lo que ImportadorAgenda necesita para no duplicar. */
     public function paraImportar(): array
     {
@@ -519,6 +547,8 @@ class EventoModel extends Model
                     'centro_id'    => $f['centro_id'],
                     'color'        => $f['color'],
                     'publicado'    => $publicado,
+                    'resaltar_impreso' => $f['resaltar'] ?? 0,
+                    'texto_impreso'    => ($f['texto_impreso'] ?? '') ?: null,
                 ], $usuarioId);
                 $this->sellarAutorizacion($nuevo, $usuarioId);
                 $creadas++;
@@ -539,11 +569,11 @@ class EventoModel extends Model
             'INSERT INTO eventos
                 (slug, titulo, descripcion, imagen, lugar, fecha_inicio, fecha_fin,
                  todo_el_dia, pastoral_id, centro_id, color, publicado, autorizado,
-                 destacado, cuenta_regresiva, usuario_id)
+                 destacado, cuenta_regresiva, texto_impreso, resaltar_impreso, omitir_impreso, usuario_id)
              VALUES
                 (:slug, :titulo, :descripcion, :imagen, :lugar, :inicio, :fin,
                  :todoDia, :pastoral, :centro, :color, :publicado, :autorizado,
-                 :destacado, :cuentaRegresiva, :usuario)',
+                 :destacado, :cuentaRegresiva, :textoImpreso, :resaltar, :omitirImpreso, :usuario)',
             $this->parametros($datos) + [':usuario' => $usuarioId]
         );
         return $this->lastInsertId();
@@ -556,7 +586,8 @@ class EventoModel extends Model
                 SET slug = :slug, titulo = :titulo, descripcion = :descripcion, imagen = :imagen,
                     lugar = :lugar, fecha_inicio = :inicio, fecha_fin = :fin, todo_el_dia = :todoDia,
                     pastoral_id = :pastoral, centro_id = :centro, color = :color, publicado = :publicado,
-                    autorizado = :autorizado, destacado = :destacado, cuenta_regresiva = :cuentaRegresiva
+                    autorizado = :autorizado, destacado = :destacado, cuenta_regresiva = :cuentaRegresiva,
+                    texto_impreso = :textoImpreso, resaltar_impreso = :resaltar, omitir_impreso = :omitirImpreso
               WHERE id = :id',
             $this->parametros($datos) + [':id' => $id]
         );
@@ -619,6 +650,9 @@ class EventoModel extends Model
             // un NULL explícito en una columna NOT NULL no toma el DEFAULT.
             ':destacado'       => (int) ($datos['destacado'] ?? 0),
             ':cuentaRegresiva' => (int) ($datos['cuenta_regresiva'] ?? 0),
+            ':textoImpreso'    => $datos['texto_impreso'] ?? null,
+            ':resaltar'        => (int) ($datos['resaltar_impreso'] ?? 0),
+            ':omitirImpreso'   => (int) ($datos['omitir_impreso'] ?? 0),
         ];
     }
 }

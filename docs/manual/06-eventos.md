@@ -264,3 +264,48 @@ Parroquia → Horarios, que es el capítulo 11.
 - A **quien lo subió** y a **quien coordina esa pastoral** les llega uno cuando se autoriza y otro cuando se publica.
 - Nadie recibe aviso de lo que hizo él mismo. Lo que se autoriza, publica o importa de un golpe llega resumido: un aviso por pastoral.
 - Al abrir un aviso se marca como leído. En «Ver todos» está el botón para marcarlos todos.
+
+## Agenda impresa
+
+El botón **«Agenda impresa»** arma el cuadernillo con los eventos, en hojas
+tabloide (11 × 17) de dos páginas carta. Arriba se elige el año, qué ver y si se
+incluyen los borradores, para revisar antes de autorizar:
+
+- **Un mes**: se ve abierto (domingo a miércoles a la izquierda, jueves a sábado
+  a la derecha). Sirve para revisar.
+- **Libro completo (para imprimir)**: las páginas salen cruzadas, como van al
+  doblar y engrapar (junio al centro, Mayo con Julio, Abril con Agosto…), frente
+  y vuelta de cada papel, con la página de la Misión y la de «Anunciar, Celebrar
+  y Servir», la portada y la contraportada.
+
+En **«Papel»** se elige **tabloide** (para la imprenta) o **carta**, que reduce la
+misma hoja para hacer una prueba del libro antes de mandarlo.
+
+Para el PDF: **«Imprimir o guardar PDF»**, el mismo tamaño de papel, horizontal y
+sin márgenes. El libro se imprime a doble cara, **volteando por el lado corto**.
+
+El texto de cada cuadro se arma con el título, el lugar y la hora, y los eventos
+con el mismo título el mismo día salen juntos. En cada evento, **«En la agenda
+impresa»** permite:
+
+- escribir un **texto distinto**;
+- ponerlo **en negritas** (el administrador también puede hacerlo desde la
+  vista del cuadernillo, con un clic sobre la actividad; otro clic las quita);
+- **no incluirlo** en el impreso.
+
+Lo que dura varios días sale como una barra, igual que «Oficina Cerrada». Si
+algo no cabe en su cuadro, se marca en rojo en la pantalla.
+
+La columna de actividades semanales todavía no se llena.
+
+### Actividades semanales, portada y demás páginas
+
+El administrador las captura, por año, en **«Actividades semanales y portada»**
+(arriba en la vista del cuadernillo):
+
+- la columna de **actividades semanales**, igual en todos los meses: las líneas
+  en MAYÚSCULAS salen como encabezado y un renglón en blanco separa cada día;
+- **portada**, **contraportada**, **Misión** y **Anunciar, Celebrar y Servir**:
+  una imagen o un texto para cada una.
+
+Un año sin captura toma la del año anterior.

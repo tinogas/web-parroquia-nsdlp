@@ -426,6 +426,10 @@ CREATE TABLE IF NOT EXISTS eventos (
     -- los días que faltan. Ver docs/ARQUITECTURA.md, "La portada".
     destacado        TINYINT(1) NOT NULL DEFAULT 0,
     cuenta_regresiva TINYINT(1) NOT NULL DEFAULT 0,
+    -- El cuadernillo impreso. Ver modules/eventos/AgendaImpresa.php
+    texto_impreso    VARCHAR(400) NULL,
+    resaltar_impreso TINYINT(1)   NOT NULL DEFAULT 0,
+    omitir_impreso   TINYINT(1)   NOT NULL DEFAULT 0,
     usuario_id   INT UNSIGNED NULL,
     created_at   DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (id),

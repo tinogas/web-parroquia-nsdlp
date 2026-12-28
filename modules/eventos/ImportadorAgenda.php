@@ -17,6 +17,8 @@
  *   descripcion  el texto como venía en la hoja
  *   omitir       cualquier texto: llega desmarcada a la revisión
  *   revisar      nota para quien autoriza
+ *   resaltar     cualquier texto: sale en negritas en la agenda impresa
+ *   texto_impreso  lo que dirá el impreso, si no es lo que se arma solo
  *
  * analizar() no escribe nada. Cada fila sale con un estado:
  *   nuevo    se puede importar
@@ -190,6 +192,8 @@ final class ImportadorAgenda
             'centro_id'   => self::centroDe($lugar, $centros),
             'color'       => ($d['tipo'] ?? '') === 'periodo' ? self::COLOR_PERIODO : self::COLOR,
             'descripcion' => $d['descripcion'] ?? '',
+            'resaltar'    => ($d['resaltar'] ?? '') !== '' ? 1 : 0,
+            'texto_impreso' => mb_substr($d['texto_impreso'] ?? '', 0, 400),
             'nota'        => $nota,
             'estado'      => $errores ? 'error' : ($omitir ? 'revisar' : 'nuevo'),
             'mensaje'     => implode(' ', $errores),

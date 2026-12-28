@@ -108,3 +108,7 @@ docs/videos/*.wav
 docs/videos/.voz/
 docs/videos/.cuadricula/
 docs/videos/index.html
+
+# La carpeta de trabajo de la agenda: hojas, fotos de la agenda impresa y el
+# CSV. Llevan nombres y cumpleaños, y el repositorio es público.
+/Agenda 2027/

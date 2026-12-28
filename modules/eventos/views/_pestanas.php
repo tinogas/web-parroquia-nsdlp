@@ -30,8 +30,17 @@ require BASE_PATH . '/shared/views/parciales/encabezado_reporte.php';
         <h1 class="h4 fw-bold mb-1">Eventos</h1>
         <p class="text-muted mb-0 small"><?= e($subtitulo ?? 'Celebraciones y actividades con fecha concreta.') ?></p>
     </div>
-    <?php if (Auth::tienePermiso('eventos.crear')): ?>
     <div class="d-flex flex-wrap gap-2">
+        <a href="<?= e(url_admin('eventos', 'agenda_impresa')) ?>" target="_blank" rel="noopener"
+           class="btn btn-outline-secondary">
+            <i class="bi bi-journal-text me-1"></i>Agenda impresa
+        </a>
+    <?php if (Auth::esAdmin()): ?>
+        <a href="<?= e(url_admin('eventos', 'agenda_textos')) ?>" class="btn btn-outline-secondary">
+            <i class="bi bi-card-text me-1"></i>Actividades semanales
+        </a>
+    <?php endif; ?>
+    <?php if (Auth::tienePermiso('eventos.crear')): ?>
         <?php if (Auth::tienePermiso('eventos.publicar') && Auth::tieneAlcanceGlobal()): ?>
         <a href="<?= e(url_admin('eventos', 'importar')) ?>" class="btn btn-outline-secondary">
             <i class="bi bi-upload me-1"></i>Importar agenda
@@ -40,8 +49,8 @@ require BASE_PATH . '/shared/views/parciales/encabezado_reporte.php';
         <a href="<?= e(url_admin('eventos', 'nuevo')) ?>" class="btn btn-primary">
             <i class="bi bi-plus-lg me-1"></i>Nuevo evento
         </a>
-    </div>
     <?php endif; ?>
+    </div>
 </div>
 
 <ul class="nav nav-tabs mb-4">

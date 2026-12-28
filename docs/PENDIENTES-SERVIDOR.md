@@ -49,6 +49,7 @@ SELECT m.orden AS `#`, m.archivo AS `Migración`,
         UNION ALL SELECT 18, '2026-12-25-avisos-video.sql',                     'avisos',           'video_url'
         UNION ALL SELECT 19, '2026-12-26-eventos-autorizacion.sql',             'eventos',          'autorizado'
         UNION ALL SELECT 20, '2026-12-26-notificaciones-eventos.sql',           'notificaciones',   'leida_at'
+        UNION ALL SELECT 21, '2026-12-27-agenda-impresa.sql',                   'eventos',          'texto_impreso'
        ) m
   LEFT JOIN information_schema.columns c
          ON c.table_schema = DATABASE() AND c.table_name = m.tabla AND c.column_name = m.columna
@@ -91,6 +92,7 @@ de la base local; en el servidor no sirve.
 | 18 | `2026-12-25-avisos-video.sql` | Video de Facebook en los avisos y en la portada | **Antes que el código**: sin las columnas, la portada y guardar un aviso dan error. Solo agrega columnas |
 | 19 | `2026-12-26-eventos-autorizacion.sql` | Autorizar eventos antes de publicarlos | **Antes que el código**. Agrega columnas y marca como autorizado lo ya publicado |
 | 20 | `2026-12-26-notificaciones-eventos.sql` | Avisos de eventos en la campanita | **Antes que el código**. Solo crea una tabla; **después de la 19** |
+| 21 | `2026-12-27-agenda-impresa.sql` | Texto, negritas y omisión de cada evento en la agenda impresa | **Antes que el código**: sin las columnas no se puede guardar un evento. Solo agrega columnas |
 
 **De la 11, `main` tiene la columna pero no su pantalla.** El campo para capturar el enlace
 del grupo y el botón «Copiar y abrir grupo» siguen en la rama `whatsapp-check`, sin unir.

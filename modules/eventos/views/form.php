@@ -178,6 +178,28 @@ $paraInput = static fn (?string $valor): string => $valor ? str_replace(' ', 'T'
                             : 'Se publica cuando el administrador lo autorice. Cambiar título, fecha, hora o lugar pide autorizarlo otra vez.' ?>
                     </p>
 
+                    <fieldset class="border-top pt-3 mt-3">
+                        <legend class="form-label fw-semibold fs-6 mb-2">En la agenda impresa</legend>
+                        <label for="texto_impreso" class="form-label small mb-1">Texto distinto (opcional)</label>
+                        <textarea name="texto_impreso" id="texto_impreso" class="form-control form-control-sm"
+                                  rows="2" maxlength="400" aria-describedby="texto_impreso_ayuda"><?= e($base['texto_impreso'] ?? '') ?></textarea>
+                        <div class="form-text mb-2" id="texto_impreso_ayuda">
+                            Vacío, se arma solo con el título, el lugar y la hora.
+                        </div>
+                        <div class="form-check form-switch mb-1">
+                            <input class="form-check-input" type="checkbox" role="switch"
+                                   name="resaltar_impreso" id="resaltar_impreso" value="1"
+                                   <?= !empty($base['resaltar_impreso']) ? 'checked' : '' ?>>
+                            <label class="form-check-label" for="resaltar_impreso">En negritas</label>
+                        </div>
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" role="switch"
+                                   name="omitir_impreso" id="omitir_impreso" value="1"
+                                   <?= !empty($base['omitir_impreso']) ? 'checked' : '' ?>>
+                            <label class="form-check-label" for="omitir_impreso">No incluir en el impreso</label>
+                        </div>
+                    </fieldset>
+
                     <?php if ($puedeDestacar): ?>
                     <fieldset class="border-top pt-3 mt-3">
                         <legend class="form-label fw-semibold fs-6 mb-2">En la portada</legend>

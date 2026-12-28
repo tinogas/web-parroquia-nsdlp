@@ -5,6 +5,8 @@ require_once BASE_PATH . '/modules/pastorales/PastoralModel.php';
 require_once BASE_PATH . '/modules/centros/CentroModel.php';
 require_once BASE_PATH . '/core/Calendario.php';
 require_once BASE_PATH . '/modules/eventos/ImportadorAgenda.php';
+require_once BASE_PATH . '/modules/eventos/AgendaImpresa.php';
+require_once BASE_PATH . '/modules/eventos/AgendaTextos.php';
 require_once BASE_PATH . '/modules/eventos/NotificacionModel.php';
 
 class EventoController extends Controller
@@ -653,6 +655,8 @@ class EventoController extends Controller
         $puedePublicar = Auth::tienePermiso('eventos.publicar');
         $publicado = $puedePublicar ? $this->postBool('publicado') : (int) ($existente['publicado'] ?? 0);
 
+        $textoImpreso = mb_substr(str_replace("\r", '', $this->postStr('texto_impreso')), 0, 400) ?: null;
+
         // Sin autorización del administrador no se publica. Él la da al marcar
         // «Autorizado» o al publicar; a los demás, cambiar qué, cuándo o dónde
         // les quita la que tenía, porque lo autorizado fue otra cosa.
@@ -665,6 +669,11 @@ class EventoController extends Controller
                     $autorizado = 0;
                     Session::flash('warning', 'El evento volvió a borrador: cambió lo que se había autorizado.');
                 }
+            }
+            // Cambiar lo que dirá el impreso es cambiar lo autorizado.
+            if ($autorizado && (string) $existente['texto_impreso'] !== (string) $textoImpreso) {
+                $autorizado = 0;
+                Session::flash('warning', 'El evento volvió a borrador: cambió el texto de la agenda impresa.');
             }
             if (!$autorizado) {
                 $publicado = 0;
@@ -696,6 +705,9 @@ class EventoController extends Controller
             'autorizado'   => $autorizado,
             'destacado'        => $destacado,
             'cuenta_regresiva' => $cuentaRegresiva,
+            'texto_impreso'    => $textoImpreso,
+            'resaltar_impreso' => $this->postBool('resaltar_impreso'),
+            'omitir_impreso'   => $this->postBool('omitir_impreso'),
         ];
 
         if ($existente) {
@@ -758,6 +770,9 @@ class EventoController extends Controller
             'autorizado'       => $this->postBool('autorizado'),
             'destacado'        => $this->postBool('destacado'),
             'cuenta_regresiva' => $this->postBool('cuenta_regresiva'),
+            'texto_impreso'    => $this->postStr('texto_impreso'),
+            'resaltar_impreso' => $this->postBool('resaltar_impreso'),
+            'omitir_impreso'   => $this->postBool('omitir_impreso'),
         ];
 
         $this->render('eventos/form', array_merge($this->opcionesPastoral(), $this->opcionesCentro(), [
@@ -938,6 +953,145 @@ class EventoController extends Controller
         $this->requirePermiso('eventos.publicar');
         if (!Auth::tieneAlcanceGlobal()) {
             Session::flash('error', 'Importar la agenda de toda la parroquia es del administrador o del editor.');
+            $this->redirect(url_admin('eventos'));
+            exit;
+        }
+    }
+
+    /**
+     * El cuadernillo de la agenda en hojas tabloide (un mes o el libro armado),
+     * para imprimirlo o guardarlo como PDF con el navegador.
+     */
+    public function agendaImpresa(): void
+    {
+        $this->requirePermiso('eventos.ver');
+
+        // A partir de octubre lo que se prepara es el año siguiente.
+        $anio = $this->getInt('anio') ?: (int) date('Y') + ((int) date('n') >= 10 ? 1 : 0);
+        $anio = max(2000, min(2100, $anio));
+        $mes  = isset($_GET['mes']) ? max(0, min(12, $this->getInt('mes'))) : 1;   // 0 = el libro
+        $conBorradores = $this->getStr('borradores') !== '';
+        $papel = $this->getStr('papel') === 'carta' ? 'carta' : 'tabloide';
+
+        $meses = [];
+        foreach ($mes ? [$mes] : range(1, 12) as $m) {
+            $primero = sprintf('%04d-%02d-01', $anio, $m);
+            $meses[$m] = AgendaImpresa::mes(
+                $this->modelo->paraAgendaImpresa($primero, date('Y-m-t', (int) strtotime($primero)), $conBorradores),
+                $anio,
+                $m
+            );
+        }
+
+        $this->renderSinLayout('eventos/agenda_impresa', [
+            'meses'         => $meses,
+            'anio'          => $anio,
+            'mes'           => $mes,
+            'papel'         => $papel,
+            'conBorradores' => $conBorradores,
+            'semanal'       => AgendaTextos::tandas((new AgendaTextos())->semanal($anio)),
+            'paginas'       => (new AgendaTextos())->paginas($anio),
+            'puedeEditar'   => Auth::esAdmin(),
+        ]);
+    }
+
+    /** Actividades semanales, portada y demás páginas del cuadernillo, por año. */
+    public function agendaTextos(): void
+    {
+        $this->requireAdminAgenda();
+
+        $anio    = max(2000, min(2100, $this->getInt('anio') ?: (int) date('Y') + ((int) date('n') >= 10 ? 1 : 0)));
+        $textos  = new AgendaTextos();
+        $vigente = $textos->paginas($anio);
+
+        $paginas = [];
+        foreach (AgendaTextos::PAGINAS as $clave => [$nombre]) {
+            $de = $textos->leer($anio, $clave)['anio'];
+            $paginas[$clave] = $vigente[$clave] + [
+                'nombre'   => $nombre,
+                'propia'   => $de === $anio,
+                'heredado' => $de === $anio ? '' : ($de ? "Viene de {$de}." : 'La que trae el sistema.'),
+            ];
+        }
+
+        $this->render('eventos/agenda_textos', [
+            'anio'    => $anio,
+            'semanal' => $textos->semanal($anio),
+            'paginas' => $paginas,
+        ]);
+    }
+
+    public function guardarAgendaTextos(): void
+    {
+        $this->requireAdminAgenda();
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            $this->redirect(url_admin('eventos', 'agenda_textos'));
+            return;
+        }
+        $this->validarCsrf();
+
+        $anio    = max(2000, min(2100, $this->postInt('anio')));
+        $textos  = new AgendaTextos();
+        $errores = [];
+        $limpio  = static fn (string $t): string => trim(str_replace("\r\n", "\n", $t));
+
+        // Lo que quedó igual a lo heredado no se guarda: así sigue heredándose.
+        $semanal = $limpio($this->postStr('semanal'));
+        if ($semanal !== $limpio($textos->semanal($anio))) {
+            $textos->guardar($anio, 'semanal', 'texto', $semanal);
+        }
+
+        $vigente = $textos->paginas($anio);
+        foreach (array_keys(AgendaTextos::PAGINAS) as $clave) {
+            $anterior = $textos->propio($anio, $clave, 'imagen');
+            if ($this->postStr($clave . '_quitar') !== '') {
+                Upload::borrar($anterior);
+                $textos->guardar($anio, $clave, 'imagen', '');
+                $textos->guardar($anio, $clave, 'texto', '');
+                continue;
+            }
+            try {
+                $nueva = (string) Upload::imagen($clave . '_imagen', 'agenda', $clave, $anterior);
+            } catch (RuntimeException $e) {
+                $errores[] = AgendaTextos::PAGINAS[$clave][0] . ': ' . $e->getMessage();
+                continue;
+            }
+            $texto = $limpio($this->postStr($clave . '_texto'));
+            if ($nueva !== $anterior) {
+                $textos->guardar($anio, $clave, 'imagen', $nueva);
+                $textos->guardar($anio, $clave, 'texto', $texto);
+            } elseif ($texto !== $limpio($vigente[$clave]['texto'])) {
+                // Cambiar el texto sin subir imagen deja la página en puro texto.
+                Upload::borrar($anterior);
+                $textos->guardar($anio, $clave, 'imagen', '');
+                $textos->guardar($anio, $clave, 'texto', $texto);
+            }
+        }
+
+        $this->auditoria('editar', 'configuracion', $anio, 'Textos de la agenda impresa');
+        Session::flash($errores ? 'error' : 'success', $errores ? implode(' ', $errores) : 'Se guardaron los textos de la agenda ' . $anio . '.');
+        $this->redirect(url_admin('eventos', 'agenda_textos', ['anio' => $anio]));
+    }
+
+    /** Desde la vista del cuadernillo: poner o quitar las negritas de un bloque. */
+    public function resaltarImpreso(): void
+    {
+        $this->requirePermiso('eventos.ver');
+        if (!Auth::esAdmin() || $_SERVER['REQUEST_METHOD'] !== 'POST') {
+            $this->json(['ok' => false], 403);
+        }
+        $this->validarCsrf();
+
+        $ids = array_filter(array_map('intval', explode(',', $this->postStr('ids'))));
+        $this->modelo->resaltarImpreso($ids, $this->postInt('valor') ? 1 : 0);
+        $this->json(['ok' => true]);
+    }
+
+    private function requireAdminAgenda(): void
+    {
+        $this->requirePermiso('eventos.ver');
+        if (!Auth::esAdmin()) {
+            Session::flash('error', 'Solo el administrador cambia los textos de la agenda.');
             $this->redirect(url_admin('eventos'));
             exit;
         }
