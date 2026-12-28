@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Publicación para Facebook</title>
+<style>
+  @font-face { font-family: Inter; src: url('../../assets/fonts/inter-latin-wght-normal.woff2'); font-weight: 100 900; }
+  @font-face { font-family: Fraunces; src: url('../../assets/fonts/fraunces-latin-wght-normal.woff2'); font-weight: 100 900; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  .post { width: 1200px; height: 1200px; overflow: hidden; display: flex; flex-direction: column;
+           background: #1e4d8b; color: #fff; font-family: Inter, sans-serif; text-align: center; }
+  .cabeza { flex: none; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 34px 60px 0; }
+  .logo { height: 150px; }
+  .antes { font-size: 24px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #e8cf7a; }
+  h1 { font-family: Fraunces, serif; font-weight: 600; font-size: 60px; line-height: 1.08; }
+  .fecha { font-size: 31px; font-weight: 700; background: #c9a227; color: #16233a; border-radius: 99px; padding: 10px 34px; }
+  .cuerpo { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 0 56px; }
+  h2 { font-family: Fraunces, serif; font-weight: 600; font-size: 34px; }
+  ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; text-align: left; }
+  li { display: flex; align-items: center; gap: 18px; background: #fff; color: #16233a; border-radius: 16px; padding: 15px 22px; }
+  svg { width: 46px; height: 46px; flex: none; fill: none; stroke: #1e4d8b; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  li b { display: block; font-size: 26px; }
+  li span { display: block; font-size: 18px; color: #5a6375; }
+  .pie { flex: none; background: #16233a; padding: 20px; }
+  .pie div { font-size: 40px; font-weight: 700; color: #e8cf7a; }
+  .pie p { font-size: 22px; color: #d5dae4; margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="post">
+  <div class="cabeza">
+    <img class="logo" src="logo-blanco.png" alt="Parroquia Nuestra Señora de la Paz">
+    <p class="antes">¡Muy pronto!</p>
+    <h1>Nuestra página web<br>se abre al público</h1>
+    <p class="fecha">A partir del 1ro. de Enero del 2027</p>
+  </div>
+  <div class="cuerpo">
+    <h2>Lo que vas a poder ver</h2>
+    <ul>
+      <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><div><b>Horarios</b><span>Misas y confesiones</span></div></li>
+      <li><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><div><b>Avisos y eventos</b><span>Calendario parroquial</span></div></li>
+      <li><svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/></svg><div><b>Sacramentos</b><span>Requisitos y documentos</span></div></li>
+      <li><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.300 2.700-5.500 6-5.500s6 2.200 6 5.500"/><path d="M16 5.200a3 3 0 0 1 0 5.800M17.500 13.800c2.100.7 3.500 2.500 3.500 5.200"/></svg><div><b>Pastorales</b><span>Dónde participar</span></div></li>
+      <li><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.500-4.500-2-8-1.500v13.500c3.500-.5 6 0 8 1.500 2-1.500 4.500-2 8-1.500V4.500C16.500 4 14 4.500 12 6zM12 6v13.500"/></svg><div><b>Cursos</b><span>Formación y talleres</span></div></li>
+      <li><svg viewBox="0 0 24 24"><rect x="3.500" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.700"/><path d="M5 18l5-4.500 3.500 3 3-2.500 4 3.500"/></svg><div><b>Galería</b><span>Nuestra comunidad en fotos</span></div></li>
+      <li><svg viewBox="0 0 24 24"><path d="M12 2.500v5M10 4.500h4M5 20.500v-9l7-4 7 4v9M3 20.500h18M10 20.500v-4a2 2 0 0 1 4 0v4"/></svg><div><b>Quiénes somos</b><span>Historia, misión y visión</span></div></li>
+      <li><svg viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg><div><b>Contacto</b><span>Cómo encontrarnos</span></div></li>
+    </ul>
+  </div>
+  <div class="pie">
+    <div>www.pnspazhmo.org</div>
+    <p>¡Te esperamos!</p>
+  </div>
+</div>
+</body>
+</html>
