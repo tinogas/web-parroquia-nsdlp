@@ -78,6 +78,25 @@ def texto(valor, columna):
     return str(valor).strip()
 
 
+def sin_titulo_repetido(descripcion, titulo):
+    """Lo que la descripción añade al título, cuando empieza repitiéndolo."""
+    clave = comparable(titulo)
+    for i in range(1, len(descripcion) + 1):
+        if comparable(descripcion[:i]) == clave:
+            return descripcion[i:].lstrip(' ).,:-').strip()
+    return descripcion.strip()
+
+
+def agregar_lineas(cabeza, d):
+    """Suma al impreso del primer renglón lo que dicen él y los que le siguen."""
+    lineas = cabeza.setdefault('lineas', [])
+    for renglon in (cabeza, d):
+        linea = sin_titulo_repetido(renglon.get('descripcion', ''), cabeza['titulo'])
+        if linea and comparable(linea) not in map(comparable, lineas):
+            lineas.append(linea)
+    cabeza['texto_impreso'] = '\n'.join([cabeza['titulo']] + lineas)
+
+
 def amarillo(celdas):
     return any(c.fill.fill_type == 'solid' and str(c.fill.fgColor.rgb).endswith('FFFF00') for c in celdas)
 
@@ -110,6 +129,18 @@ def main():
             salida[-1]['texto_impreso'] += '\n' + d['titulo']
             print(f'Sin fecha: «{d["titulo"]}» queda como segunda línea de «{salida[-1]["titulo"]}» ({salida[-1]["fecha"]}).')
             continue
+        # Un renglón con fecha y sin título es otro horario o centro de la
+        # actividad de arriba: hereda su título (cada uno queda en el calendario
+        # con su hora y lugar) y el impreso dice lo de todos en un solo cuadro.
+        if d.get('fecha') and not d.get('titulo') and salida:
+            cabeza = next((x for x in reversed(salida) if not x.get('heredado')), None)
+            if cabeza and cabeza['fecha'] == d['fecha']:
+                agregar_lineas(cabeza, d)
+                d['titulo'] = cabeza['titulo']
+                d['heredado'] = True
+            else:
+                print(f'OJO: renglón sin título y sin actividad arriba ({d["fecha"]}).')
+
         d['pastoral'] = PASTORALES.get(d.get('pastoral', ''), d.get('pastoral', ''))
         titulo = d.get('titulo', '')
         clave = comparable(titulo)
