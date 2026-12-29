@@ -316,10 +316,10 @@ class InicioController extends ControllerPublico
                         <?php endif; ?>
                         <div class="portada-acciones">
                             <?php if (seccion_visible('horarios')): ?>
-                            <a href="#horarios" class="btn btn-primary btn-lg px-4 fs-6">Ver horarios de misa</a>
+                            <a href="<?= e(enlace_de_portada('horarios', 'horarios')) ?>" class="btn btn-primary btn-lg px-4 fs-6">Ver horarios de misa</a>
                             <?php endif; ?>
                             <?php if (seccion_visible('sacramentos')): ?>
-                            <a href="#sacramentos" class="enlace-flecha">
+                            <a href="<?= e(enlace_de_portada('sacramentos', 'sacramentos')) ?>" class="enlace-flecha">
                                 Requisitos de sacramentos <i class="bi bi-arrow-right"></i>
                             </a>
                             <?php endif; ?>

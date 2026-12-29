@@ -562,6 +562,76 @@ if (!function_exists('e')) {
     }
 
     /**
+     * Los bloques de la portada que se pueden mover u ocultar, en su orden de
+     * siempre: clave => [nombre en el panel, sección de la que depende o null].
+     * La cabecera (o el carrusel) no está: va siempre primero.
+     */
+    function bloques_de_portada(): array
+    {
+        return [
+            'mensaje'     => ['Mensaje del párroco (video)',          'avisos'],
+            'evangelio'   => ['Evangelio del día',                    null],
+            'horarios'    => ['Horarios',                             'horarios'],
+            'fiesta'      => ['Fiesta patronal y cuentas regresivas', 'eventos'],
+            'sacramentos' => ['Sacramentos',                          'sacramentos'],
+            'pastorales'  => ['Pastorales',                           'pastorales'],
+            'agenda'      => ['Agenda de eventos',                    'eventos'],
+            'panel'       => ['Cursos, Facebook y ligas de interés',  null],
+            'nosotros'    => ['Quiénes somos',                        'nosotros'],
+            'contacto'    => ['Contacto y mapa',                      null],
+        ];
+    }
+
+    /**
+     * Las claves de los bloques según el orden guardado. El que no tiene
+     * renglón conserva su lugar de siempre.
+     *
+     * @param array<string, array{orden: int|string}> $filas por clave
+     * @return list<string>
+     */
+    function ordenar_bloques_de_portada(array $filas): array
+    {
+        $posicion = [];
+        foreach (array_keys(bloques_de_portada()) as $i => $clave) {
+            $posicion[$clave] = (int) ($filas[$clave]['orden'] ?? ($i + 1) * 10);
+        }
+        asort($posicion);
+        return array_keys($posicion);
+    }
+
+    /** Los bloques que se dibujan en la portada, en orden (Contenido → Portada). */
+    function portada_del_sitio(): array
+    {
+        static $cache = null;
+        if ($cache !== null) {
+            return $cache;
+        }
+
+        $filas = [];
+        try {
+            foreach (Database::getInstance()->query('SELECT clave, visible, orden FROM portada_bloques')->fetchAll() as $fila) {
+                $filas[$fila['clave']] = $fila;
+            }
+        } catch (PDOException $e) {
+            // Sin la tabla (migración pendiente): la portada de siempre.
+        }
+
+        return $cache = array_values(array_filter(
+            ordenar_bloques_de_portada($filas),
+            static fn (string $clave): bool => (bool) ($filas[$clave]['visible'] ?? true)
+        ));
+    }
+
+    /**
+     * Adónde lleva un botón de la portada: al bloque, si está en la portada, o
+     * a la página de la sección si se quitó de ella.
+     */
+    function enlace_de_portada(string $bloque, string $modulo): string
+    {
+        return in_array($bloque, portada_del_sitio(), true) ? '#' . $bloque : url_publica($modulo);
+    }
+
+    /**
      * Las entradas del menú del sitio entre Inicio y Contacto, ya en orden y
      * solo las que se deben dibujar:
      *   ['tipo' => 'seccion', 'modulo' => 'horarios', 'etiqueta' => 'Horarios']

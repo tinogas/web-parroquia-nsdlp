@@ -11,6 +11,14 @@ $redes = array_filter([
     'instagram' => ['bi-instagram', Config::get('instagram')],
     'youtube'   => ['bi-youtube',   Config::get('youtube')],
 ], static fn (array $red): bool => $red[1] !== '');
+
+// Configuración → Copyright. {año} se cambia solo cada enero.
+$copyright = str_replace(
+    '{año}',
+    date('Y'),
+    Config::get('copyright_texto') ?: '© {año} ' . Config::get('parroquia_nombre', APP_NAME)
+);
+$copyrightEnlace = Config::get('copyright_enlace');
 ?>
 <footer class="pie-sitio mt-auto">
     <div class="container py-5">
@@ -87,7 +95,13 @@ $redes = array_filter([
 
     <div class="pie-legal">
         <div class="container py-3 d-flex flex-wrap justify-content-between align-items-center gap-2 small">
-            <span>&copy; <?= date('Y') ?> <?= e(Config::get('parroquia_nombre', APP_NAME)) ?></span>
+            <span>
+                <?php if ($copyrightEnlace !== ''): ?>
+                <a href="<?= e($copyrightEnlace) ?>" target="_blank" rel="noopener"><?= e($copyright) ?></a>
+                <?php else: ?>
+                <?= e($copyright) ?>
+                <?php endif; ?>
+            </span>
             <span class="d-flex gap-3">
                 <?php if (Router::existeRutaPublica('pagina') && pagina_publicada('aviso-de-privacidad')): ?>
                 <a href="<?= e(url_publica('pagina', ['slug' => 'aviso-de-privacidad'])) ?>">Aviso de privacidad</a>

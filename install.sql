@@ -245,6 +245,15 @@ CREATE TABLE IF NOT EXISTS menu_sitio (
     CONSTRAINT fk_menu_pagina FOREIGN KEY (pagina_id) REFERENCES paginas (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Orden y visibilidad de los bloques de la portada (Contenido → Portada).
+CREATE TABLE IF NOT EXISTS portada_bloques (
+    clave      VARCHAR(30)       NOT NULL,   -- ver bloques_de_portada()
+    visible    TINYINT(1)        NOT NULL DEFAULT 1,
+    orden      SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+    updated_at DATETIME          NULL,
+    PRIMARY KEY (clave)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 INSERT IGNORE INTO menu_sitio (clave, orden) VALUES
     ('nosotros', 10), ('horarios', 20), ('sacramentos', 30), ('pastorales', 40),
     ('cursos', 50), ('avisos', 60), ('eventos', 70), ('galeria', 80);
@@ -1446,6 +1455,9 @@ INSERT IGNORE INTO configuracion (clave, valor, grupo) VALUES
     ('og_imagen',                '',   'seo'),
 
     ('aviso_privacidad_version', '1.0', 'legal'),
+
+    ('copyright_texto',          '',   'copyright'),
+    ('copyright_enlace',         '',   'copyright'),
 
     ('construccion_activa',      '0',  'construccion');
 

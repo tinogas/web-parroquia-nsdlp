@@ -119,6 +119,21 @@ esté marcada.
 No tiene relación con **Textos del sitio**: cambiar el título de un texto no
 cambia el menú.
 
+## Portada
+
+**Contenido → Portada** decide en qué orden salen los bloques de la página
+principal y cuáles se ven. La cabecera (o el carrusel) va siempre primero; lo
+demás —mensaje del párroco, evangelio, horarios, fiesta y cuentas regresivas,
+sacramentos, pastorales, agenda, cursos con Facebook y ligas, quiénes somos y
+contacto— se mueve con las flechas y se apaga con **Mostrar**.
+
+Apagar un bloque aquí **solo lo quita de la portada**: su página sigue en el
+menú. Para quitar la sección completa se usa **Menú del sitio**. Un bloque sin
+contenido no sale aunque esté marcado. Nada cambia hasta **Guardar portada**.
+
+Cada bloque trae su color de fondo, así que al moverlos pueden quedar juntos
+dos del mismo color.
+
 ## Evangelio del día
 
 ![El evangelio del día](img/evangelio-lista.webp)

@@ -13,6 +13,7 @@ $secciones = [
     ['bloques',       'Textos del sitio',   'bi-file-richtext',       'bloques.ver'],
     ['paginas',       'Páginas',            'bi-file-earmark-text',  'paginas.ver'],
     ['menu',          'Menú del sitio',     'bi-list-ul',            'menu.ver'],
+    ['portada',       'Portada',            'bi-layout-text-window',  'menu.ver'],
     ['evangelio',     'Evangelio del día',  'bi-book-half',          'evangelio.ver'],
     ['horarios',      'Horarios',           'bi-clock',              'horarios.ver'],
     ['centros',       'Sede y centros',     'bi-buildings',          'centros.ver'],

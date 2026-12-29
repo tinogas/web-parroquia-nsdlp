@@ -169,16 +169,25 @@ seguridad recién creado para esa misma restauración.
 ### `configuracion`
 
 Pares clave-valor globales, agrupados por `grupo` (`general`, `contacto`, `redes`, `seo`,
-`legal`, `construccion`). `clave` VARCHAR(60) con `uq_cfg_clave`, `valor` TEXT.
+`legal`, `copyright`, `construccion`). `clave` VARCHAR(60) con `uq_cfg_clave`, `valor` TEXT.
 
 Claves sembradas: `parroquia_nombre`, `parroquia_diocesis`, `direccion`, `ciudad`, `cp`,
 `telefono`, `whatsapp`, `email`, `mapa_embed`, `latitud`, `longitud`, `horario_oficina`,
 `facebook`, `instagram`, `youtube`, `logo`, `favicon`, `og_imagen`, `meta_descripcion`,
-`aviso_privacidad_version`, `organigrama_imagen`, `portada_imagen`, `construccion_activa`.
+`aviso_privacidad_version`, `organigrama_imagen`, `portada_imagen`, `copyright_texto`, `copyright_enlace`,
+`construccion_activa`.
 
 Qué partes del sitio se muestran **no** vive aquí sino en `menu_sitio.visible` (Contenido →
 Menú del sitio), que se consulta con `seccion_visible()`. La clave `cursos_activo` y el
 grupo `secciones` se retiraron con `2026-12-29-secciones-en-menu.sql`.
+
+---
+
+### `portada_bloques`
+
+Orden (`orden`) y visibilidad (`visible`) de los bloques de la portada, uno por `clave`
+(ver `bloques_de_portada()`). Sin renglón, el bloque se muestra en su lugar de siempre.
+La lee `portada_del_sitio()` y la escribe Contenido → Portada.
 
 ---
 

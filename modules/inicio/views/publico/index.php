@@ -4,9 +4,9 @@
  * franja a todo el ancho con su propio fondo. La cabecera (portada editorial
  * o carrusel) la compone InicioController.
  *
- * Orden: evangelio del día · horarios · fiesta patronal · sacramentos ·
- * pastorales · agenda · lo que publica el panel (cursos, avisos, Facebook) ·
- * quiénes somos · contacto.
+ * El orden y qué bloques salen se deciden en Contenido → Portada. Aquí cada
+ * bloque se arma en $partes[clave] (claves de bloques_de_portada()) y al final
+ * se imprimen en el orden guardado. Un bloque nuevo va en las dos partes.
  *
  * Cada franja desaparece sola si no tiene qué mostrar: ninguna deja un
  * encabezado con un hueco debajo. Tampoco sale la de una sección apagada en
@@ -47,6 +47,7 @@ $oficinaEnPares   = $renglonesOficina && count($renglonesOficina) % 2 === 0;
 <?php endif; ?>
 
 
+<?php ob_start(); ?>
 <?php if (!empty($videoPortada)): ?>
 <section id="mensaje" class="franja" aria-labelledby="mensaje-titulo">
     <div class="container text-center">
@@ -63,8 +64,10 @@ $oficinaEnPares   = $renglonesOficina && count($renglonesOficina) % 2 === 0;
     </div>
 </section>
 <?php endif; ?>
+<?php $partes['mensaje'] = ob_get_clean(); ?>
 
 
+<?php ob_start(); ?>
 <?php /* ================================================================
          EVANGELIO DEL DÍA — el evangelio a la izquierda y la reflexión del
          párroco a la derecha. Cada columna enseña su título y el principio
@@ -104,8 +107,10 @@ $lecturas = array_filter([
     </div>
 </section>
 <?php endif; ?>
+<?php $partes['evangelio'] = ob_get_clean(); ?>
 
 
+<?php ob_start(); ?>
 <?php /* ================================================================
          HORARIOS — la misma semana que la página de Horarios
          (horarios/views/publico/semana.php).
@@ -123,8 +128,10 @@ $lecturas = array_filter([
     </div>
 </section>
 <?php endif; ?>
+<?php $partes['horarios'] = ob_get_clean(); ?>
 
 
+<?php ob_start(); ?>
 <?php /* ================================================================
          CUENTA REGRESIVA — la fiesta patronal cuando se acerca (se reconoce
          sola por el título) y los eventos marcados con "Cuenta regresiva en
@@ -184,7 +191,7 @@ $advocacion  = preg_replace('/^Parroquia\s+/iu', '', $nombreSitio);
                         . ($datosFiesta['kermes'] ? ' y la kermés parroquial' : '')
                     )) ?>
                 </p>
-                <a href="#agenda" class="btn btn-dorado btn-lg px-4 fs-6 mt-3">Ver la agenda</a>
+                <a href="<?= e(enlace_de_portada('agenda', 'eventos')) ?>" class="btn btn-dorado btn-lg px-4 fs-6 mt-3">Ver la agenda</a>
             </div>
             <div class="col-lg-5">
                 <div class="d-flex gap-3">
@@ -251,8 +258,10 @@ $fraseCuenta .= $dondeEs !== '' ? ', en ' . $dondeEs : '';
 <?php endforeach; ?>
 </div>
 <?php endif; ?>
+<?php $partes['fiesta'] = ob_get_clean(); ?>
 
 
+<?php ob_start(); ?>
 <?php /* ================================================================
          SACRAMENTOS — acordeón con requisitos y documentos, y la oficina
          parroquial al lado. Cada uno enlaza además a su ficha completa.
@@ -354,8 +363,10 @@ $fraseCuenta .= $dondeEs !== '' ? ', en ' . $dondeEs : '';
     </div>
 </section>
 <?php endif; ?>
+<?php $partes['sacramentos'] = ob_get_clean(); ?>
 
 
+<?php ob_start(); ?>
 <?php /* ================================================================
          PASTORALES — las comisiones como lista a dos columnas, cada una con
          sus pastorales debajo. La descripción de cada Comisión viene de su
@@ -444,12 +455,14 @@ $reunion = static function (array $p): string {
 
         <?php /* Una sola invitación para toda la franja: repetida al pie de
                  cada comisión, quedaba pegada al título de la siguiente. */ ?>
-        <a href="#contacto" class="btn btn-primary btn-lg px-4 fs-6 mt-5">Quiero participar</a>
+        <a href="<?= e(enlace_de_portada('contacto', 'contacto')) ?>" class="btn btn-primary btn-lg px-4 fs-6 mt-5">Quiero participar</a>
     </div>
 </section>
 <?php endif; ?>
+<?php $partes['pastorales'] = ob_get_clean(); ?>
 
 
+<?php ob_start(); ?>
 <?php /* ================================================================
          AGENDA — próximos eventos publicados, más los destacados de los
          próximos dos meses aunque no alcancen a entrar. Van en dorado los
@@ -512,8 +525,10 @@ $mesesCortos = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', '
     </div>
 </section>
 <?php endif; ?>
+<?php $partes['agenda'] = ob_get_clean(); ?>
 
 
+<?php ob_start(); ?>
 <?php /* ================================================================
          LO QUE PUBLICA EL PANEL — cursos y Facebook. No estaban en la
          propuesta; van aquí, entre la agenda y quiénes somos, con el mismo
@@ -601,8 +616,10 @@ $hayLigas    = !empty($bloques['ligas_interes']['contenido']);
     </div>
 </section>
 <?php endif; ?>
+<?php $partes['panel'] = ob_get_clean(); ?>
 
 
+<?php ob_start(); ?>
 <?php /* ================================================================
          QUIÉNES SOMOS — misión, visión y las sedes, en azul noche.
          ================================================================ */ ?>
@@ -662,8 +679,10 @@ $vision = $bloquesNosotros['vision']['contenido'] ?? '';
     </div>
 </section>
 <?php endif; ?>
+<?php $partes['nosotros'] = ob_get_clean(); ?>
 
 
+<?php ob_start(); ?>
 <?php /* ================================================================
          CONTACTO — datos a la izquierda, mapa a la derecha.
          ================================================================ */ ?>
@@ -743,3 +762,10 @@ $datosContacto = array_filter([
         </div>
     </div>
 </section>
+<?php $partes['contacto'] = ob_get_clean(); ?>
+
+
+<?php
+foreach (portada_del_sitio() as $clave) {
+    echo $partes[$clave];
+}

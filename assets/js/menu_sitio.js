@@ -1,5 +1,5 @@
 /**
- * Contenido → Menú del sitio: las flechas suben o bajan el renglón dentro de
+ * Contenido → Menú del sitio y Contenido → Portada: las flechas suben o bajan el renglón dentro de
  * la tabla. Solo se mueven entre sí los renglones [data-movible]; Inicio y
  * Contacto quedan fijos arriba y abajo. El orden se guarda tal como quedan
  * los campos ocultos orden[] al enviar el formulario.

@@ -41,6 +41,7 @@ class Router
         'bloques'       => ['clase' => 'BloqueController',        'archivo' => 'modules/bloques/BloqueController.php'],
         'paginas'       => ['clase' => 'PaginaController',        'archivo' => 'modules/paginas/PaginaController.php'],
         'menu'          => ['clase' => 'MenuController',          'archivo' => 'modules/menu/MenuController.php'],
+        'portada'       => ['clase' => 'PortadaController',       'archivo' => 'modules/portada/PortadaController.php'],
         'medios'        => ['clase' => 'MediosController',        'archivo' => 'modules/medios/MediosController.php'],
         'evangelio'     => ['clase' => 'EvangelioController',     'archivo' => 'modules/evangelio/EvangelioController.php'],
         'mensajes'      => ['clase' => 'MensajeController',       'archivo' => 'modules/contacto/MensajeController.php'],

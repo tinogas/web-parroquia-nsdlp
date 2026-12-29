@@ -9,7 +9,7 @@ aparezcan.
 
 ![La configuración del sitio](img/configuracion-form.webp)
 
-Está partida en seis bloques, y cada uno se guarda por separado.
+Está partida en siete bloques, y cada uno se guarda por separado.
 
 ## Identidad
 
@@ -51,6 +51,12 @@ mensaje guardan **a qué versión del aviso dijo que sí** la persona que los
 mandó, y cambiar ese número sin publicar un aviso nuevo dejaría esos registros
 diciendo una mentira. Cuando el aviso cambie de verdad, hay que pedírselo a
 quien lleva el sistema.
+
+## Copyright
+
+La última línea del pie, en todas las páginas. Donde se escriba **{año}** sale
+el año en curso, así no hay que cambiarlo cada enero. Vacía, se muestra «©», el
+año y el nombre de la parroquia. Con un **enlace**, el texto se puede pulsar.
 
 ## Página en construcción
 

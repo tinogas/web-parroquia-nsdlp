@@ -45,6 +45,11 @@ $activo = static fn (string $modulo): string => $moduloActual === $modulo ? 'act
             <i class="bi bi-list-ul"></i> Menú del sitio
         </a>
         <?php endif; ?>
+        <?php if (Auth::tienePermiso('menu.ver')): ?>
+        <a href="<?= e(url_admin('portada')) ?>" class="sidebar-link <?= $activo('portada') ?>">
+            <i class="bi bi-layout-text-window"></i> Portada
+        </a>
+        <?php endif; ?>
         <?php if (Auth::tienePermiso('evangelio.ver')): ?>
         <a href="<?= e(url_admin('evangelio')) ?>" class="sidebar-link <?= $activo('evangelio') ?>">
             <i class="bi bi-book-half"></i> Evangelio del día
