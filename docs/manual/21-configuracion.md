@@ -52,13 +52,6 @@ mandó, y cambiar ese número sin publicar un aviso nuevo dejaría esos registro
 diciendo una mentira. Cuando el aviso cambie de verdad, hay que pedírselo a
 quien lleva el sistema.
 
-## Secciones del sitio
-
-Interruptores para partes opcionales del menú público. Hoy el que hay es
-**«Mostrar Cursos en el menú»**: apagarlo esconde la sección del sitio sin
-borrar nada ni tener que despublicar los cursos uno por uno. Es lo que se usa
-cuando no hay convocatorias abiertas.
-
 ## Página en construcción
 
 Con **«Activar la página en construcción»** encendido, quien entre al sitio solo

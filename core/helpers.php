@@ -540,14 +540,36 @@ if (!function_exists('e')) {
     }
 
     /**
+     * ¿Se muestra esta parte del sitio? Solo dice que no para una sección fija
+     * apagada en Contenido → Menú del sitio: esa sale del menú, de la portada y
+     * del sitemap, y su dirección responde 404. Inicio, Contacto y las páginas
+     * libres siempre son true, igual que todo si menu_sitio aún no existe.
+     */
+    function seccion_visible(string $modulo): bool
+    {
+        static $ocultas = null;
+        if ($ocultas === null) {
+            try {
+                $ocultas = Database::getInstance()->query(
+                    'SELECT clave FROM menu_sitio WHERE visible = 0 AND clave IS NOT NULL'
+                )->fetchAll(PDO::FETCH_COLUMN);
+            } catch (PDOException $e) {
+                $ocultas = [];
+            }
+        }
+
+        return !in_array($modulo, $ocultas, true);
+    }
+
+    /**
      * Las entradas del menú del sitio entre Inicio y Contacto, ya en orden y
      * solo las que se deben dibujar:
      *   ['tipo' => 'seccion', 'modulo' => 'horarios', 'etiqueta' => 'Horarios']
      *   ['tipo' => 'pagina',  'slug' => 'reglamento',  'etiqueta' => 'Reglamento']
      *
      * Sale de la tabla menu_sitio (Contenido → Menú del sitio). Una sección se
-     * dibuja si está visible y su módulo público existe; Cursos además respeta
-     * su interruptor de Configuración. Una página, si está visible y publicada.
+     * dibuja si está visible y su módulo público existe. Una página, si está
+     * visible y publicada.
      *
      * Si la tabla todavía no existe —la migración no se ha aplicado en ese
      * servidor— cae al menú de siempre: secciones fijas y luego las páginas
@@ -564,7 +586,7 @@ if (!function_exists('e')) {
         $seccionDibujable = static fn (string $modulo): bool =>
             isset($secciones[$modulo])
             && Router::existeRutaPublica($modulo)
-            && ($modulo !== 'cursos' || Config::get('cursos_activo', '1') === '1');
+            && seccion_visible($modulo);
 
         $cache = [];
         try {

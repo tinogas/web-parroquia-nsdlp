@@ -12,6 +12,10 @@ $deshabilitado = $puedeEditar ? '' : 'disabled';
         Lo que aparece en el menú de arriba del sitio, en qué orden y con qué nombre.
         Inicio va siempre primero y Contacto siempre al final, en el botón dorado.
     </p>
+    <p class="text-muted mb-0 mt-2 small">
+        Apagar una <strong>sección</strong> la quita del menú y de la portada, y su dirección deja de abrir;
+        lo capturado en el panel no se borra. Una <strong>página</strong> apagada solo sale del menú.
+    </p>
 </div>
 
 <form method="POST" accept-charset="UTF-8" action="<?= e(url_post('admin', 'menu', 'guardar')) ?>">
@@ -58,7 +62,7 @@ $deshabilitado = $puedeEditar ? '' : 'disabled';
                                 <input class="form-check-input" type="checkbox" role="switch"
                                        name="visible[<?= e($llave) ?>]" id="<?= e($id) ?>" value="1"
                                        <?= $entrada['visible'] ? 'checked' : '' ?> <?= $deshabilitado ?>
-                                       aria-label="Mostrar <?= e($entrada['nombre']) ?> en el menú">
+                                       aria-label="Mostrar <?= e($entrada['nombre']) ?>">
                             </div>
                         </td>
                         <td>
@@ -72,11 +76,6 @@ $deshabilitado = $puedeEditar ? '' : 'disabled';
                                 <?php endif; ?>
                             <?php else: ?>
                                 <span class="badge bg-secondary-subtle text-secondary-emphasis ms-1">Sección</span>
-                                <?php if ($entrada['modulo'] === 'cursos' && $cursosApagado): ?>
-                                <div class="small text-warning-emphasis">
-                                    <i class="bi bi-exclamation-triangle me-1"></i>Apagada en Configuración → Secciones del sitio: no aparece aunque esté marcada.
-                                </div>
-                                <?php endif; ?>
                             <?php endif; ?>
                         </td>
                         <td>

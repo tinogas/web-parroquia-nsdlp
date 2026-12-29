@@ -257,7 +257,7 @@ $nadaPublicado = !$turnos && !$avisos && !$eventos && !$tablero && !$documentos;
                         · <?= $evento['todo_el_dia'] ? 'Todo el día' : e(hora_corta(substr($inicio, 11))) ?>
                         <?php if ($evento['lugar']): ?>· <?= e($evento['lugar']) ?><?php endif; ?>
                     </div>
-                    <?php if ($evento['publicado']): ?>
+                    <?php if ($evento['publicado'] && seccion_visible('eventos')): ?>
                     <a href="<?= e(url_publica('eventos', ['slug' => $evento['slug']])) ?>">Ver en el sitio</a>
                     <?php endif; ?>
                 </div>

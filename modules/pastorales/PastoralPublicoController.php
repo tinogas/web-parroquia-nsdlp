@@ -50,9 +50,9 @@ class PastoralPublicoController extends ControllerPublico
             'hijas'           => $modelo->hijasActivas($pastoralId),
             'centro'          => $pastoral['centro_id'] ? (new CentroModel())->porId((int) $pastoral['centro_id']) : null,
             'actividades'     => $modelo->actividadesActivas($pastoralId),
-            'avisos'          => (new AvisoModel())->publicadosPorPastoral($pastoralId),
+            'avisos'          => seccion_visible('avisos') ? (new AvisoModel())->publicadosPorPastoral($pastoralId) : [],
             'documentos'      => $modelo->documentosActivos($pastoralId),
-            'proximosEventos' => (new EventoModel())->proximos(4, $pastoralId),
+            'proximosEventos' => seccion_visible('eventos') ? (new EventoModel())->proximos(4, $pastoralId) : [],
         ]);
     }
 

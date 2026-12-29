@@ -63,7 +63,7 @@ foreach (array_keys($mvv) as $clave) {
                                 <span class="text-dorado fw-semibold"><?= e($cargo['cargo']) ?></span>
                                 <?php if ($cargo['pastoral'] !== null): ?>
                                 <span class="text-muted">·
-                                    <?php if ($cargo['slug'] !== ''): ?>
+                                    <?php if ($cargo['slug'] !== '' && seccion_visible('pastorales')): ?>
                                     <a href="<?= e(url_publica('pastorales', ['slug' => $cargo['slug']])) ?>"
                                        class="text-muted"><?= e($cargo['pastoral']) ?></a>
                                     <?php else: ?>

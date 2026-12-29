@@ -17,7 +17,6 @@ class ConfiguracionModel extends Model
         'redes'      => ['Redes sociales',       'bi-share',        'Se muestran como iconos en el pie. Deja en blanco las que no se usen.'],
         'seo'        => ['Buscadores',           'bi-search',       'Cómo se presenta el sitio en Google y al compartirlo en redes.'],
         'legal'      => ['Legal',                'bi-shield-check', 'Control del aviso de privacidad y de la conservación de datos.'],
-        'secciones'  => ['Secciones del sitio',  'bi-sliders',      'Enciende o apaga partes opcionales del menú público.'],
         'construccion' => ['Página en construcción', 'bi-cone-striped', 'Cubre el sitio público con un aviso y una cuenta regresiva mientras lo terminas.'],
     ];
 
@@ -65,9 +64,6 @@ class ConfiguracionModel extends Model
 
         'aviso_privacidad_version'    => ['Versión del aviso de privacidad', 'solo_lectura', 'legal',
                                           'Se cambia en config/app.php al publicar un aviso nuevo. Cada inscripción y mensaje guarda la versión que aceptó la persona.'],
-
-        'cursos_activo'      => ['Mostrar "Cursos" en el menú', 'booleano', 'secciones',
-                                 'Si lo apagas, el enlace desaparece del menú público y la sección deja de estar disponible, aunque haya cursos publicados. No afecta el panel: ahí puedes seguir dando de alta cursos.'],
 
         'construccion_activa' => ['Activar la página en construcción', 'booleano', 'construccion',
                                   'Los visitantes solo verán el aviso «Página en Creación» con la cuenta regresiva al 1 de enero de 2027. Quien haya iniciado sesión en el panel sigue viendo el sitio completo. Los enlaces personales de los integrantes siguen funcionando.'],

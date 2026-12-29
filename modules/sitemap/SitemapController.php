@@ -23,11 +23,11 @@ class SitemapController extends ControllerPublico
 
         $urls = array_merge(
             $this->fijas(),
-            $this->sacramentos(),
-            $this->pastorales(),
-            $this->cursos(),
-            $this->avisos(),
-            $this->eventos(),
+            seccion_visible('sacramentos') ? $this->sacramentos() : [],
+            seccion_visible('pastorales') ? $this->pastorales() : [],
+            seccion_visible('cursos') ? $this->cursos() : [],
+            seccion_visible('avisos') ? $this->avisos() : [],
+            seccion_visible('eventos') ? $this->eventos() : [],
             $this->paginas(),
         );
 
@@ -52,18 +52,26 @@ class SitemapController extends ControllerPublico
 
     private function fijas(): array
     {
-        return [
-            $this->url(url_publica('inicio'), 'weekly', '1.0'),
-            $this->url(url_publica('nosotros'), 'monthly', '0.6'),
-            $this->url(url_publica('horarios'), 'weekly', '0.8'),
-            $this->url(url_publica('sacramentos'), 'monthly', '0.6'),
-            $this->url(url_publica('pastorales'), 'monthly', '0.6'),
-            $this->url(url_publica('cursos'), 'weekly', '0.7'),
-            $this->url(url_publica('avisos'), 'daily', '0.7'),
-            $this->url(url_publica('eventos'), 'weekly', '0.7'),
-            $this->url(url_publica('galeria'), 'monthly', '0.4'),
-            $this->url(url_publica('contacto'), 'yearly', '0.5'),
+        $fijas = [
+            'inicio'      => ['weekly',  '1.0'],
+            'nosotros'    => ['monthly', '0.6'],
+            'horarios'    => ['weekly',  '0.8'],
+            'sacramentos' => ['monthly', '0.6'],
+            'pastorales'  => ['monthly', '0.6'],
+            'cursos'      => ['weekly',  '0.7'],
+            'avisos'      => ['daily',   '0.7'],
+            'eventos'     => ['weekly',  '0.7'],
+            'galeria'     => ['monthly', '0.4'],
+            'contacto'    => ['yearly',  '0.5'],
         ];
+
+        $urls = [];
+        foreach ($fijas as $modulo => [$frecuencia, $prioridad]) {
+            if (seccion_visible($modulo)) {
+                $urls[] = $this->url(url_publica($modulo), $frecuencia, $prioridad);
+            }
+        }
+        return $urls;
     }
 
     // ── Contenido dinámico ──────────────────────────────────────────────

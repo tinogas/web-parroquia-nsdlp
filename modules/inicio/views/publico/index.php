@@ -9,7 +9,8 @@
  * quiénes somos · contacto.
  *
  * Cada franja desaparece sola si no tiene qué mostrar: ninguna deja un
- * encabezado con un hueco debajo.
+ * encabezado con un hueco debajo. Tampoco sale la de una sección apagada en
+ * Contenido → Menú del sitio.
  */
 $fechaHoy     = date('Y-m-d');
 $nombreSitio  = Config::get('parroquia_nombre', APP_NAME);
@@ -109,6 +110,7 @@ $lecturas = array_filter([
          HORARIOS — la misma semana que la página de Horarios
          (horarios/views/publico/semana.php).
          ================================================================ */ ?>
+<?php if (seccion_visible('horarios')): ?>
 <section id="horarios" class="franja franja-blanca" data-horarios>
     <div class="container">
         <?php
@@ -120,6 +122,7 @@ $lecturas = array_filter([
         ?>
     </div>
 </section>
+<?php endif; ?>
 
 
 <?php /* ================================================================
@@ -607,6 +610,7 @@ $hayLigas    = !empty($bloques['ligas_interes']['contenido']);
 $mision = $bloquesNosotros['mision']['contenido'] ?? '';
 $vision = $bloquesNosotros['vision']['contenido'] ?? '';
 ?>
+<?php if (seccion_visible('nosotros')): ?>
 <section id="nosotros" class="franja franja-noche">
     <div class="container">
         <div class="encabezado-seccion">
@@ -657,6 +661,7 @@ $vision = $bloquesNosotros['vision']['contenido'] ?? '';
         <?php endif; ?>
     </div>
 </section>
+<?php endif; ?>
 
 
 <?php /* ================================================================

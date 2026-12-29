@@ -51,12 +51,18 @@ class InicioController extends ControllerPublico
         $horarios      = (new HorarioModel())->vigentesDeLaSemana();
         $centros       = (new CentroModel())->activosCompletos();
         $cortos        = CentroModel::nombresCortos($centros, $horarios);
-        $proximasMisas = $this->conCuando((new HorarioModel())->proximasMisas(3));
+        // Lo que sea de una sección apagada en Menú del sitio llega vacío, y
+        // su franja se va sola.
+        $proximasMisas = seccion_visible('horarios')
+            ? $this->conCuando((new HorarioModel())->proximasMisas(3))
+            : [];
         $eventos       = new EventoModel();
-        $fiesta        = $eventos->fiestaPatronalProxima(self::DIAS_CUENTA_REGRESIVA);
+        $conEventos    = seccion_visible('eventos');
+        $fiesta        = $conEventos ? $eventos->fiestaPatronalProxima(self::DIAS_CUENTA_REGRESIVA) : null;
         // Los avisos van arriba, en un recuadro de la cabecera: es lo primero
         // que la parroquia quiere que se lea al entrar.
-        $avisosPortada = (new AvisoModel())->recientes(4);
+        $conAvisos     = seccion_visible('avisos');
+        $avisosPortada = $conAvisos ? (new AvisoModel())->recientes(4) : [];
 
         $this->render('inicio/publico/index', [
             'metaTitulo'      => '',
@@ -77,20 +83,22 @@ class InicioController extends ControllerPublico
             'nombresCortos'    => $cortos,
             'proximasMisas'    => $proximasMisas,
             'fiesta'           => $fiesta,
-            'franjas'          => $this->franjasCuentaRegresiva(
+            'franjas'          => $conEventos ? $this->franjasCuentaRegresiva(
                 $fiesta,
                 $eventos->cuentasRegresivas(self::DIAS_CUENTA_REGRESIVA)
-            ),
-            'sacramentos'      => (new SacramentoModel())->activos(),
-            'pastorales'       => (new PastoralModel())->activasAgrupadas(),
-            'agenda'           => $this->agendaConDestacados(
+            ) : [],
+            'sacramentos'      => seccion_visible('sacramentos') ? (new SacramentoModel())->activos() : [],
+            'pastorales'       => seccion_visible('pastorales')
+                ? (new PastoralModel())->activasAgrupadas()
+                : ['comisiones' => [], 'sueltas' => []],
+            'agenda'           => $conEventos ? $this->agendaConDestacados(
                 $eventos->proximos(9),
                 $eventos->destacadosProximos(self::DIAS_DESTACADOS)
-            ),
+            ) : [],
             'evangelioHoy'     => (new EvangelioModel())->deHoy(),
             'avisosPortada'    => $avisosPortada,
-            'videoPortada'     => (new AvisoModel())->videoDestacado(),
-            'proximosCursos'   => (new CursoModel())->proximos(3),
+            'videoPortada'     => $conAvisos ? (new AvisoModel())->videoDestacado() : null,
+            'proximosCursos'   => seccion_visible('cursos') ? (new CursoModel())->proximos(3) : [],
             'jsonLd'           => $this->datosEstructurados(),
         ]);
     }
@@ -307,10 +315,14 @@ class InicioController extends ControllerPublico
                         </p>
                         <?php endif; ?>
                         <div class="portada-acciones">
+                            <?php if (seccion_visible('horarios')): ?>
                             <a href="#horarios" class="btn btn-primary btn-lg px-4 fs-6">Ver horarios de misa</a>
+                            <?php endif; ?>
+                            <?php if (seccion_visible('sacramentos')): ?>
                             <a href="#sacramentos" class="enlace-flecha">
                                 Requisitos de sacramentos <i class="bi bi-arrow-right"></i>
                             </a>
+                            <?php endif; ?>
                         </div>
                     </div>
                     <?php if ($conAvisos): ?>

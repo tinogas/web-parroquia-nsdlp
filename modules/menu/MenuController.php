@@ -25,7 +25,6 @@ class MenuController extends Controller
         $this->render('menu/index', [
             'titulo'        => 'Menú del sitio',
             'entradas'      => $this->modelo->entradas(),
-            'cursosApagado' => Config::get('cursos_activo', '1') !== '1',
             'puedeEditar'   => Auth::tienePermiso('menu.editar'),
             'scriptExtra'   => '<script src="' . e(url_activo_versionado('assets/js/menu_sitio.js')) . '"></script>',
         ]);

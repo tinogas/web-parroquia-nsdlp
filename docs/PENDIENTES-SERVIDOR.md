@@ -54,12 +54,16 @@ SELECT m.orden AS `#`, m.archivo AS `Migración`,
   LEFT JOIN information_schema.columns c
          ON c.table_schema = DATABASE() AND c.table_name = m.tabla AND c.column_name = m.columna
  GROUP BY m.orden, m.archivo
- ORDER BY m.orden;
+ UNION ALL
+-- La 22 no cambia el esquema, solo datos: se reconoce porque borra una clave.
+SELECT 22, '2026-12-29-secciones-en-menu.sql',
+       IF(EXISTS(SELECT 1 FROM configuracion WHERE clave = 'cursos_activo'), 'FALTA', 'ya está')
+ ORDER BY `#`;
 ```
 
 - **Todas dicen «ya está»:** la base está al día; sigue con el paso 3.
 - **Algunas dicen «FALTA»:** aplica solo esas, en el orden del paso 2.
-- **Las 19 dicen «FALTA»:** la base del servidor es de antes de septiembre, cuando todavía
+- **Las 22 dicen «FALTA»:** la base del servidor es de antes de septiembre, cuando todavía
   no había migraciones, y estas no alcanzan para ponerla al día. No la toques; hay que
   revisarla antes.
 
@@ -93,6 +97,7 @@ de la base local; en el servidor no sirve.
 | 19 | `2026-12-26-eventos-autorizacion.sql` | Autorizar eventos antes de publicarlos | **Antes que el código**. Agrega columnas y marca como autorizado lo ya publicado |
 | 20 | `2026-12-26-notificaciones-eventos.sql` | Avisos de eventos en la campanita | **Antes que el código**. Solo crea una tabla; **después de la 19** |
 | 21 | `2026-12-27-agenda-impresa.sql` | Texto, negritas y omisión de cada evento en la agenda impresa | **Antes que el código**: sin las columnas no se puede guardar un evento. Solo agrega columnas |
+| 22 | `2026-12-29-secciones-en-menu.sql` | El interruptor de Cursos pasa a Menú del sitio | **Junto con el código** y **después de la 10**. Si Cursos estaba apagado, sigue apagado |
 
 **De la 11, `main` tiene la columna pero no su pantalla.** El campo para capturar el enlace
 del grupo y el botón «Copiar y abrir grupo» siguen en la rama `whatsapp-check`, sin unir.
@@ -127,7 +132,7 @@ comillas las que llevan espacio, o la terminal las parte en dos):
 La última corrige de paso «Cordinadora General». Aparte, en la ficha del diácono se
 corrigió «Diacono» por «Diácono»; allá se hace igual, desde su ficha.
 
-- [ ] Al terminar, vuelve a correr la consulta del paso 1: las 19 deben decir «ya está».
+- [ ] Al terminar, vuelve a correr la consulta del paso 1: las 22 deben decir «ya está».
 
 ## 3. El código
 
@@ -163,7 +168,7 @@ corrigió «Diacono» por «Diácono»; allá se hace igual, desde su ficha.
 ## Si el servidor no tiene base todavía
 
 O si la del servidor se va a reemplazar con la de tu equipo: no hace falta ninguna
-migración, porque la base local ya tiene las 19. Genera un respaldo en local
+migración, porque la base local ya las tiene. Genera un respaldo en local
 (Administración → Respaldos), impórtalo en el servidor con phpMyAdmin y copia también la
 carpeta `uploads/`: el respaldo no lleva las imágenes ni los documentos subidos. Después
 sigue con los pasos 3 y 4.

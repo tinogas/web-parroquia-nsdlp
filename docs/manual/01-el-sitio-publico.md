@@ -21,17 +21,17 @@ secciones y un botón de **Contacto**, destacado en dorado porque es la acción
 que más se busca. Al bajar por la página, la barra se queda arriba y toma una
 sombra suave para separarse del contenido.
 
-El menú no es fijo: solo se dibujan las secciones que existen. Cursos, además,
-se puede esconder sin borrar nada, desde **Administración → Configuración →
-Secciones del sitio**, para cuando no hay convocatorias abiertas.
+El menú no es fijo: cualquier sección se puede apagar sin borrar nada, desde
+**Contenido → Menú del sitio** (por ejemplo, Cursos cuando no hay convocatorias
+abiertas). Apagada, sale también de la portada y su dirección deja de abrir.
 
 En una pantalla de menos de 1200 puntos de ancho —un teléfono, una tableta o
 una laptop pequeña— el menú se recoge en el botón de las tres rayas, para que
 ninguna sección se parta en dos renglones, y las páginas se reacomodan a una
 sola columna. Todo lo que se describe aquí funciona igual en un celular.
 
-> **Se llena desde:** Administración → Configuración (nombre, escudo y qué
-> secciones se muestran).
+> **Se llena desde:** Administración → Configuración (nombre y escudo) y
+> Contenido → Menú del sitio (qué secciones se muestran).
 
 ## La portada
 

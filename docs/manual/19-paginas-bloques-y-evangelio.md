@@ -104,17 +104,17 @@ primero) y **Contacto** (siempre al final, en el botón dorado), en una sola
 lista: las secciones fijas —Quiénes somos, Horarios, Sacramentos, Pastorales,
 Cursos, Avisos, Eventos, Galería— y todas las páginas.
 
-- **Mostrar.** Apagado, la entrada desaparece del menú. La sección sigue
-  existiendo y su dirección sigue funcionando: solo deja de estar en el menú.
+- **Mostrar.** Apagada, una **sección** desaparece del menú y de la portada, y
+  su dirección deja de abrir; lo capturado en el panel no se borra. Una
+  **página** apagada solo sale del menú: su dirección sigue funcionando.
 - **Flechas.** Suben o bajan la entrada. Una página puede ir en cualquier
   lugar, también entre las secciones fijas.
 - **Nombre en el menú.** Vacío, se usa el de siempre. Sirve para llamar a
   «Quiénes somos», por ejemplo, «Nuestra parroquia».
 - **Guardar menú.** Nada cambia en el sitio hasta guardar.
 
-Dos avisos de la propia pantalla: una página **sin publicar** no aparece
-aunque esté marcada, y **Cursos** tampoco si está apagada en Configuración →
-Secciones del sitio.
+Un aviso de la propia pantalla: una página **sin publicar** no aparece aunque
+esté marcada.
 
 No tiene relación con **Textos del sitio**: cambiar el título de un texto no
 cambia el menú.

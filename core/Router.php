@@ -124,6 +124,13 @@ class Router
             }
         }
 
+        // Una sección apagada en Contenido → Menú del sitio no existe para el
+        // público, se llegue a ella como se llegue.
+        if ($area === 'publico' && !seccion_visible($modulo)) {
+            self::error404($area);
+            return;
+        }
+
         // Una URL con slug y sin acción explícita muestra el detalle.
         if ($accion === '') {
             $accion = !empty($_GET['slug']) ? 'ver' : 'index';
