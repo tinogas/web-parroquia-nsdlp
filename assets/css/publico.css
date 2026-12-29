@@ -342,6 +342,7 @@
         padding: .5rem 0 .75rem;
     }
     .barra-sitio .nav-link { padding: .6rem .75rem !important; }
+    .barra-sitio button.nav-link { width: 100%; text-align: start; }
 }
 
 /* ---- Portada editorial ----

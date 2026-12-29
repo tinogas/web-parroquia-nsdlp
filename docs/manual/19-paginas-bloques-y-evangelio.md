@@ -111,6 +111,10 @@ Cursos, Avisos, Eventos, Galería— y todas las páginas.
   lugar, también entre las secciones fijas.
 - **Nombre en el menú.** Vacío, se usa el de siempre. Sirve para llamar a
   «Quiénes somos», por ejemplo, «Nuestra parroquia».
+- **Submenú.** Las entradas con el mismo nombre de submenú se juntan en un
+  desplegable de la barra, en el lugar de la primera. Sirve para no llenar el
+  menú. Vacío, la entrada va suelta. En una página también se puede capturar
+  desde su formulario, debajo de **Mostrar en el menú**.
 - **Guardar menú.** Nada cambia en el sitio hasta guardar.
 
 Un aviso de la propia pantalla: una página **sin publicar** no aparece aunque

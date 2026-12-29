@@ -235,6 +235,7 @@ CREATE TABLE IF NOT EXISTS menu_sitio (
     clave      VARCHAR(30)       NULL,
     pagina_id  SMALLINT UNSIGNED NULL,
     etiqueta   VARCHAR(60)       NULL,
+    submenu    VARCHAR(60)       NULL,
     visible    TINYINT(1)        NOT NULL DEFAULT 1,
     orden      SMALLINT UNSIGNED NOT NULL DEFAULT 0,
     updated_at DATETIME          NULL,

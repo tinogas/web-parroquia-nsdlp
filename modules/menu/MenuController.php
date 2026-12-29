@@ -25,6 +25,7 @@ class MenuController extends Controller
         $this->render('menu/index', [
             'titulo'        => 'Menú del sitio',
             'entradas'      => $this->modelo->entradas(),
+            'submenus'      => $this->modelo->submenus(),
             'puedeEditar'   => Auth::tienePermiso('menu.editar'),
             'scriptExtra'   => '<script src="' . e(url_activo_versionado('assets/js/menu_sitio.js')) . '"></script>',
         ]);
@@ -44,7 +45,9 @@ class MenuController extends Controller
         $visibles  = array_map('boolval', (array) ($_POST['visible'] ?? []));
         $etiquetas = array_map('strval', (array) ($_POST['etiqueta'] ?? []));
 
-        $this->modelo->guardar($orden, $visibles, $etiquetas);
+        $submenus  = array_map('strval', (array) ($_POST['submenu'] ?? []));
+
+        $this->modelo->guardar($orden, $visibles, $etiquetas, $submenus);
         $this->auditoria('editar', 'menu_sitio', 0, 'Menú del sitio');
         Session::flash('success', 'Menú guardado. Así se ve ya en el sitio.');
 

@@ -16,10 +16,19 @@ $deshabilitado = $puedeEditar ? '' : 'disabled';
         Apagar una <strong>sección</strong> la quita del menú y de la portada, y su dirección deja de abrir;
         lo capturado en el panel no se borra. Una <strong>página</strong> apagada solo sale del menú.
     </p>
+    <p class="text-muted mb-0 mt-2 small">
+        Para juntar varias en un desplegable, escribe el mismo nombre en <strong>Submenú</strong> (por ejemplo, «Más»).
+    </p>
 </div>
 
 <form method="POST" accept-charset="UTF-8" action="<?= e(url_post('admin', 'menu', 'guardar')) ?>">
     <input type="hidden" name="_csrf" value="<?= e($csrf) ?>">
+
+    <datalist id="submenus">
+        <?php foreach ($submenus as $submenu): ?>
+        <option value="<?= e($submenu) ?>">
+        <?php endforeach; ?>
+    </datalist>
 
     <div class="card border-0 shadow-sm mb-4">
         <div class="table-responsive">
@@ -30,6 +39,7 @@ $deshabilitado = $puedeEditar ? '' : 'disabled';
                         <th style="width:6rem" class="text-center">Mostrar</th>
                         <th>Entrada</th>
                         <th style="min-width:14rem">Nombre en el menú</th>
+                        <th style="min-width:12rem">Submenú</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -38,6 +48,7 @@ $deshabilitado = $puedeEditar ? '' : 'disabled';
                         <td class="text-center"><i class="bi bi-check-lg"></i></td>
                         <td>Inicio <span class="small">· siempre primero</span></td>
                         <td class="small">Inicio</td>
+                        <td></td>
                     </tr>
 
                     <?php foreach ($entradas as $entrada): ?>
@@ -84,6 +95,12 @@ $deshabilitado = $puedeEditar ? '' : 'disabled';
                                    placeholder="<?= e($entrada['nombre']) ?>" <?= $deshabilitado ?>
                                    aria-label="Nombre en el menú de <?= e($entrada['nombre']) ?>">
                         </td>
+                        <td>
+                            <input type="text" name="submenu[<?= e($llave) ?>]" class="form-control form-control-sm"
+                                   value="<?= e($entrada['submenu']) ?>" maxlength="60" list="submenus"
+                                   placeholder="Suelta en la barra" <?= $deshabilitado ?>
+                                   aria-label="Submenú de <?= e($entrada['nombre']) ?>">
+                        </td>
                     </tr>
                     <?php endforeach; ?>
 
@@ -92,6 +109,7 @@ $deshabilitado = $puedeEditar ? '' : 'disabled';
                         <td class="text-center"><i class="bi bi-check-lg"></i></td>
                         <td>Contacto <span class="small">· siempre al final, en el botón dorado</span></td>
                         <td class="small">Contacto</td>
+                        <td></td>
                     </tr>
                 </tbody>
             </table>

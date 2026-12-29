@@ -1208,7 +1208,7 @@ enteramente nuevo—. Después la subieron a **47** las tres tablas de Coros
 `parejas`, que no reemplaza a ninguna: guarda un dato que hasta entonces no se guardaba en
 ninguna parte, quién está con quién dentro del equipo pastoral.
 
-**Total actual: 55 tablas.** Después de esas 48 llegaron `menu_sitio`
+**Total actual: 56 tablas** (la más reciente, `portada_bloques`). Después de esas 48 llegaron `menu_sitio`
 (`docs/migraciones/2026-11-02-menu-del-sitio.sql`), las cuatro de cambios de turno
 —`mesc_cambios`, `mesc_cambio_movimientos`, `proclamadores_cambios` y
 `proclamadores_cambio_movimientos`—, `persona_enlaces`, el enlace personal de los

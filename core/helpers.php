@@ -636,6 +636,10 @@ if (!function_exists('e')) {
      * solo las que se deben dibujar:
      *   ['tipo' => 'seccion', 'modulo' => 'horarios', 'etiqueta' => 'Horarios']
      *   ['tipo' => 'pagina',  'slug' => 'reglamento',  'etiqueta' => 'Reglamento']
+     *   ['tipo' => 'submenu', 'etiqueta' => 'Más', 'hijos' => [ …como las de arriba ]]
+     *
+     * Las entradas con el mismo submenú se juntan en un desplegable, en el lugar
+     * de la primera.
      *
      * Sale de la tabla menu_sitio (Contenido → Menú del sitio). Una sección se
      * dibuja si está visible y su módulo público existe. Una página, si está
@@ -659,9 +663,26 @@ if (!function_exists('e')) {
             && seccion_visible($modulo);
 
         $cache = [];
+        $grupos = [];   // nombre del submenú en minúsculas => posición en $cache
+        $agregar = static function (array $entrada, ?string $submenu) use (&$cache, &$grupos): void {
+            $submenu = trim((string) $submenu);
+            if ($submenu === '') {
+                $cache[] = $entrada;
+                return;
+            }
+            $llave = mb_strtolower($submenu);
+            if (!isset($grupos[$llave])) {
+                $grupos[$llave] = count($cache);
+                $cache[] = ['tipo' => 'submenu', 'etiqueta' => $submenu, 'hijos' => []];
+            }
+            $cache[$grupos[$llave]]['hijos'][] = $entrada;
+        };
+
         try {
+            // m.* y no columna por columna: sin la de submenu (migración
+            // pendiente) el menú sigue saliendo igual, sin desplegables.
             $filas = Database::getInstance()->query(
-                'SELECT m.clave, m.etiqueta, p.slug, p.titulo
+                'SELECT m.*, p.slug, p.titulo
                    FROM menu_sitio m
                    LEFT JOIN paginas p ON p.id = m.pagina_id
                   WHERE m.visible = 1
@@ -672,12 +693,14 @@ if (!function_exists('e')) {
             foreach ($filas as $fila) {
                 if ($fila['clave'] !== null) {
                     if ($seccionDibujable($fila['clave'])) {
-                        $cache[] = ['tipo' => 'seccion', 'modulo' => $fila['clave'],
-                                    'etiqueta' => $fila['etiqueta'] ?: $secciones[$fila['clave']]];
+                        $agregar(['tipo' => 'seccion', 'modulo' => $fila['clave'],
+                                  'etiqueta' => $fila['etiqueta'] ?: $secciones[$fila['clave']]],
+                                 $fila['submenu'] ?? null);
                     }
                 } elseif (Router::existeRutaPublica('pagina')) {
-                    $cache[] = ['tipo' => 'pagina', 'slug' => $fila['slug'],
-                                'etiqueta' => $fila['etiqueta'] ?: $fila['titulo']];
+                    $agregar(['tipo' => 'pagina', 'slug' => $fila['slug'],
+                              'etiqueta' => $fila['etiqueta'] ?: $fila['titulo']],
+                             $fila['submenu'] ?? null);
                 }
             }
         } catch (PDOException $e) {

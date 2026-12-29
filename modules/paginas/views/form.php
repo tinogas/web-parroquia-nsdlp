@@ -92,12 +92,29 @@ $protegida = !$esNueva && in_array($pagina['slug'], PaginaModel::PROTEGIDAS, tru
                         <div class="form-text">Mientras esté sin publicar, la dirección responde «no encontrada».</div>
                     </div>
 
+                    <div class="grupo-en-menu">
                     <div class="form-check form-switch">
                         <input class="form-check-input" type="checkbox" role="switch"
                                name="en_menu" id="en_menu" value="1"
                                <?= !$esNueva && $pagina['en_menu'] ? 'checked' : '' ?>>
                         <label class="form-check-label fw-semibold" for="en_menu">Mostrar en el menú</label>
                         <div class="form-text">Una página nueva en el menú entra al final; su lugar y su nombre se cambian en Contenido → Menú del sitio.</div>
+                    </div>
+
+                    <div class="campo-submenu mt-3">
+                        <label for="submenu" class="form-label fw-semibold">Submenú</label>
+                        <input type="text" name="submenu" id="submenu" class="form-control" list="submenus"
+                               value="<?= e($submenu) ?>" maxlength="60">
+                        <datalist id="submenus">
+                            <?php foreach ($submenus as $nombre): ?>
+                            <option value="<?= e($nombre) ?>">
+                            <?php endforeach; ?>
+                        </datalist>
+                        <div class="form-text">
+                            Opcional. Las entradas con el mismo nombre (por ejemplo, «Más») se juntan en un
+                            desplegable. Vacío, la página va suelta en la barra.
+                        </div>
+                    </div>
                     </div>
 
                 </div>

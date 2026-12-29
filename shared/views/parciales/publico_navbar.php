@@ -6,10 +6,18 @@
  * medio —las secciones fijas y las páginas libres— sale de menu_del_sitio()
  * (core/helpers.php), que se administra en Contenido → Menú del sitio: qué
  * se muestra, en qué orden y con qué nombre. Esa función ya descarta las
- * secciones cuyo módulo no existe, Cursos si está apagado en Configuración
- * y las páginas sin publicar.
+ * secciones cuyo módulo no existe, las apagadas y las páginas sin publicar, y
+ * junta en un desplegable las que comparten submenú.
  */
 $moduloActual = $_GET['modulo'] ?? 'inicio';
+
+// El router deja $_GET['slug'] tanto en /mi-pagina como en /pagina/mi-pagina.
+$estaActiva = static fn (array $entrada): bool => $entrada['tipo'] === 'seccion'
+    ? $moduloActual === $entrada['modulo']
+    : $moduloActual === 'pagina' && ($_GET['slug'] ?? '') === $entrada['slug'];
+$direccion = static fn (array $entrada): string => $entrada['tipo'] === 'seccion'
+    ? url_publica($entrada['modulo'])
+    : url_publica('pagina', ['slug' => $entrada['slug']]);
 ?>
 <header>
 <nav class="navbar navbar-expand-xl navbar-dark barra-sitio sticky-top">
@@ -41,16 +49,22 @@ $moduloActual = $_GET['modulo'] ?? 'inicio';
                 </li>
 
                 <?php foreach (menu_del_sitio() as $entrada): ?>
-                    <?php if ($entrada['tipo'] === 'seccion'): ?>
-                    <li class="nav-item">
-                        <a class="nav-link <?= $moduloActual === $entrada['modulo'] ? 'active' : '' ?>"
-                           href="<?= e(url_publica($entrada['modulo'])) ?>"><?= e($entrada['etiqueta']) ?></a>
+                    <?php if ($entrada['tipo'] === 'submenu'): ?>
+                    <?php $hayActiva = (bool) array_filter(array_map($estaActiva, $entrada['hijos'])); ?>
+                    <li class="nav-item dropdown">
+                        <button type="button" class="nav-link dropdown-toggle <?= $hayActiva ? 'active' : '' ?>"
+                                data-bs-toggle="dropdown" aria-expanded="false"><?= e($entrada['etiqueta']) ?></button>
+                        <ul class="dropdown-menu">
+                            <?php foreach ($entrada['hijos'] as $hija): ?>
+                            <li><a class="dropdown-item <?= $estaActiva($hija) ? 'active' : '' ?>"
+                                   href="<?= e($direccion($hija)) ?>"><?= e($hija['etiqueta']) ?></a></li>
+                            <?php endforeach; ?>
+                        </ul>
                     </li>
                     <?php else: ?>
                     <li class="nav-item">
-                        <?php /* El router deja $_GET['slug'] tanto en /mi-pagina como en /pagina/mi-pagina. */ ?>
-                        <a class="nav-link <?= $moduloActual === 'pagina' && ($_GET['slug'] ?? '') === $entrada['slug'] ? 'active' : '' ?>"
-                           href="<?= e(url_publica('pagina', ['slug' => $entrada['slug']])) ?>"><?= e($entrada['etiqueta']) ?></a>
+                        <a class="nav-link <?= $estaActiva($entrada) ? 'active' : '' ?>"
+                           href="<?= e($direccion($entrada)) ?>"><?= e($entrada['etiqueta']) ?></a>
                     </li>
                     <?php endif; ?>
                 <?php endforeach; ?>
