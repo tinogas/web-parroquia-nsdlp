@@ -113,7 +113,13 @@ try {
             <?php if ($visitas !== null): ?>
             <?php /* publico.js registra la visita en esta dirección y actualiza el número. */ ?>
             <span class="contador-visitas" data-registrar="<?= e(url_post('publico', 'visita', 'registrar')) ?>">
-                <i class="bi bi-eye me-1" aria-hidden="true"></i>Visitas: <strong><?= number_format($visitas) ?></strong>
+                <span aria-hidden="true">Hermanos que nos han visitado</span>
+                <span class="tablero-visitas" aria-hidden="true">
+                    <?php foreach (str_split(str_pad((string) $visitas, 5, '0', STR_PAD_LEFT)) as $cifra): ?>
+                    <span><?= e($cifra) ?></span>
+                    <?php endforeach; ?>
+                </span>
+                <span class="visually-hidden contador-lectura">Visitas al sitio: <?= number_format($visitas) ?></span>
             </span>
             <?php endif; ?>
             <span class="d-flex gap-3">

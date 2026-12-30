@@ -175,6 +175,7 @@ año. Debajo, una gráfica y una tabla que se pueden agrupar por **día, semana,
 - Una **persona** se cuenta una vez al día. Quien entra el lunes y el martes suma dos en la
   semana. Dos celulares iguales en la misma red pueden contar como uno.
 - **Páginas** son todas las que se abrieron.
-- Al pie de cada página del sitio se ve el total de visitas.
+- Al pie de cada página del sitio se ve el total de visitas, en un pequeño tablero como el de
+  los cantos.
 - Todo cuenta a partir del **1 de enero de 2027**: lo anterior es de prueba y ese día deja de
   sumarse solo.

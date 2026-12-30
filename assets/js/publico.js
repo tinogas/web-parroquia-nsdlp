@@ -41,9 +41,15 @@
         }).then(function (respuesta) {
             return respuesta.status === 200 ? respuesta.json() : null;
         }).then(function (datos) {
-            if (datos) {
-                contador.querySelector('strong').textContent = Number(datos.total).toLocaleString('es-MX');
-            }
+            if (!datos) { return; }
+            var total = Number(datos.total);
+            var tablero = contador.querySelector('.tablero-visitas');
+            tablero.textContent = '';
+            String(total).padStart(5, '0').split('').forEach(function (cifra) {
+                tablero.appendChild(document.createElement('span')).textContent = cifra;
+            });
+            contador.querySelector('.contador-lectura').textContent =
+                'Visitas al sitio: ' + total.toLocaleString('es-MX');
         }).catch(function () { /* sin conexión: se queda el número que traía */ });
     }
 
