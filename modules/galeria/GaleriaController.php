@@ -2,6 +2,7 @@
 require_once BASE_PATH . '/core/Controller.php';
 require_once BASE_PATH . '/core/Slug.php';
 require_once BASE_PATH . '/modules/galeria/GaleriaModel.php';
+require_once BASE_PATH . '/modules/galeria/GaleriaLimpieza.php';
 
 /**
  * Álbumes de fotos en el panel.
@@ -12,6 +13,9 @@ require_once BASE_PATH . '/modules/galeria/GaleriaModel.php';
  */
 class GaleriaController extends Controller
 {
+    /** Lo que hay que escribir para confirmar un borrado en bloque. */
+    private const PALABRA = 'ELIMINAR';
+
     private GaleriaModel $modelo;
 
     public function __construct()
@@ -343,7 +347,72 @@ class GaleriaController extends Controller
         $this->irAlAlbum((int) $foto['album_id']);
     }
 
+    // ── Espacio y limpieza (solo administrador) ─────────────────────────
+
+    public function espacio(): void
+    {
+        $this->requireAdmin();
+        $limpieza = new GaleriaLimpieza();
+        $limpieza->purgarVencidas();
+
+        $disco = $limpieza->enDisco();
+        $rechazadas = $limpieza->rechazadas();
+        $pesoRechazadas = 0;
+        foreach ($rechazadas as $foto) {
+            $pesoRechazadas += ($disco[$foto['archivo']][0] ?? 0) + ($disco[$foto['miniatura'] ?? ''][0] ?? 0);
+        }
+
+        $this->render('galeria/espacio', [
+            'titulo'         => 'Espacio de la galería',
+            'total'          => array_sum(array_column($disco, 0)),
+            'archivos'       => count($disco),
+            'albumes'        => $limpieza->espacioPorAlbum($disco),
+            'rechazadas'     => count($rechazadas),
+            'pesoRechazadas' => $pesoRechazadas,
+            'sueltos'        => $limpieza->sueltos($disco),
+            'dias'           => GaleriaLimpieza::DIAS_RECHAZADA,
+            'palabra'        => self::PALABRA,
+        ]);
+    }
+
+    public function borrarRechazadas(): void
+    {
+        $this->exigirConfirmacion();
+        $borradas = (new GaleriaLimpieza())->borrarRechazadas();
+        $this->auditoria('eliminar', 'galeria_imagenes', 0, $borradas . ' foto(s) rechazadas, en bloque');
+
+        Session::flash('success', $borradas . ' fotografía(s) rechazadas borradas.');
+        $this->redirect(url_admin('galeria', 'espacio'));
+    }
+
+    public function borrarSueltos(): void
+    {
+        $this->exigirConfirmacion();
+        $limpieza = new GaleriaLimpieza();
+
+        // Solo lo que se le enseñó y sigue suelto: la lista que llega no se cree sola.
+        $enviadas = array_filter((array) ($_POST['rutas'] ?? []), 'is_string');
+        $borrar = array_intersect(array_keys($limpieza->sueltos($limpieza->enDisco())), $enviadas);
+        foreach ($borrar as $ruta) {
+            Upload::borrar($ruta);
+        }
+        $this->auditoria('eliminar', 'galeria_imagenes', 0, count($borrar) . ' archivo(s) sueltos de la galería');
+
+        Session::flash('success', count($borrar) . ' archivo(s) sueltos borrados.');
+        $this->redirect(url_admin('galeria', 'espacio'));
+    }
+
     // ── Interno ─────────────────────────────────────────────────────────
+
+    private function exigirConfirmacion(): void
+    {
+        $this->requireAdmin();
+        $this->soloPost();
+        if (mb_strtoupper(trim($this->postStr('confirmacion'))) !== self::PALABRA) {
+            Session::flash('error', 'No se borró nada: escribe ' . self::PALABRA . ' para confirmar.');
+            $this->redirect(url_admin('galeria', 'espacio'));
+        }
+    }
 
     /** Las acciones que escriben solo llegan por POST y con su token. */
     private function soloPost(): void

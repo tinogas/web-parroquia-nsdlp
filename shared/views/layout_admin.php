@@ -114,6 +114,16 @@
         // que es el único que puede darla. No se marcan como leídas: siguen
         // contando hasta que se autorizan o rechazan. Sin la migración de
         // álbumes, la campana sigue como antes.
+        // De paso, las fotos rechazadas que ya cumplieron su plazo se borran.
+        if (Auth::estaAutenticado()) {
+            try {
+                require_once BASE_PATH . '/modules/galeria/GaleriaLimpieza.php';
+                (new GaleriaLimpieza())->purgarVencidas();
+            } catch (PDOException $e) {
+                // Sin su migración no se borra nada.
+            }
+        }
+
         $fotosPendientes = 0;
         $fotosAlbumes = [];
         if (Auth::estaAutenticado() && Auth::esAdmin()) {

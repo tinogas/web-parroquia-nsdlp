@@ -198,6 +198,11 @@ $visibles   = count(array_filter($fotos, static fn (array $f): bool => $f['autor
                 </div>
                 <?php if ($foto['motivo_rechazo'] !== null): ?>
                 <p class="small text-danger mb-2"><?= e($foto['motivo_rechazo']) ?></p>
+                <?php if (!empty($foto['rechazado_at'])): ?>
+                <p class="small text-muted mb-2">
+                    Se borrará sola el <?= e(fecha_larga(date('Y-m-d', strtotime($foto['rechazado_at'] . ' +' . GaleriaLimpieza::DIAS_RECHAZADA . ' days')))) ?>.
+                </p>
+                <?php endif; ?>
                 <?php endif; ?>
 
                 <div class="d-flex flex-wrap gap-1 align-items-start">

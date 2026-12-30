@@ -244,7 +244,8 @@ class GaleriaModel extends Model
     {
         $this->execute(
             'UPDATE galeria_imagenes
-                SET autorizado = 0, autorizado_por = NULL, autorizado_at = NULL, motivo_rechazo = :motivo
+                SET autorizado = 0, autorizado_por = NULL, autorizado_at = NULL, motivo_rechazo = :motivo,
+                    rechazado_at = NOW()
               WHERE id = :id',
             [':motivo' => $motivo, ':id' => $id]
         );
