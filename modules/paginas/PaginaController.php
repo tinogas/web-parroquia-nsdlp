@@ -19,6 +19,7 @@ class PaginaController extends Controller
         $this->render('paginas/lista', [
             'titulo'  => 'Páginas',
             'paginas' => $this->modelo->todas(),
+            'rutas'   => (new MenuModel())->rutasDePaginas(),
         ]);
     }
 
@@ -29,8 +30,8 @@ class PaginaController extends Controller
         $this->render('paginas/form', [
             'titulo'      => 'Nueva página',
             'pagina'      => null,
-            'submenu'     => '',
-            'submenus'    => (new MenuModel())->submenus(),
+            'padre'       => 0,
+            'destinos'    => (new MenuModel())->destinos(),
             'scriptExtra' => $this->scriptEditor(),
         ]);
     }
@@ -49,8 +50,8 @@ class PaginaController extends Controller
         $this->render('paginas/form', [
             'titulo'      => $pagina['titulo'],
             'pagina'      => $pagina,
-            'submenu'     => (new MenuModel())->submenuDePagina((int) $pagina['id']),
-            'submenus'    => (new MenuModel())->submenus(),
+            'padre'       => (new MenuModel())->padreDePagina((int) $pagina['id']),
+            'destinos'    => (new MenuModel())->destinos(),
             'scriptExtra' => $this->scriptEditor(),
         ]);
     }
@@ -114,7 +115,7 @@ class PaginaController extends Controller
 
         // «Mostrar en el menú» también vive en Contenido → Menú del sitio: si la
         // página es nueva en el menú, entra al final y desde ahí se acomoda.
-        (new MenuModel())->sincronizarPagina($id, (bool) $datos['en_menu'], $this->postStr('submenu'));
+        (new MenuModel())->sincronizarPagina($id, (bool) $datos['en_menu'], $this->postInt('padre'));
 
         $this->redirect(url_admin('paginas'));
     }

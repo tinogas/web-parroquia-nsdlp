@@ -102,17 +102,18 @@ $protegida = !$esNueva && in_array($pagina['slug'], PaginaModel::PROTEGIDAS, tru
                     </div>
 
                     <div class="campo-submenu mt-3">
-                        <label for="submenu" class="form-label fw-semibold">Submenú</label>
-                        <input type="text" name="submenu" id="submenu" class="form-control" list="submenus"
-                               value="<?= e($submenu) ?>" maxlength="60">
-                        <datalist id="submenus">
-                            <?php foreach ($submenus as $nombre): ?>
-                            <option value="<?= e($nombre) ?>">
+                        <label for="padre" class="form-label fw-semibold">¿En qué menú va?</label>
+                        <select name="padre" id="padre" class="form-select">
+                            <option value="0">Directo en la barra</option>
+                            <?php foreach ($destinos as $destinoId => $destino): ?>
+                            <option value="<?= (int) $destinoId ?>" <?= $padre === $destinoId ? 'selected' : '' ?>>
+                                <?= e($destino['nombre']) ?>
+                            </option>
                             <?php endforeach; ?>
-                        </datalist>
+                        </select>
                         <div class="form-text">
-                            Opcional. Las entradas con el mismo nombre (por ejemplo, «Más») se juntan en un
-                            desplegable. Vacío, la página va suelta en la barra.
+                            Los menús y submenús se crean en
+                            <a href="<?= e(url_admin('menu')) ?>">Contenido → Menú del sitio</a>.
                         </div>
                     </div>
                     </div>

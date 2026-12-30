@@ -228,14 +228,15 @@ CREATE TABLE IF NOT EXISTS paginas (
 
 -- Menú del sitio: un renglón por entrada —sección fija (clave = módulo
 -- público) o página libre (pagina_id)— con su orden, si se muestra y un
--- nombre opcional. Inicio y Contacto no están: son fijos. Se administra en
+-- nombre opcional. Los menús y submenús son renglones sin clave ni página;
+-- padre_id dice de cuál cuelga cada uno. Inicio y Contacto no están: son fijos. Se administra en
 -- Contenido → Menú del sitio. Ver docs/migraciones/2026-11-02-menu-del-sitio.sql
 CREATE TABLE IF NOT EXISTS menu_sitio (
     id         SMALLINT UNSIGNED NOT NULL AUTO_INCREMENT,
     clave      VARCHAR(30)       NULL,
     pagina_id  SMALLINT UNSIGNED NULL,
+    padre_id   SMALLINT UNSIGNED NULL,
     etiqueta   VARCHAR(60)       NULL,
-    submenu    VARCHAR(60)       NULL,
     visible    TINYINT(1)        NOT NULL DEFAULT 1,
     orden      SMALLINT UNSIGNED NOT NULL DEFAULT 0,
     updated_at DATETIME          NULL,
@@ -243,7 +244,9 @@ CREATE TABLE IF NOT EXISTS menu_sitio (
     UNIQUE KEY uq_menu_clave (clave),
     UNIQUE KEY uq_menu_pagina (pagina_id),
     KEY idx_menu_orden (orden),
-    CONSTRAINT fk_menu_pagina FOREIGN KEY (pagina_id) REFERENCES paginas (id) ON DELETE CASCADE
+    KEY idx_menu_padre (padre_id),
+    CONSTRAINT fk_menu_pagina FOREIGN KEY (pagina_id) REFERENCES paginas (id) ON DELETE CASCADE,
+    CONSTRAINT fk_menu_padre FOREIGN KEY (padre_id) REFERENCES menu_sitio (id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Orden y visibilidad de los bloques de la portada (Contenido → Portada).

@@ -7,7 +7,8 @@
  * (core/helpers.php), que se administra en Contenido → Menú del sitio: qué
  * se muestra, en qué orden y con qué nombre. Esa función ya descarta las
  * secciones cuyo módulo no existe, las apagadas y las páginas sin publicar, y
- * junta en un desplegable las que comparten submenú.
+ * entrega el árbol: cada menú es un desplegable y cada submenú, un grupo que
+ * se abre dentro de él (Bootstrap no anida desplegables).
  */
 $moduloActual = $_GET['modulo'] ?? 'inicio';
 
@@ -18,6 +19,15 @@ $estaActiva = static fn (array $entrada): bool => $entrada['tipo'] === 'seccion'
 $direccion = static fn (array $entrada): string => $entrada['tipo'] === 'seccion'
     ? url_publica($entrada['modulo'])
     : url_publica('pagina', ['slug' => $entrada['slug']]);
+// Para marcar el menú o submenú donde está la página que se está viendo.
+$contieneActiva = static function (array $menu) use (&$contieneActiva, $estaActiva): bool {
+    foreach ($menu['hijos'] as $hija) {
+        if ($hija['tipo'] === 'submenu' ? $contieneActiva($hija) : $estaActiva($hija)) {
+            return true;
+        }
+    }
+    return false;
+};
 ?>
 <header>
 <nav class="navbar navbar-expand-xl navbar-dark barra-sitio sticky-top">
@@ -50,14 +60,33 @@ $direccion = static fn (array $entrada): string => $entrada['tipo'] === 'seccion
 
                 <?php foreach (menu_del_sitio() as $entrada): ?>
                     <?php if ($entrada['tipo'] === 'submenu'): ?>
-                    <?php $hayActiva = (bool) array_filter(array_map($estaActiva, $entrada['hijos'])); ?>
                     <li class="nav-item dropdown">
-                        <button type="button" class="nav-link dropdown-toggle <?= $hayActiva ? 'active' : '' ?>"
-                                data-bs-toggle="dropdown" aria-expanded="false"><?= e($entrada['etiqueta']) ?></button>
+                        <button type="button" class="nav-link dropdown-toggle <?= $contieneActiva($entrada) ? 'active' : '' ?>"
+                                data-bs-toggle="dropdown" data-bs-auto-close="outside"
+                                aria-expanded="false"><?= e($entrada['etiqueta']) ?></button>
                         <ul class="dropdown-menu">
                             <?php foreach ($entrada['hijos'] as $hija): ?>
+                            <?php if ($hija['tipo'] === 'submenu'): ?>
+                            <?php $abierto = $contieneActiva($hija); ?>
+                            <li>
+                                <button type="button" class="dropdown-item submenu-alterna"
+                                        data-bs-toggle="collapse" data-bs-target="#submenu<?= (int) $hija['id'] ?>"
+                                        aria-controls="submenu<?= (int) $hija['id'] ?>"
+                                        aria-expanded="<?= $abierto ? 'true' : 'false' ?>">
+                                    <?= e($hija['etiqueta']) ?> <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                                </button>
+                                <ul class="collapse list-unstyled submenu-lista <?= $abierto ? 'show' : '' ?>"
+                                    id="submenu<?= (int) $hija['id'] ?>">
+                                    <?php foreach ($hija['hijos'] as $nieta): ?>
+                                    <li><a class="dropdown-item <?= $estaActiva($nieta) ? 'active' : '' ?>"
+                                           href="<?= e($direccion($nieta)) ?>"><?= e($nieta['etiqueta']) ?></a></li>
+                                    <?php endforeach; ?>
+                                </ul>
+                            </li>
+                            <?php else: ?>
                             <li><a class="dropdown-item <?= $estaActiva($hija) ? 'active' : '' ?>"
                                    href="<?= e($direccion($hija)) ?>"><?= e($hija['etiqueta']) ?></a></li>
+                            <?php endif; ?>
                             <?php endforeach; ?>
                         </ul>
                     </li>

@@ -345,6 +345,12 @@
     .barra-sitio button.nav-link { width: 100%; text-align: start; }
 }
 
+/* Submenú dentro de un desplegable: se abre ahí mismo, hacia abajo. */
+.barra-sitio .submenu-alterna { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.barra-sitio .submenu-alterna .bi { font-size: .75em; transition: transform .2s ease; }
+.barra-sitio .submenu-alterna[aria-expanded="true"] .bi { transform: rotate(180deg); }
+.barra-sitio .submenu-lista .dropdown-item { padding-left: 2rem; }
+
 /* ---- Portada editorial ----
    Ilustración (o foto) apaisada arriba y, debajo, el título a todo el ancho
    y en grande —en dos renglones como mucho, a cualquier ancho—; después,

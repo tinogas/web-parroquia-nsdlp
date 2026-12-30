@@ -663,46 +663,57 @@ if (!function_exists('e')) {
             && seccion_visible($modulo);
 
         $cache = [];
-        $grupos = [];   // nombre del submenú en minúsculas => posición en $cache
-        $agregar = static function (array $entrada, ?string $submenu) use (&$cache, &$grupos): void {
-            $submenu = trim((string) $submenu);
-            if ($submenu === '') {
-                $cache[] = $entrada;
-                return;
-            }
-            $llave = mb_strtolower($submenu);
-            if (!isset($grupos[$llave])) {
-                $grupos[$llave] = count($cache);
-                $cache[] = ['tipo' => 'submenu', 'etiqueta' => $submenu, 'hijos' => []];
-            }
-            $cache[$grupos[$llave]]['hijos'][] = $entrada;
-        };
 
         try {
-            // m.* y no columna por columna: sin la de submenu (migración
-            // pendiente) el menú sigue saliendo igual, sin desplegables.
+            // m.* y no columna por columna: sin la de padre_id (migración
+            // pendiente) el menú sigue saliendo igual, sin desplegables. Un
+            // renglón sin clave ni página es un menú o submenú.
             $filas = Database::getInstance()->query(
                 'SELECT m.*, p.slug, p.titulo
                    FROM menu_sitio m
                    LEFT JOIN paginas p ON p.id = m.pagina_id
                   WHERE m.visible = 1
-                    AND (m.clave IS NOT NULL OR (p.id IS NOT NULL AND p.publicada = 1))
+                    AND (m.pagina_id IS NULL OR p.publicada = 1)
                   ORDER BY m.orden, m.id'
             )->fetchAll();
 
+            $hijos = [];   // id del menú del que cuelgan (0 = la barra) => entradas
             foreach ($filas as $fila) {
                 if ($fila['clave'] !== null) {
-                    if ($seccionDibujable($fila['clave'])) {
-                        $agregar(['tipo' => 'seccion', 'modulo' => $fila['clave'],
-                                  'etiqueta' => $fila['etiqueta'] ?: $secciones[$fila['clave']]],
-                                 $fila['submenu'] ?? null);
+                    if (!$seccionDibujable($fila['clave'])) {
+                        continue;
                     }
-                } elseif (Router::existeRutaPublica('pagina')) {
-                    $agregar(['tipo' => 'pagina', 'slug' => $fila['slug'],
-                              'etiqueta' => $fila['etiqueta'] ?: $fila['titulo']],
-                             $fila['submenu'] ?? null);
+                    $entrada = ['tipo' => 'seccion', 'modulo' => $fila['clave'],
+                                'etiqueta' => $fila['etiqueta'] ?: $secciones[$fila['clave']]];
+                } elseif ($fila['pagina_id'] !== null) {
+                    if (!Router::existeRutaPublica('pagina')) {
+                        continue;
+                    }
+                    $entrada = ['tipo' => 'pagina', 'slug' => $fila['slug'],
+                                'etiqueta' => $fila['etiqueta'] ?: $fila['titulo']];
+                } else {
+                    $entrada = ['tipo' => 'submenu', 'id' => (int) $fila['id'],
+                                'etiqueta' => (string) $fila['etiqueta']];
                 }
+                $hijos[(int) ($fila['padre_id'] ?? 0)][] = $entrada;
             }
+
+            // Se arma desde la barra hacia abajo: lo que cuelga de un menú
+            // apagado nunca se alcanza, y un menú vacío no se dibuja.
+            $armar = static function (int $padre) use (&$armar, $hijos): array {
+                $lista = [];
+                foreach ($hijos[$padre] ?? [] as $entrada) {
+                    if ($entrada['tipo'] === 'submenu') {
+                        $entrada['hijos'] = $armar($entrada['id']);
+                        if (!$entrada['hijos']) {
+                            continue;
+                        }
+                    }
+                    $lista[] = $entrada;
+                }
+                return $lista;
+            };
+            $cache = $armar(0);
         } catch (PDOException $e) {
             // Sin la tabla menu_sitio: el menú de antes de la migración.
             foreach ($secciones as $modulo => $etiqueta) {

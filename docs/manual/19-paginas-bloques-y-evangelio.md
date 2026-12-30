@@ -107,14 +107,21 @@ Cursos, Avisos, Eventos, Galería— y todas las páginas.
 - **Mostrar.** Apagada, una **sección** desaparece del menú y de la portada, y
   su dirección deja de abrir; lo capturado en el panel no se borra. Una
   **página** apagada solo sale del menú: su dirección sigue funcionando.
-- **Flechas.** Suben o bajan la entrada. Una página puede ir en cualquier
-  lugar, también entre las secciones fijas.
+- **Flechas.** Suben o bajan la entrada dentro de su mismo menú; un menú se
+  mueve con todo lo que cuelga de él. Una página puede ir en cualquier lugar,
+  también entre las secciones fijas.
 - **Nombre en el menú.** Vacío, se usa el de siempre. Sirve para llamar a
   «Quiénes somos», por ejemplo, «Nuestra parroquia».
-- **Submenú.** Las entradas con el mismo nombre de submenú se juntan en un
-  desplegable de la barra, en el lugar de la primera. Sirve para no llenar el
-  menú. Vacío, la entrada va suelta. En una página también se puede capturar
-  desde su formulario, debajo de **Mostrar en el menú**.
+- **Menús y submenús.** En **Nuevo menú o submenú** se escribe el nombre y se
+  elige dónde: en la barra (menú) o dentro de un menú (submenú). Por ejemplo,
+  el menú «Comidas» con los submenús «Desayunos» y «Cenas».
+- **Cuelga de.** De qué menú o submenú depende cada página o sección. La lista
+  se ve en árbol y debajo de cada nombre aparece su ruta («↳ Comidas ›
+  Desayunos»). En una página también se elige desde su formulario, en **¿En qué
+  menú va?**, y la lista de Páginas muestra dónde quedó.
+- **Quitar un menú** (bote de basura) no borra nada de lo que cuelga de él:
+  sube un nivel. Apagar un menú esconde del menú todo lo suyo, pero las
+  direcciones siguen abriendo. Un menú sin nada visible dentro no se dibuja.
 - **Guardar menú.** Nada cambia en el sitio hasta guardar.
 
 Un aviso de la propia pantalla: una página **sin publicar** no aparece aunque

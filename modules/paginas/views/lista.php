@@ -37,7 +37,12 @@
                         <div class="text-muted small">
                             <code>/<?= e($pagina['slug']) ?></code>
                             <?php if ($pagina['en_menu']): ?>
-                            <span class="badge bg-info-subtle text-info-emphasis ms-1">En el menú</span>
+                            <span class="badge bg-info-subtle text-info-emphasis ms-1">
+                                <i class="bi bi-list"></i>
+                                <?= ($rutas[(int) $pagina['id']] ?? '') === ''
+                                    ? 'En la barra del menú'
+                                    : 'Menú: ' . e($rutas[(int) $pagina['id']]) ?>
+                            </span>
                             <?php endif; ?>
                             <?php if ($protegida): ?>
                             <span class="badge bg-secondary-subtle text-secondary-emphasis ms-1">
