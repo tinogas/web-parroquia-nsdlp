@@ -128,6 +128,14 @@ público**. De la tabla `personas` se publica únicamente el correo instituciona
 panel es otra cosa: el teléfono del equipo pastoral es dato de trabajo y sirve para
 contactarlos —ver el permiso `personas.contactar` en la tabla de abajo—.
 
+## Contador de visitas
+
+El sitio cuenta personas y páginas por día (`visitas_dia`) **sin cookies y sin guardar
+direcciones IP**. Para no contar dos veces a alguien el mismo día se anota en
+`visitas_huellas` un SHA-256 de una sal aleatoria del día, la IP y el navegador. Al empezar
+el día siguiente se borran las huellas y la sal (con la primera visita), así que de días
+pasados solo quedan dos números.
+
 ## Control de acceso
 
 | Rol | Ve datos personales |

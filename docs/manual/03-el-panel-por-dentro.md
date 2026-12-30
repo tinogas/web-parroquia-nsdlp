@@ -164,3 +164,17 @@ borrado quedan anotados con la cuenta que lo hizo y la fecha. No es para
 vigilar a nadie; es para poder responder «¿quién despublicó el aviso?» sin que
 sea una discusión. El administrador la consulta en Administración → Auditoría, y
 se explica en el capítulo 22.
+
+## Visitas al sitio
+
+**Menú:** Administración → Visitas. Solo el administrador.
+
+Arriba están las personas y las páginas vistas de hoy, de esta semana, de este mes y de este
+año. Debajo, una gráfica y una tabla que se pueden agrupar por **día, semana, mes o año**.
+
+- Una **persona** se cuenta una vez al día. Quien entra el lunes y el martes suma dos en la
+  semana. Dos celulares iguales en la misma red pueden contar como uno.
+- **Páginas** son todas las que se abrieron.
+- Al pie de cada página del sitio se ve el total de visitas.
+- Todo cuenta a partir del **1 de enero de 2027**: lo anterior es de prueba y ese día deja de
+  sumarse solo.

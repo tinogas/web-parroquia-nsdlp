@@ -284,6 +284,14 @@ autorizacion_imagen = 1` en la foto. La migración
 
 ---
 
+### `visitas_dia` y `visitas_huellas`
+
+El contador de visitas. `visitas_dia`: un renglón por `fecha` con `personas`, `vistas` y la
+`sal` del día en curso. `visitas_huellas`: `fecha` y `huella`, solo del día en curso. Lo
+anterior a `VISITAS_INICIO` (`config/app.php`) deja de sumarse a partir de esa fecha.
+
+---
+
 ## Parroquia
 
 ### `centros`

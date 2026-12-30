@@ -72,6 +72,10 @@ if (APP_DEBUG) {
 // tabla configuracion. Ver docs/PRIVACIDAD.md
 define('AVISO_VERSION', '1.0');
 
+// El contador de visitas empieza a contar este día: lo anterior son pruebas y
+// desde entonces se ignora, sin borrarlo. Ver modules/visitas/VisitaModel.php
+define('VISITAS_INICIO', '2027-01-01');
+
 // ------------------------------------------------------------
 // Roles del sistema
 // ------------------------------------------------------------

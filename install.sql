@@ -362,6 +362,22 @@ CREATE TABLE IF NOT EXISTS galeria_albumes (
     CONSTRAINT fk_galalb_portada  FOREIGN KEY (portada_id)  REFERENCES galeria_imagenes(id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Contador de visitas: un renglón por día. No guarda direcciones IP; las
+-- huellas y la sal de días anteriores se borran solas. Ver docs/PRIVACIDAD.md
+CREATE TABLE IF NOT EXISTS visitas_dia (
+    fecha    DATE         NOT NULL,
+    personas INT UNSIGNED NOT NULL DEFAULT 0,
+    vistas   INT UNSIGNED NOT NULL DEFAULT 0,
+    sal      CHAR(32)     NULL,
+    PRIMARY KEY (fecha)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS visitas_huellas (
+    fecha  DATE     NOT NULL,
+    huella CHAR(64) NOT NULL,
+    PRIMARY KEY (fecha, huella)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- ------------------------------------------------------------
 -- COMUNICACIÓN
 -- ------------------------------------------------------------

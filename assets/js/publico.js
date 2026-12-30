@@ -30,6 +30,23 @@
         window.addEventListener('scroll', alDesplazar, { passive: true });
     }
 
+    // Contador de visitas del pie: avisa que se abrió la página y pone el número
+    // al día. Lo hace el navegador para que los robots no cuenten.
+    var contador = document.querySelector('.contador-visitas');
+    if (contador && window.fetch) {
+        fetch(contador.getAttribute('data-registrar'), {
+            headers: { 'X-Requested-With': 'fetch' },
+            cache: 'no-store',
+            credentials: 'same-origin'
+        }).then(function (respuesta) {
+            return respuesta.status === 200 ? respuesta.json() : null;
+        }).then(function (datos) {
+            if (datos) {
+                contador.querySelector('strong').textContent = Number(datos.total).toLocaleString('es-MX');
+            }
+        }).catch(function () { /* sin conexión: se queda el número que traía */ });
+    }
+
     // «Volver arriba»: aparece cuando ya se bajó un buen tramo.
     var subir = document.querySelector('.volver-arriba');
     if (subir) {

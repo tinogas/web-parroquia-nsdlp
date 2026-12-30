@@ -27,6 +27,7 @@ class Router
         'pastorales' => ['clase' => 'PastoralPublicoController', 'archivo' => 'modules/pastorales/PastoralPublicoController.php'],
         'sacramentos' => ['clase' => 'SacramentoPublicoController', 'archivo' => 'modules/sacramentos/SacramentoPublicoController.php'],
         'cursos'      => ['clase' => 'CursoPublicoController',      'archivo' => 'modules/cursos/CursoPublicoController.php'],
+        'visita'      => ['clase' => 'VisitaPublicoController',     'archivo' => 'modules/visitas/VisitaPublicoController.php'],
         'sitemap'     => ['clase' => 'SitemapController',           'archivo' => 'modules/sitemap/SitemapController.php'],
         // La página del enlace personal de cada integrante (/mi/<token>): sin
         // cuenta, por eso vive en el área pública. Ver modules/mi/MiController.php.
@@ -63,6 +64,7 @@ class Router
         'inscripciones' => ['clase' => 'InscripcionCursoController', 'archivo' => 'modules/cursos/InscripcionCursoController.php'],
         'usuarios'      => ['clase' => 'UsuarioController',       'archivo' => 'modules/usuarios/UsuarioController.php'],
         'auditoria'     => ['clase' => 'AuditoriaController',     'archivo' => 'modules/auditoria/AuditoriaController.php'],
+        'visitas'       => ['clase' => 'VisitaController',        'archivo' => 'modules/visitas/VisitaController.php'],
         'respaldos'     => ['clase' => 'RespaldoController',      'archivo' => 'modules/respaldos/RespaldoController.php'],
     ];
 

@@ -19,6 +19,14 @@ $copyright = str_replace(
     Config::get('copyright_texto') ?: '© {año} ' . Config::get('parroquia_nombre', APP_NAME)
 );
 $copyrightEnlace = Config::get('copyright_enlace');
+
+// El contador. Sin su migración no se muestra ni se cuenta.
+try {
+    require_once BASE_PATH . '/modules/visitas/VisitaModel.php';
+    $visitas = (new VisitaModel())->total();
+} catch (PDOException $e) {
+    $visitas = null;
+}
 ?>
 <footer class="pie-sitio mt-auto">
     <div class="container py-5">
@@ -102,6 +110,12 @@ $copyrightEnlace = Config::get('copyright_enlace');
                 <?= e($copyright) ?>
                 <?php endif; ?>
             </span>
+            <?php if ($visitas !== null): ?>
+            <?php /* publico.js registra la visita en esta dirección y actualiza el número. */ ?>
+            <span class="contador-visitas" data-registrar="<?= e(url_post('publico', 'visita', 'registrar')) ?>">
+                <i class="bi bi-eye me-1" aria-hidden="true"></i>Visitas: <strong><?= number_format($visitas) ?></strong>
+            </span>
+            <?php endif; ?>
             <span class="d-flex gap-3">
                 <?php if (Router::existeRutaPublica('pagina') && pagina_publicada('aviso-de-privacidad')): ?>
                 <a href="<?= e(url_publica('pagina', ['slug' => 'aviso-de-privacidad'])) ?>">Aviso de privacidad</a>
