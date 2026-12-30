@@ -143,8 +143,7 @@ corrigió «Diacono» por «Diácono»; allá se hace igual, desde su ficha.
 **De la galería, además de la 25:** en cPanel → «Seleccionar versión de PHP» comprobar que
 las extensiones `gd` y `exif` estén marcadas. Sin `gd` no hay miniaturas. Los respaldos del
 panel no incluyen `uploads/`: conviene respaldar esa carpeta desde cPanel y vigilar el
-espacio del hosting. La parte de código de la 25 está en la rama `Galeria-de-fotos`: aplicarla
-cuando se junte con `main`.
+espacio del hosting.
 
 ## 3. El código
 
