@@ -206,6 +206,11 @@ $activo = static fn (string $modulo): string => $moduloActual === $modulo ? 'act
                 || Auth::tienePermiso('auditoria.ver') || Auth::tienePermiso('respaldos.ver')): ?>
         <div class="sidebar-section mt-2">Administración</div>
         <?php endif; ?>
+        <?php if (Auth::tienePermiso('visitas.ver')): ?>
+        <a href="<?= e(url_admin('visitas')) ?>" class="sidebar-link <?= $activo('visitas') ?>">
+            <i class="bi bi-graph-up"></i> Visitas
+        </a>
+        <?php endif; ?>
         <?php if (Auth::tienePermiso('configuracion.ver')): ?>
         <a href="<?= e(url_admin('configuracion')) ?>" class="sidebar-link <?= $activo('configuracion') ?>">
             <i class="bi bi-gear"></i> Configuración

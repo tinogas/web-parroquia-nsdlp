@@ -32,6 +32,7 @@ $secciones = [
     ['galeria',       'Galería',            'bi-images',             'galeria.ver'],
     ['carrusel',      'Carrusel',           'bi-collection-play',    'carrusel.ver'],
     ['mensajes',      'Mensajes',           'bi-envelope',           'mensajes.ver'],
+    ['visitas',       'Visitas',            'bi-graph-up',           'visitas.ver'],
     ['configuracion', 'Configuración',      'bi-gear',               'configuracion.ver'],
     ['usuarios',      'Usuarios',           'bi-person-gear',        'usuarios.ver'],
     ['auditoria',     'Auditoría',          'bi-journal-text',       'auditoria.ver'],

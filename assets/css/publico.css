@@ -2528,3 +2528,34 @@ html.js .lectura.plegada .lectura-texto {
 .lectura-boton[aria-expanded="true"] i {
     transform: rotate(180deg);
 }
+
+/* ---- Contador de visitas: el tablero de cantos, en pequeño ----
+   La tablilla de madera donde se ponen los números de los cantos. Va en la
+   franja legal y no debe pesar más que el texto que la acompaña. */
+.contador-visitas {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+}
+
+.tablero-visitas {
+    display: inline-flex;
+    gap: 2px;
+    padding: 4px 5px;
+    border: 1px solid var(--dorado);
+    border-radius: 14px 14px 4px 4px / 7px 7px 4px 4px;
+    background: repeating-linear-gradient(90deg, #5b3a21 0 6px, #66432a 6px 9px, #54341d 9px 14px);
+}
+
+.tablero-visitas span {
+    display: grid;
+    place-items: center;
+    width: 15px;
+    height: 20px;
+    border-radius: 2px;
+    background: #f7f1e1;
+    color: var(--azul-oscuro);
+    font: 700 13px/1 Cambria, 'Times New Roman', serif;
+    font-variant-numeric: lining-nums;
+}

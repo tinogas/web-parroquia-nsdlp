@@ -1604,3 +1604,88 @@ a.propuesta:hover { background: color-mix(in srgb, var(--color) 22%, #fff); }
 
 /* Formulario de página: el submenú solo se pide si va en el menú. */
 .grupo-en-menu:not(:has(#en_menu:checked)) .campo-submenu { display: none; }
+
+/* ---- Gráfica de visitas: barras de una sola serie, sin librería ---- */
+.grafica-visitas { display: flex; gap: .5rem; padding-bottom: 1.5rem; }
+
+.grafica-eje {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 220px;
+    text-align: right;
+    font-size: .75rem;
+    color: #6c757d;
+    font-variant-numeric: tabular-nums;
+}
+
+.grafica-eje span { line-height: 0; }
+
+.grafica-barras {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    gap: 2px;
+    height: 220px;
+    border-bottom: 1px solid #adb5bd;
+    /* Las dos líneas de referencia: el tope y la mitad. */
+    background: linear-gradient(#e9ecef, #e9ecef) top / 100% 1px no-repeat,
+                linear-gradient(#e9ecef, #e9ecef) center / 100% 1px no-repeat;
+}
+
+.grafica-columna {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.grafica-barra {
+    position: relative;
+    width: 100%;
+    max-width: 40px;
+    border-radius: 4px 4px 0 0;
+    background: #2a78d6;
+}
+
+.grafica-columna:hover .grafica-barra,
+.grafica-columna:focus .grafica-barra { background: #1c5cab; }
+
+.grafica-valor,
+.grafica-fecha {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: .75rem;
+}
+
+.grafica-valor { bottom: 100%; font-weight: 600; }
+.grafica-fecha { top: 100%; margin-top: .25rem; color: #6c757d; }
+
+.grafica-detalle {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    padding: .35rem .6rem;
+    border-radius: .35rem;
+    background: #212529;
+    color: #fff;
+    font-size: .75rem;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.a-la-izquierda .grafica-detalle { left: auto; right: 0; }
+.grafica-columna:hover .grafica-detalle,
+.grafica-columna:focus .grafica-detalle { display: block; }
+
+@media (max-width: 575px) {
+    .grafica-fecha { font-size: .65rem; }
+    /* En pantalla angosta caben la mitad de las fechas; siempre la última. */
+    .grafica-columna:nth-last-child(even) .grafica-fecha { visibility: hidden; }
+}
