@@ -303,34 +303,63 @@ CREATE TABLE IF NOT EXISTS carrusel (
     PRIMARY KEY (id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Galería de fotografías. La columna que importa es autorizacion_imagen: dejar
--- constancia de que existe autorización de uso. La consulta pública filtra
--- WHERE publicada=1 AND autorizacion_imagen=1, así que una foto sin esa
--- autorización no puede llegar al sitio ni por descuido. Ver docs/PRIVACIDAD.md
+-- Galería de fotografías, por álbumes. Una foto llega al sitio solo si su álbum
+-- está publicado, consta la autorización de uso de las personas
+-- (autorizacion_imagen) y además la autorizó el administrador (autorizado).
+-- Ver docs/PRIVACIDAD.md
 --
--- evento_id y pastoral_id SÍ llevan FK real: eventos y pastorales se crean más
--- abajo, en este mismo script, así que ya existen para cuando se hagan
--- inserciones reales (las semillas de este archivo no tocan esta tabla).
--- MariaDB permite declarar una FK hacia una tabla que aún no existe mientras
--- foreign_key_checks esté en 0, como ocurre en todo este script; se
--- comprobó empíricamente antes de confiar en ello.
+-- album_id, evento_id y pastoral_id llevan FK real: esas tablas se crean en
+-- este mismo script. MariaDB permite declarar una FK hacia una tabla que aún
+-- no existe mientras foreign_key_checks esté en 0, como ocurre en todo este
+-- script; se comprobó empíricamente antes de confiar en ello.
+--
+-- publicada ya no se usa (publicar es del álbum); se conserva para que una base
+-- migrada y una recién instalada tengan el mismo esquema.
 CREATE TABLE IF NOT EXISTS galeria_imagenes (
     id                  INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    album_id            INT UNSIGNED NULL,
     archivo             VARCHAR(255) NOT NULL,
+    miniatura           VARCHAR(255) NULL,
     titulo              VARCHAR(140) NULL,
     alt_texto           VARCHAR(160) NULL,
     pastoral_id         TINYINT UNSIGNED NULL,
     evento_id           INT UNSIGNED NULL,
     autorizacion_imagen TINYINT(1)   NOT NULL DEFAULT 0,
+    autorizado          TINYINT(1)   NOT NULL DEFAULT 0,
+    autorizado_por      INT UNSIGNED NULL,
+    autorizado_at       DATETIME     NULL,
+    motivo_rechazo      VARCHAR(300) NULL,
     orden               SMALLINT UNSIGNED NOT NULL DEFAULT 0,
     publicada           TINYINT(1)   NOT NULL DEFAULT 0,
     usuario_id          INT UNSIGNED NULL,
     created_at          DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (id),
+    KEY idx_gal_album (album_id),
     KEY idx_gal_pastoral (pastoral_id),
     KEY idx_gal_evento (evento_id),
+    CONSTRAINT fk_gal_album    FOREIGN KEY (album_id)    REFERENCES galeria_albumes(id) ON DELETE CASCADE,
     CONSTRAINT fk_gal_evento   FOREIGN KEY (evento_id)   REFERENCES eventos(id)    ON DELETE SET NULL,
     CONSTRAINT fk_gal_pastoral FOREIGN KEY (pastoral_id) REFERENCES pastorales(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- pastoral_id NULL = álbum general de la parroquia.
+CREATE TABLE IF NOT EXISTS galeria_albumes (
+    id          INT UNSIGNED     NOT NULL AUTO_INCREMENT,
+    titulo      VARCHAR(140)     NOT NULL,
+    slug        VARCHAR(120)     NOT NULL,
+    descripcion TEXT             NULL,
+    fecha       DATE             NOT NULL,
+    pastoral_id TINYINT UNSIGNED NULL,
+    portada_id  INT UNSIGNED     NULL,
+    publicado   TINYINT(1)       NOT NULL DEFAULT 0,
+    usuario_id  INT UNSIGNED     NULL,
+    created_at  DATETIME         NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at  DATETIME         NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    UNIQUE KEY uq_galalb_slug (slug),
+    KEY idx_galalb_pastoral (pastoral_id),
+    CONSTRAINT fk_galalb_pastoral FOREIGN KEY (pastoral_id) REFERENCES pastorales(id)       ON DELETE SET NULL,
+    CONSTRAINT fk_galalb_portada  FOREIGN KEY (portada_id)  REFERENCES galeria_imagenes(id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ------------------------------------------------------------

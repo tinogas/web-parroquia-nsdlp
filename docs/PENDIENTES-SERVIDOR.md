@@ -52,6 +52,7 @@ SELECT m.orden AS `#`, m.archivo AS `Migración`,
         UNION ALL SELECT 21, '2026-12-27-agenda-impresa.sql',                   'eventos',          'texto_impreso'
         UNION ALL SELECT 23, '2026-12-29-portada-bloques.sql',                  'portada_bloques',  'clave'
         UNION ALL SELECT 24, '2026-12-29-menu-arbol.sql',                       'menu_sitio',       'padre_id'
+        UNION ALL SELECT 25, '2026-12-29-galeria-albumes.sql',                  'galeria_albumes',  'id'
        ) m
   LEFT JOIN information_schema.columns c
          ON c.table_schema = DATABASE() AND c.table_name = m.tabla AND c.column_name = m.columna
@@ -65,7 +66,7 @@ SELECT 22, '2026-12-29-secciones-en-menu.sql',
 
 - **Todas dicen «ya está»:** la base está al día; sigue con el paso 3.
 - **Algunas dicen «FALTA»:** aplica solo esas, en el orden del paso 2.
-- **Las 24 dicen «FALTA»:** la base del servidor es de antes de septiembre, cuando todavía
+- **Las 25 dicen «FALTA»:** la base del servidor es de antes de septiembre, cuando todavía
   no había migraciones, y estas no alcanzan para ponerla al día. No la toques; hay que
   revisarla antes.
 
@@ -102,6 +103,7 @@ de la base local; en el servidor no sirve.
 | 22 | `2026-12-29-secciones-en-menu.sql` | El interruptor de Cursos pasa a Menú del sitio | **Junto con el código** y **después de la 10**. Si Cursos estaba apagado, sigue apagado |
 | 23 | `2026-12-29-portada-bloques.sql` | Contenido → Portada: orden de los bloques | Sin ella la portada sale como siempre y esa pantalla da error. Solo crea una tabla |
 | 24 | `2026-12-29-menu-arbol.sql` | Menús y submenús en el menú del sitio | **Antes que el código** y **después de la 10**: sin la columna no se puede guardar una página ni el menú |
+| 25 | `2026-12-29-galeria-albumes.sql` | Álbumes de fotos y autorización del administrador | **Antes que el código**: sin ella fallan la galería y la página de cada pastoral. Pasa las fotos a «Galería parroquial» y deja autorizadas las que ya se veían |
 
 **De la 11, `main` tiene la columna pero no su pantalla.** El campo para capturar el enlace
 del grupo y el botón «Copiar y abrir grupo» siguen en la rama `whatsapp-check`, sin unir.
@@ -136,7 +138,13 @@ comillas las que llevan espacio, o la terminal las parte en dos):
 La última corrige de paso «Cordinadora General». Aparte, en la ficha del diácono se
 corrigió «Diacono» por «Diácono»; allá se hace igual, desde su ficha.
 
-- [ ] Al terminar, vuelve a correr la consulta del paso 1: las 24 deben decir «ya está».
+- [ ] Al terminar, vuelve a correr la consulta del paso 1: las 25 deben decir «ya está».
+
+**De la galería, además de la 25:** en cPanel → «Seleccionar versión de PHP» comprobar que
+las extensiones `gd` y `exif` estén marcadas. Sin `gd` no hay miniaturas. Los respaldos del
+panel no incluyen `uploads/`: conviene respaldar esa carpeta desde cPanel y vigilar el
+espacio del hosting. La parte de código de la 25 está en la rama `Galeria-de-fotos`: aplicarla
+cuando se junte con `main`.
 
 ## 3. El código
 

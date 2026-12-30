@@ -172,6 +172,24 @@ $activo = static fn (string $modulo): string => $moduloActual === $modulo ? 'act
         <?php if (Auth::tienePermiso('galeria.ver')): ?>
         <a href="<?= e(url_admin('galeria')) ?>" class="sidebar-link <?= $activo('galeria') ?>">
             <i class="bi bi-images"></i> Galería
+            <?php
+            /* Fotos que esperan al administrador. Sin la migración de álbumes
+               la consulta falla y el menú sigue como antes. */
+            $fotosPendientes = 0;
+            if (Auth::esAdmin()) {
+                try {
+                    require_once BASE_PATH . '/modules/galeria/GaleriaModel.php';
+                    $fotosPendientes = (new GaleriaModel())->pendientesTotal();
+                } catch (PDOException $e) {
+                    $fotosPendientes = 0;
+                }
+            }
+            ?>
+            <?php if ($fotosPendientes): ?>
+            <span class="badge rounded-pill bg-danger ms-auto" title="Fotos por autorizar">
+                <?= $fotosPendientes > 99 ? '99+' : (int) $fotosPendientes ?>
+            </span>
+            <?php endif; ?>
         </a>
         <?php endif; ?>
         <?php if (Auth::tienePermiso('carrusel.ver')): ?>

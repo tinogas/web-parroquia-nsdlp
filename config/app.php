@@ -136,8 +136,8 @@ define('ROLES_DESCRIPCION', [
         . 'reunión, lo que se publica de ella— y da de alta y edita las cuentas de su propia '
         . 'pastoral, nunca de un rol igual o superior al suyo.',
     ROL_COORDINADOR =>
-        'Su pastoral en una sede: publica sus avisos, sus eventos y sus cursos, sube fotos '
-        . 'y documentos, pone el cargo de su gente en su pastoral, y entra al módulo propio '
+        'Su pastoral en una sede: publica sus avisos, sus eventos, sus cursos y sus álbumes '
+        . 'de fotos (el administrador autoriza cada foto), sube documentos, pone el cargo de su gente en su pastoral, y entra al módulo propio '
         . 'de su pastoral si lo tiene (MESC, Catequesis, Proclamadores o Coros). No edita la '
         . 'ficha de la pastoral ni administra cuentas: eso es de la coordinación general.',
     ROL_CONSULTA =>
@@ -258,7 +258,9 @@ define('PERMISOS_COORDINACION', [
     'agenda.ver',
     'avisos.ver', 'avisos.crear', 'avisos.editar', 'avisos.publicar',
     'eventos.ver', 'eventos.crear', 'eventos.editar', 'eventos.publicar',
-    'galeria.ver', 'galeria.crear', 'galeria.eliminar',
+    // Publicar es del álbum. Autorizar cada foto NO está en esta matriz: es
+    // solo del administrador (Auth::esAdmin() en GaleriaController).
+    'galeria.ver', 'galeria.crear', 'galeria.editar', 'galeria.eliminar', 'galeria.publicar',
     // `pastorales.editar` NO entra aquí: la ficha de la pastoral —su responsable,
     // su correo, su descripción pública, su Comisión— la tocan el administrador
     // y la coordinación general, no quien coordina en una sola sede. Es lo que
@@ -342,7 +344,7 @@ define('PERMISOS', [
     // sedes— es que solo General administra cuentas, y solo las de su propia
     // pastoral: ver más abajo y docs/ARQUITECTURA.md.
     //
-    // Publican sus eventos, sus cursos y sus avisos, pero no su galería.
+    // Publican sus eventos, sus cursos, sus avisos y sus álbumes de fotos.
     //
     // Avisos entraba antes siempre como borrador, porque un aviso es un texto
     // dirigido a toda la parroquia y publicarlo era saltar directo a la

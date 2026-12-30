@@ -58,42 +58,127 @@ class Upload
         return $ruta;
     }
 
+    // ── Fotos de la galería ─────────────────────────────────────────────
+
+    private const LADO_MINIATURA  = 480;
+    private const PIXELES_MAXIMOS = 40000000;   // más que eso agota la memoria del hosting
+
     /**
-     * Sube varias imágenes de un input con multiple.
-     * Devuelve las rutas de las que se guardaron correctamente y acumula los
-     * errores en $errores, para poder avisar sin perder las que sí funcionaron.
+     * Fotos de la galería, de un input con multiple. Con GD se regraba cada una
+     * —lo que borra los datos de la cámara, ubicación incluida—, se endereza,
+     * se limita a 1600 px por lado y se le hace miniatura. Sin GD se guarda tal
+     * como llegó y sin miniatura.
+     *
+     * @return array<int, array{archivo: string, miniatura: ?string}>
      */
-    public static function imagenes(string $campo, string $subdir, string $prefijo, array &$errores = []): array
+    public static function fotosGaleria(string $campo, array &$errores = []): array
     {
         $archivos = $_FILES[$campo] ?? null;
         if (!$archivos || !is_array($archivos['name'])) {
             return [];
         }
 
-        $rutas = [];
-        $total = count($archivos['name']);
-
-        for ($i = 0; $i < $total; $i++) {
+        $fotos = [];
+        foreach (array_keys($archivos['name']) as $i) {
             if (($archivos['error'][$i] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) {
                 continue;
             }
-
-            $uno = [
-                'name'     => $archivos['name'][$i],
-                'type'     => $archivos['type'][$i],
-                'tmp_name' => $archivos['tmp_name'][$i],
-                'error'    => $archivos['error'][$i],
-                'size'     => $archivos['size'][$i],
-            ];
-
             try {
-                $rutas[] = self::guardar($uno, $subdir, $prefijo, self::TIPOS_IMAGEN, self::MAX_IMAGEN);
+                $ruta = self::guardar([
+                    'name'     => $archivos['name'][$i],
+                    'tmp_name' => $archivos['tmp_name'][$i],
+                    'error'    => $archivos['error'][$i],
+                    'size'     => $archivos['size'][$i],
+                ], 'galeria', 'galeria', self::TIPOS_IMAGEN, self::MAX_IMAGEN, false);
+
+                $fotos[] = ['archivo' => $ruta, 'miniatura' => self::prepararFoto($ruta)];
             } catch (RuntimeException $e) {
                 $errores[] = $archivos['name'][$i] . ': ' . $e->getMessage();
             }
         }
+        return $fotos;
+    }
 
-        return $rutas;
+    /** Regraba la foto y devuelve la ruta de su miniatura, o null sin GD. */
+    private static function prepararFoto(string $ruta): ?string
+    {
+        $absoluta = rtrim(BASE_PATH, '/\\') . '/' . $ruta;
+        $info     = @getimagesize($absoluta);
+        if (!$info || $info[0] * $info[1] > self::PIXELES_MAXIMOS) {
+            self::borrar($ruta);
+            throw new RuntimeException($info ? 'La imagen es demasiado grande.' : 'La imagen está dañada.');
+        }
+        if (!function_exists('imagecreatetruecolor')) {
+            return null;
+        }
+
+        $mime   = $info['mime'];
+        $origen = match ($mime) {
+            'image/jpeg' => @imagecreatefromjpeg($absoluta),
+            'image/png'  => @imagecreatefrompng($absoluta),
+            'image/gif'  => @imagecreatefromgif($absoluta),
+            'image/webp' => function_exists('imagecreatefromwebp') ? @imagecreatefromwebp($absoluta) : null,
+            default      => null,
+        };
+        if ($origen === false) {
+            self::borrar($ruta);
+            throw new RuntimeException('La imagen está dañada.');
+        }
+        if ($origen === null) {
+            return null;   // formato que este GD no sabe leer: se queda como llegó
+        }
+
+        // La cámara anota el giro aparte; al regrabar se pierde la nota, así que
+        // hay que aplicarlo a los píxeles.
+        if ($mime === 'image/jpeg' && function_exists('exif_read_data')) {
+            $angulo = [3 => 180, 6 => -90, 8 => 90][(int) (@exif_read_data($absoluta)['Orientation'] ?? 1)] ?? 0;
+            if ($angulo !== 0) {
+                $origen = imagerotate($origen, $angulo, 0);
+            }
+        }
+
+        // Los GIF pueden estar animados: el original no se toca.
+        if ($mime !== 'image/gif') {
+            self::grabar(self::reducir($origen, self::ANCHO_MAXIMO, $mime), $absoluta, $mime);
+        }
+
+        $miniatura = preg_replace('/\.[a-z]+$/', '_min.jpg', $ruta);
+        self::grabar(
+            self::reducir($origen, self::LADO_MINIATURA, 'image/jpeg'),
+            rtrim(BASE_PATH, '/\\') . '/' . $miniatura,
+            'image/jpeg'
+        );
+        return $miniatura;
+    }
+
+    /** Copia de la imagen con su lado mayor no más largo que $lado. */
+    private static function reducir(\GdImage $origen, int $lado, string $mime): \GdImage
+    {
+        $ancho  = imagesx($origen);
+        $alto   = imagesy($origen);
+        $escala = min(1, $lado / max($ancho, $alto));
+        $nuevoAncho = max(1, (int) round($ancho * $escala));
+        $nuevoAlto  = max(1, (int) round($alto * $escala));
+
+        $destino = imagecreatetruecolor($nuevoAncho, $nuevoAlto);
+        if ($mime === 'image/png' || $mime === 'image/webp') {
+            imagealphablending($destino, false);
+            imagesavealpha($destino, true);
+        } else {
+            imagefill($destino, 0, 0, imagecolorallocate($destino, 255, 255, 255));
+        }
+        imagecopyresampled($destino, $origen, 0, 0, 0, 0, $nuevoAncho, $nuevoAlto, $ancho, $alto);
+
+        return $destino;
+    }
+
+    private static function grabar(\GdImage $imagen, string $destino, string $mime): void
+    {
+        match ($mime) {
+            'image/png'  => imagepng($imagen, $destino, 8),
+            'image/webp' => imagewebp($imagen, $destino, 85),
+            default      => imagejpeg($imagen, $destino, 85),
+        };
     }
 
     /** Documentos PDF: el boletín semanal, principalmente. */
@@ -158,8 +243,14 @@ class Upload
 
     // ── Interno ─────────────────────────────────────────────────────────
 
-    private static function guardar(array $archivo, string $subdir, string $prefijo, array $tipos, int $maximo): string
-    {
+    private static function guardar(
+        array $archivo,
+        string $subdir,
+        string $prefijo,
+        array $tipos,
+        int $maximo,
+        bool $redimensionar = true
+    ): string {
         if ($archivo['error'] !== UPLOAD_ERR_OK) {
             throw new RuntimeException(self::mensajeError((int) $archivo['error']));
         }
@@ -194,7 +285,7 @@ class Upload
             throw new RuntimeException('No se pudo guardar el archivo en el servidor.');
         }
 
-        if (isset(self::TIPOS_IMAGEN[$mime])) {
+        if ($redimensionar && isset(self::TIPOS_IMAGEN[$mime])) {
             self::redimensionar($absoluta . $nombre, $mime);
         }
 

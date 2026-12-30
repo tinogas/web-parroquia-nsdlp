@@ -36,8 +36,8 @@ de contacto ni las inscripciones a cursos.
 
 ### Coordinador de pastoral
 
-Su pastoral, en una sede. Publica sus avisos, sus eventos y sus cursos, sube
-fotos y documentos, pone el cargo de su gente en su pastoral —desde el panel
+Su pastoral, en una sede. Publica sus avisos, sus eventos, sus cursos y sus
+álbumes de fotos (el administrador autoriza cada foto), sube documentos, pone el cargo de su gente en su pastoral —desde el panel
 de la pastoral, sin abrir sus fichas—, le manda a cada quien su **enlace
 personal** (capítulo 13) y entra al módulo propio de su pastoral si lo tiene
 —MESC, Catequesis, Proclamadores o Coros—. En MESC y Proclamadores registra los
@@ -87,7 +87,8 @@ más tiene por qué verlos.
 | | Admin | Editor | Coord. general | Coordinador | Consulta | Secretaría |
 |---|:--:|:--:|:--:|:--:|:--:|:--:|
 | Avisos, eventos y cursos | ✔ | ✔ | de lo suyo | de lo suyo | mira | — |
-| Galería | ✔ | ✔ | de lo suyo | de lo suyo | — | — |
+| Álbumes de fotos (crear, subir, publicar) | ✔ | ✔ | de lo suyo | de lo suyo | — | — |
+| Autorizar o rechazar fotos | ✔ | — | — | — | — | — |
 | Documentos y actividades de la pastoral | ✔ | ✔ | ✔ | ✔ | mira | — |
 | Módulos MESC, Catequesis, Proclamadores, Coros | ✔ | ✔ | de lo suyo | de lo suyo | mira | — |
 | Ficha de la pastoral | ✔ | ✔ | de lo suyo | — | mira | — |

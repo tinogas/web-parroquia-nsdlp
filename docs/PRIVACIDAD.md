@@ -113,10 +113,12 @@ Protecciones en el código:
 Esta es la lista corta, y se aplica en el código, no solo en el criterio de quien
 administre:
 
-**Nombres, fotografías ni datos de menores en el sitio público.** La tabla
-`galeria_imagenes` tiene la columna `autorizacion_imagen`, que arranca en 0, y la consulta
-pública filtra `WHERE publicada = 1 AND autorizacion_imagen = 1`. Una fotografía sin
-autorización registrada no puede llegar al sitio ni por descuido.
+**Nombres, fotografías ni datos de menores en el sitio público.** Para que una foto de la
+galería se vea, quien la sube declara que tiene permiso de las personas o de sus tutores
+(`autorizacion_imagen`), el administrador la autoriza (`autorizado`) y su álbum está
+publicado. Las dos columnas arrancan en 0. Cada álbum lleva la liga «Pedir que se quite una
+foto». El archivo de una foto pendiente existe en el servidor: no aparece en ninguna página,
+pero quien tenga su dirección exacta podría abrirlo.
 
 **Listas de inscritos o folios.** Viven exclusivamente en el panel autenticado. No hay ni
 habrá una vista pública de "quiénes se inscribieron".
@@ -234,7 +236,7 @@ excusa: los certificados son gratuitos y cPanel los emite en dos clics.
 - [ ] Todos los formularios públicos muestran la casilla de consentimiento sin premarcar.
 - [ ] Un envío sin consentimiento se rechaza del lado del servidor.
 - [ ] Una fecha de nacimiento de menor exige los datos del tutor.
-- [ ] La galería pública no muestra imágenes sin `autorizacion_imagen`.
+- [ ] La galería pública no muestra imágenes sin `autorizacion_imagen` y sin `autorizado`.
 - [ ] Ninguna URL pública devuelve datos de inscripciones.
 - [ ] Un usuario con rol coordinador no puede abrir el módulo de inscripciones.
 - [ ] La auditoría registra la consulta y la exportación de datos personales.
