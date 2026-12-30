@@ -1,14 +1,13 @@
 # 10. Mensajes de contacto
 
 Aquí llega lo que la gente escribe por el formulario de la página de Contacto.
-No se reenvía a ningún correo: **el buzón es esta pantalla**, y si nadie entra,
-nadie contesta.
+No se reenvía a ningún correo: **el buzón es esta pantalla**.
 
 **Menú:** Comunicación → Mensajes.
 
 Solo lo ven el **Administrador** y **Secretaría**. Ni siquiera el Editor, que
-puede tocar todo el contenido del sitio, entra aquí: lo que se guarda son datos
-personales de alguien de fuera de la parroquia.
+puede tocar todo el contenido del sitio, entra aquí. Aquí se guardan datos
+personales.
 
 ## El listado
 
@@ -32,8 +31,7 @@ hay por dónde contestar.
 
 **Marcar como atendido.** El botón verde. No cambia nada para quien escribió
 —no se le manda ningún aviso—: es para el equipo, y deja registrado **quién**
-lo atendió, que es lo que evita que dos personas contesten lo mismo o que nadie
-conteste creyendo que ya lo hizo otro.
+lo atendió.
 
 **Nota interna.** Un renglón para dejar dicho lo que pasó: «se llamó el martes,
 sin respuesta», «se le mandó el formato por correo». **Solo la ve el equipo del
@@ -41,24 +39,17 @@ panel; nunca aparece en el sitio** ni se le manda a quien escribió.
 
 ## Cómo se trabaja
 
-No hay reglas del sistema aquí, pero sí una forma que funciona:
+Los pasos recomendados:
 
 1. Se abre el mensaje, que con eso deja de contar en la campana.
 2. Se responde por donde la persona dejó su dato.
 3. Se apunta en la nota interna qué se hizo.
 4. Se marca como atendido.
 
-Un mensaje abierto pero no atendido es el caso peligroso: ya no aparece como
-sin leer y todavía no ha respondido nadie. Por eso conviene marcarlo atendido
-solo cuando de verdad se cerró.
+Márcalo como atendido solo cuando ya se haya respondido: al abrirlo deja de
+contar como sin leer.
 
 ## Sobre borrarlos
 
-Hoy **el panel no tiene botón para borrar un mensaje**: ni el listado ni la
-vista de un mensaje lo ofrecen. Y el sistema tampoco los borra solo: no hay una
-limpieza automática por antigüedad, así que se quedan guardados.
-
-Conviene tenerlo presente, porque son datos personales de alguien que escribió
-para preguntar algo, y una vez resuelto no hay razón para conservarlos
-indefinidamente. Si hace falta depurarlos, hoy hay que pedírselo a quien
-administra el sistema.
+**Los mensajes no se pueden borrar desde el panel**, y tampoco se borran
+solos. Para depurarlos, pídelo a quien administra el sistema.

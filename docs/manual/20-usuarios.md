@@ -22,9 +22,7 @@ cuenta:
   ficha en el equipo*.
 - **Rol**, con su cargo real debajo.
 - **Pastorales** que administra, agrupadas por comisión, y las sedes donde.
-- **Estado** y **último acceso**. Ese último dato es más útil de lo que parece:
-  una cuenta que dice *Nunca* después de meses es una cuenta que alguien pidió
-  y nadie usa.
+- **Estado** y **último acceso**. *Nunca* significa que la cuenta no se ha usado.
 - Los botones de **Editar** y de **Dar de baja**, el rojo, que pregunta antes
   y cierra el acceso sin borrar la cuenta. Para entrar como esa persona no hay
   botón en el renglón: es **Usar como…**, en el menú de tu nombre (capítulo 4).
@@ -33,10 +31,9 @@ cuenta:
 
 ![El formulario de una cuenta](img/roles-usuario-form.webp)
 
-El formulario empieza por lo más importante: **elegir a la persona del equipo
+Primero se **elige a la persona del equipo
 pastoral**. De ahí vienen su nombre, su teléfono y su foto, y con eso la cuenta
-y la ficha quedan ligadas —es la razón de que ya no haya tres formas distintas
-de escribir el mismo nombre—. Si quien va a entrar todavía no está en el
+y la ficha quedan ligadas. Si quien va a entrar todavía no está en el
 equipo, primero se le hace su ficha (capítulo 12).
 
 Después:
@@ -45,7 +42,7 @@ Después:
 - **Contraseña**, de al menos ocho caracteres. Al editar una cuenta, dejarla en
   blanco significa «no la cambies».
 - **Rol**, con la descripción de lo que ese rol puede hacer debajo del
-  selector, para no tener que buscarla en ningún otro lado.
+  selector.
 - **Las dos listas de palomitas** —pastorales y sedes—, que solo cuentan para
   los roles acotados: con otro rol se ignoran al guardar. Si elegiste a una
   persona del equipo, en su lugar sale un resumen, porque sus pastorales y sus
@@ -68,10 +65,8 @@ el capítulo 2.
 ## Bajas y contraseñas
 
 - **Cuando alguien deja su encargo**, lo que se hace es **desactivar la
-  cuenta**, no borrarla: su rastro en la bitácora sigue teniendo sentido, y si
-  vuelve, se reactiva.
+  cuenta**, no borrarla. Si vuelve, se reactiva.
 - **Si alguien olvidó su contraseña**, se le pone una nueva desde aquí. No hay
   recuperación por correo, así que esta pantalla es el único camino.
-- **Conviene revisar la lista de vez en cuando.** Las cuentas que nunca se
-  usaron y las de quienes ya no están son la forma más común de que un acceso
-  se quede abierto sin que nadie se dé cuenta.
+- **Revisa la lista de vez en cuando** y desactiva las cuentas que ya no se
+  usen.

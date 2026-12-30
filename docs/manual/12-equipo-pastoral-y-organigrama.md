@@ -1,12 +1,10 @@
 # 12. Equipo pastoral y organigrama
 
-El equipo pastoral es **el catálogo de personas de la parroquia**, y es el
-módulo del que más cosas dependen. Vale la pena entenderlo antes que los de las
-pastorales con módulo propio, porque todos beben de aquí.
+El equipo pastoral es **el catálogo de personas de la parroquia**.
 
 **Menú:** Parroquia → Equipo pastoral y Parroquia → Organigrama.
 
-## Por qué este catálogo está en el centro
+## Dónde se usan las fichas
 
 De estas fichas salen, sin volver a escribir el nombre de nadie:
 
@@ -18,10 +16,7 @@ De estas fichas salen, sin volver a escribir el nombre de nadie:
   persona del equipo, y de ahí vienen su nombre, su teléfono y su foto.
 - Los **cumpleaños** que la pantalla de inicio avisa cada mes.
 
-Todo eso existe porque el problema se encontró tres veces: la misma
-coordinadora estaba escrita como «Zulema» en un catálogo, «Zulema Alvarez» en
-otro y con su nombre completo en su ficha. Con una sola lista, el nombre se
-corrige en un sitio y se corrige en todos.
+Un nombre se corrige en la ficha y cambia en todos esos lugares.
 
 ## El listado
 
@@ -65,13 +60,10 @@ dice.
   dentro de Piedad Popular— salen sangrados debajo de ella. Se puede
   pertenecer a varias de cada una.
 - **Cargo aquí**, debajo de cada pastoral marcada. Quien está en varias
-  pastorales suele tener un cargo distinto en cada una: Zulema es Coordinadora
-  General en Profética, Coordinadora en Catequesis, Misionera en Misión y OMPE,
-  Ministro en MESC y Coordinadora de Equipos en Cáritas Desayunador. Cada uno
+  pastorales suele tener un cargo distinto en cada una: Cada uno
   va debajo de su pastoral; si se deja vacío, ahí se muestra el que tiene en
   general. Al
-  escribir, el campo sugiere los cargos que ya se usan, para que «Coordinadora»
-  no acabe escrito de tres formas. Este cargo es solo el título: quién coordina
+  escribir, el campo sugiere los cargos que ya se usan. Este cargo es solo el título: quién coordina
   una pastoral se elige en la pastoral (capítulo 13).
 
   ![Una tarjeta de «Quiénes somos» con todos sus cargos](img/publico-nosotros-cargos.webp)
@@ -81,11 +73,10 @@ dice.
   MESC». Van primero los de coordinación general, luego los de coordinación y
   al final el resto. El cargo general sale también, sin pastoral, pero solo si
   dice algo distinto: si es «Coordinadora General» o «Coordinadora General de
-  Profética» y ya está «Coordinadora General · Profética», no se repite. Ojo con
-  los errores de dedo: «Coordiandora General» ya no se reconoce como el mismo,
-  y sale aparte. Las pastorales inactivas no se publican, y su cargo tampoco.
-- **Activa**, el interruptor de siempre.
-- **Incluir en el directorio telefónico.** Aparte de "Activa": no es para todo
+  Profética» y ya está «Coordinadora General · Profética», no se repite. Un cargo mal
+  escrito se muestra aparte. Las pastorales inactivas no se publican, y su cargo tampoco.
+- **Activo**, el interruptor de siempre.
+- **Incluir en el directorio telefónico.** Aparte de "Activo": no es para todo
   el equipo, es para altos mandos y cargos importantes del organigrama —a
   quien tenga sentido imprimir con su teléfono en un directorio del equipo.
   Se marca ficha por ficha, igual que se decide quién sale en "Quiénes somos".
@@ -93,8 +84,7 @@ dice.
 > **Dar de alta a alguien aquí lo publica en el sitio.** Toda persona activa
 > aparece en «Quiénes somos» con su nombre, sus cargos, su foto y su semblanza.
 > Para que deje de aparecer —alguien que dejó su encargo— se marca la ficha
-> como inactiva; no hace falta borrarla, y conviene no hacerlo: su nombre puede
-> estar todavía colgando del organigrama o de un catálogo.
+> como inactiva; no la borres.
 
 ## El directorio telefónico
 
@@ -104,8 +94,7 @@ Desde el listado, el botón **"Imprimir directorio"** abre en una pestaña
 aparte una hoja lista para imprimir o guardar como PDF con solo a quienes se
 marcó con la casilla "Incluir en el directorio telefónico" de su ficha, con su
 cargo, sede y teléfono. A diferencia del organigrama, esta hoja no es
-pública: lleva teléfonos, que nunca se publican en el sitio. Sin correo: es
-un directorio telefónico, y el institucional ya se ve en "Quiénes somos".
+pública: lleva teléfonos, que nunca se publican en el sitio. No incluye el correo.
 
 Va agrupado por pastoral, siguiendo la misma jerarquía de Comisión y
 Dimensión que el resto del sistema: cada Comisión (por ejemplo, Litúrgica)

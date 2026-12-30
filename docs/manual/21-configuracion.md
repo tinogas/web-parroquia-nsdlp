@@ -14,7 +14,8 @@ Está partida en siete bloques, y cada uno se guarda por separado.
 ## Identidad
 
 El **nombre de la parroquia** y su **diócesis o decanato**, el **logotipo** —el
-escudo de la barra— y el **icono del navegador**, esa imagen diminuta que sale
+escudo de la barra—, la **imagen de portada** —la foto de la cabecera del inicio; sin
+ella sale la ilustración del templo— y el **icono del navegador**, esa imagen diminuta que sale
 en la pestaña. También se puede cargar aquí el **organigrama en imagen**, para
 las parroquias que prefieren publicar el suyo como una sola figura en vez de
 armarlo nodo por nodo.
@@ -24,15 +25,14 @@ armarlo nodo por nodo.
 Dirección, ciudad, código postal, **teléfono**, **WhatsApp** y correo, más el
 horario de oficina y el mapa.
 
-Es el bloque que más se nota: lo que se escriba aquí es lo que aparece en el
+Lo que se escriba aquí es lo que aparece en el
 pie de **todas** las páginas y en la página de Contacto, y es el número al que
 la gente llama.
 
 ## Redes sociales
 
 Las direcciones de Facebook, Instagram y YouTube. Se dibujan como iconos en el
-pie; **las que se dejen en blanco no aparecen**, así que no hay que inventar
-una cuenta que no existe.
+pie; **las que se dejen en blanco no aparecen**.
 
 La de Facebook hace algo más: es la que alimenta el bloque **«Lo último en
 Facebook»** de la portada.
@@ -46,16 +46,14 @@ parroquia en WhatsApp o en Facebook.
 ## Legal
 
 Aquí vive la **versión del aviso de privacidad**, que se muestra sin poder
-editarse desde esta pantalla. No es un descuido: cada inscripción y cada
-mensaje guardan **a qué versión del aviso dijo que sí** la persona que los
-mandó, y cambiar ese número sin publicar un aviso nuevo dejaría esos registros
-diciendo una mentira. Cuando el aviso cambie de verdad, hay que pedírselo a
-quien lleva el sistema.
+editarse desde esta pantalla. Cada inscripción y cada
+mensaje guardan la versión del aviso que aceptó la persona. Cuando el aviso
+cambie, pídelo a quien lleva el sistema.
 
 ## Copyright
 
 La última línea del pie, en todas las páginas. Donde se escriba **{año}** sale
-el año en curso, así no hay que cambiarlo cada enero. Vacía, se muestra «©», el
+el año en curso. Vacía, se muestra «©», el
 año y el nombre de la parroquia. Con un **enlace**, el texto se puede pulsar.
 
 ## Página en construcción

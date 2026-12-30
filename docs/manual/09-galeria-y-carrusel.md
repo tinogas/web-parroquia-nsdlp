@@ -1,8 +1,6 @@
 # 9. Galería y carrusel
 
-Dos módulos pequeños que trabajan con fotografías y se confunden con
-facilidad, porque los dos «suben fotos al sitio». La diferencia es dónde
-acaban:
+Dos módulos que trabajan con fotografías:
 
 - **La galería** es el álbum de la parroquia, en su propia sección del sitio.
 - **El carrusel** son las fotos grandes que pasan solas en la portada.
@@ -10,6 +8,8 @@ acaban:
 **Menú:** Comunicación → Galería y Comunicación → Carrusel.
 
 ## La galería
+
+![La galería en el panel](img/galeria-lista.webp)
 
 La galería se organiza en **álbumes**, uno por actividad: la posada, las primeras
 comuniones, la kermés. Cada álbum lleva nombre, fecha, descripción y la pastoral que lo
@@ -30,14 +30,14 @@ Las fotos se reducen y se comprimen al subirlas, para que ocupen poco espacio si
 calidad a la vista, y se les quitan los datos de la cámara, incluida la ubicación donde se
 tomaron.
 
-### La palomita que no hay que pasar por alto
+![Dentro de un álbum](img/galeria-album.webp)
+
+### La palomita de permiso
 
 > **«Tengo permiso de las personas que salen en las fotos, o de sus padres o tutores si son
 > menores»**
 
-Sin marcarla no se suben. Una foto de una posada o de una primera comunión es una fotografía
-de personas identificables, muchas veces de menores, y publicarla en internet requiere
-permiso. La casilla es donde esa responsabilidad se hace explícita.
+Sin marcarla no se suben.
 
 ### La autorización del administrador
 
@@ -75,13 +75,27 @@ de la pastoral (los álbumes generales no la llevan). Los álbumes aparecen adem
 página de su pastoral. Al pie de cada uno está **Pedir que se quite una foto**, que lleva a
 Contacto.
 
+### Espacio y limpieza
+
+![Espacio y limpieza](img/galeria-espacio.webp)
+
+Solo el administrador, desde **Galería → Espacio y limpieza**:
+
+- cuánto ocupa la galería, en total y por álbum;
+- las **rechazadas**, que se borran solas 30 días después del rechazo (la primera vez que
+  alguien entra al panel pasado el plazo); el botón las borra sin esperar;
+- los **archivos sueltos**, imágenes que están en el servidor y en ningún álbum.
+
+Para borrar en bloque hay que escribir **ELIMINAR**. No se puede deshacer. Las fotos
+autorizadas nunca se borran solas.
+
 ## El carrusel
 
 ![Las diapositivas de la portada](img/carrusel-lista.webp)
 
 Son las imágenes grandes del encabezado de la portada. Si no hay ninguna
 visible, la portada dibuja en su lugar la ilustración del templo al atardecer
-con el lema y la presentación —que es lo que se ve hoy—; en cuanto hay una,
+con el lema y la presentación; en cuanto hay una,
 empiezan a pasar solas, y las próximas misas bajan justo debajo del carrusel.
 
 Cada diapositiva lleva:
@@ -92,5 +106,4 @@ Cada diapositiva lleva:
 - **Enlace**, opcional: a dónde lleva al hacerle clic —un curso, un aviso, una
   página—.
 - **Orden**, para decidir en qué secuencia pasan.
-- **Visible**, el interruptor que la saca o la mete sin borrarla. Es lo que se
-  usa para guardar la diapositiva de la fiesta patronal hasta el año que viene.
+- **Visible**, el interruptor que la saca o la mete sin borrarla. 

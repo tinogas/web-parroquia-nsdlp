@@ -1,12 +1,12 @@
 {
   "capitulo": 7,
   "titulo": "Cursos e inscripciones",
-  "subtitulo": "Un curso recibe gente, y esa gente deja sus datos",
+  "subtitulo": "Cursos, inscripciones y datos personales",
   "intro": "Capítulo siete: cursos e inscripciones. En este video verás cómo se arma un curso que recibe gente desde el sitio, y cómo se atienden y se cuidan esas inscripciones.",
   "escenas": [
     {
       "imagen": "cursos-lista",
-      "texto": "Un curso es una formación con fechas, cupo y gente apuntada, como el taller de catequistas o la preparación para el bautismo. A diferencia de los demás módulos, recibe inscripciones desde el sitio. Está en Comunicación, Cursos."
+      "texto": "Un curso es una formación con fechas, cupo y gente apuntada, como el taller de catequistas o la preparación para el bautismo. Puede recibir inscripciones desde el sitio. Está en Comunicación, Cursos."
     },
     {
       "imagen": "cursos-lista",
@@ -15,7 +15,7 @@
     },
     {
       "imagen": "cursos-form",
-      "texto": "Con Nuevo curso se abre el formulario más largo del panel, partido en bloques. El primero dice de qué se trata: el título, una línea con a quién va dirigido, la descripción y los objetivos.",
+      "texto": "Con Nuevo curso se abre el formulario, partido en bloques. El primero dice de qué se trata: el título, una línea con a quién va dirigido, la descripción y los objetivos.",
       "foco": [0.21, 0.08, 0.72, 0.42]
     },
     {
@@ -25,7 +25,7 @@
     },
     {
       "imagen": "cursos-form",
-      "texto": "En fechas y lugar, el inicio y el fin llevan solo la fecha, y el horario se escribe libre, como sábados de diez a doce: un curso rara vez cabe en una hora exacta.",
+      "texto": "En fechas y lugar, el inicio y el fin llevan solo la fecha. El horario se escribe libre, como sábados de diez a doce.",
       "foco": [0.72, 0.4, 0.98, 0.56]
     },
     {
@@ -84,12 +84,12 @@
     },
     {
       "imagen": "inscripciones-lista",
-      "texto": "Segunda: el archivo exportado es el eslabón débil. Exportar CSV saca lo filtrado a un archivo que se abre en Excel y que, en una computadora compartida, queda al alcance de cualquiera. Se exporta para algo concreto y se borra al terminar.",
+      "texto": "Segunda: cuida el archivo exportado. Exportar CSV saca lo filtrado a un archivo que se abre en Excel. Se exporta para algo concreto y se borra al terminar.",
       "foco": [0.86, 0.12, 0.98, 0.18]
     },
     {
       "imagen": "inscripciones-ver",
-      "texto": "Tercera: solo quien tiene que verlos. Por eso Secretaría es un rol aparte, y ni el Editor los ve. Y el sistema no deja inscribirse a nadie sin aceptar el aviso de privacidad, y guarda a qué versión dijo que sí."
+      "texto": "Tercera: solo quien tiene que verlos. El rol Secretaría es para quien atiende la oficina, y el Editor no los ve. Además, nadie se inscribe sin aceptar el aviso de privacidad, y se guarda a qué versión dijo que sí."
     }
   ]
 }

@@ -1,8 +1,7 @@
 # 2. Entrar al panel
 
 El panel es la parte del sistema donde el equipo trabaja. Está detrás de una
-contraseña y no se anuncia en el menú del sitio: quien visita la página de la
-parroquia no tiene por qué encontrárselo.
+contraseña y no aparece en el menú del sitio.
 
 ## Dónde está la puerta
 
@@ -11,8 +10,7 @@ Hay dos formas de llegar, y las dos terminan en la misma pantalla:
 - **Desde el sitio**, hasta abajo de cualquier página, en la última línea del
   pie: el enlace **Acceso**.
 - **Escribiendo la dirección**, agregando `/admin` al final de la dirección de
-  la parroquia. Conviene guardarla en los favoritos del navegador: es la que se
-  usa todos los días.
+  la parroquia. Puedes guardarla en los favoritos del navegador.
 
 Si entras a cualquier dirección del panel sin haber iniciado sesión, el sistema
 te manda aquí; y si ya habías entrado, te lleva directo a tu pantalla de inicio
@@ -31,7 +29,7 @@ portada del sitio. Pide dos cosas:
   que sea el mismo con el que está registrada la cuenta.
 - **Contraseña.** La tuya, de al menos ocho caracteres.
 
-Y ya. No hay nada más que llenar. El enlace de abajo, **Volver al sitio**,
+El enlace de abajo, **Volver al sitio**,
 regresa a la página pública.
 
 ### Si no te deja entrar
@@ -39,9 +37,7 @@ regresa a la página pública.
 ![El aviso cuando los datos no coinciden](img/acceso-error.webp)
 
 El mensaje siempre dice lo mismo —**«Correo o contraseña incorrectos»**— aunque
-el correo esté bien escrito y solo hayas fallado la contraseña. Es a propósito:
-si el sistema dijera «esa contraseña no es», estaría confirmándole a cualquiera
-que ese correo sí tiene cuenta en la parroquia.
+el correo esté bien escrito y solo hayas fallado la contraseña.
 
 Tres cosas que suelen ser la causa:
 
@@ -50,8 +46,7 @@ Tres cosas que suelen ser la causa:
 2. **Mayúsculas en la contraseña**: distingue entre `Paz2026` y `paz2026`. El
    correo, en cambio, da igual cómo se escriba.
 3. **La cuenta está desactivada.** Una cuenta inactiva no entra, aunque la
-   contraseña sea la correcta, y el aviso que ves es el mismo. Si alguien de la
-   parroquia dejó su encargo y luego volvió, es lo primero que hay que revisar.
+   contraseña sea la correcta, y el aviso que ves es el mismo.
 
 ### Si olvidaste tu contraseña
 
@@ -82,7 +77,7 @@ es lo del perfil que elegiste, ni más ni menos.
 No hay que cerrar sesión para cambiarte: en el menú de tu nombre, arriba a la
 derecha, está **Cambiar de perfil**. Más abajo, en «Tu menú», se ve cómo.
 
-El capítulo 4 explica por qué existe esto y cuándo conviene pedirlo.
+El capítulo 4 explica los perfiles adicionales.
 
 ## La barra de arriba
 
@@ -122,17 +117,12 @@ adicional, salvo el que ya está activo— y un botón **Usar** junto a cada una
 
 ![El modal para cambiar de perfil](img/acceso-cambiar-perfil.webp)
 
-El cambio es inmediato y no vuelve a pedir contraseña: la sesión ya demostró
-quién eres, así que solo se actualiza el rol y el alcance con el que
-trabajas, sin tocar lo demás. Queda en la bitácora, igual que un inicio de
-sesión.
+El cambio es inmediato y no vuelve a pedir contraseña. Queda en la bitácora.
 
 ## Cerrar sesión
 
-Vale la pena tomarlo en serio en la computadora de la oficina, que usan
-varias personas: mientras tu sesión siga abierta, quien se siente después
-trabaja **con tu nombre**, y todo lo que haga quedará registrado como hecho por
-ti en la bitácora del sistema.
+En una computadora compartida, cierra tu sesión al terminar: mientras siga
+abierta, lo que se haga queda registrado a tu nombre.
 
 La sesión también se cierra sola al cerrar el navegador. Cerrar la pestaña no
 basta.

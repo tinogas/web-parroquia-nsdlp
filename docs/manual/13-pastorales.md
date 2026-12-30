@@ -16,7 +16,7 @@ tarjeta lleva el nombre, quién coordina y dos botones: **Panel básico** y
 **Editar**.
 
 Hay hasta **tres niveles**: la comisión, sus dimensiones y, dentro de una
-dimensión, sus grupos. Hoy el único caso es **Piedad Popular**, una dimensión
+dimensión, sus grupos. Por ejemplo, **Piedad Popular** es una dimensión
 de Litúrgica que agrupa a Llama del Amor, Rosario Diario, Sábado Comunitario
 y Viernes de Reparación. En el listado, la tarjeta de cada grupo aparece
 justo después de la de su dimensión y dice «Dentro de Piedad Popular».
@@ -25,8 +25,7 @@ justo después de la de su dimensión y dice «Dentro de Piedad Popular».
 
 Una **comisión** es una pastoral como cualquier otra, con su ficha y quien
 la coordina; lo que la hace comisión es que otras la tienen marcada como su
-«comisión padre». Y eso tiene una consecuencia práctica que conviene recordar:
-quien coordina una comisión recibe también lo que publican hacia dentro las
+«comisión padre». Quien coordina una comisión recibe también lo que publican hacia dentro las
 pastorales que agrupa.
 
 ### El mapa de pastorales para imprimir
@@ -37,9 +36,7 @@ El botón **"Imprimir mapa"** del listado abre en una pestaña aparte un árbol
 de la jerarquía completa, listo para imprimir o guardar como PDF: cada
 Comisión encabeza su bloque y, indentadas debajo con una guía vertical, sus
 dimensiones —Litúrgica con Coros, MESC, Proclamadores…— y, un escalón más
-adentro, los grupos de una dimensión, cada una con quién la coordina al lado. No es un árbol de cajitas conectadas por líneas como el del
-organigrama: con Comisiones de hasta seis hijas, una hoja no alcanzaría a lo
-ancho.
+adentro, los grupos de una dimensión, cada una con quién la coordina al lado.
 
 ## La ficha
 
@@ -77,11 +74,9 @@ Se abre con **Editar**. Es la que alimenta la página pública de la pastoral.
   no tiene ficha en el equipo pastoral: su nombre se suma al final de los
   elegidos.
 - **Correo de la pastoral** y **teléfono de contacto**. Se publican en su
-  página. **El correo es de la pastoral, no de quien la coordina**: se escribe
-  a mano a propósito, para que sobreviva a los relevos en vez de publicar el
-  correo personal de quien esté al frente hoy.
-- **Reunión**: el lugar, junto al día y la hora de arriba. Es lo que la gente
-  busca cuando quiere acercarse.
+  página. **El correo es de la pastoral**, no de quien la coordina, y se escribe
+  a mano.
+- **Reunión**: el lugar, junto al día y la hora de arriba.
 - **Acepta voluntarios**, una palomita que lo dice en su página.
 - **Orden**, para colocarla dentro de su comisión.
 - **Documentos**, que se suben aquí y se descargan desde su página.
@@ -90,13 +85,10 @@ Se abre con **Editar**. Es la que alimenta la página pública de la pastoral.
 
 ![El panel básico de una pastoral](img/pastorales-panel.webp)
 
-Es la pantalla de trabajo de la pastoral, y la que hace que una pastoral nueva
-pueda operar **sin que nadie escriba una línea de código**. Tiene cuatro
-partes:
+Es la pantalla de trabajo de la pastoral. Tiene cuatro partes:
 
 **Los tres accesos**: Avisos, Eventos y Cursos, cada uno con un **+** para
-crear uno nuevo ya asignado a esta pastoral. Es el atajo que evita tener que
-acordarse de elegir la pastoral en el formulario.
+crear uno nuevo ya asignado a esta pastoral.
 
 **Documentos descargables.** Los mismos de la ficha, aquí a la mano: se agregan
 y se quitan sin salir de esta pantalla. Son los que la gente baja desde la
@@ -123,7 +115,7 @@ WhatsApp abre la conversación de esa persona **con el texto ya puesto**.
 Escribir `{nombre}` en el mensaje lo sustituye por el nombre de pila de cada
 quien.
 
-Dos cosas que conviene saber de ese cuadro: **enviar sigue siendo un clic tuyo,
+En ese cuadro, **enviar sigue siendo un clic tuyo,
 uno por persona** —el sistema no manda nada solo—, y **el texto no se guarda en
 ningún lado**: es un borrador del navegador, no un ajuste del sitio.
 
@@ -135,8 +127,8 @@ lleva a él. Esos módulos son los capítulos 15 a 18.
 
 ![El cuadro del enlace personal](img/enlace-personal.webp)
 
-Casi nadie de una pastoral tiene cuenta en el panel, y no hace falta: para
-enterarse de lo suyo basta su **enlace personal**. Es una dirección que es solo
+Quien no tiene cuenta en el panel puede ver lo de su pastoral con su **enlace
+personal**. Es una dirección que es solo
 suya; la abre en su teléfono, sin usuario ni contraseña, y ve su página en la
 parroquia.
 
@@ -205,7 +197,6 @@ Se crea desde el listado, se llena su ficha y, desde ese momento, **ya tiene su
 panel básico**: sus avisos, sus eventos, sus cursos y sus documentos, sin más
 trámite.
 
-Lo que no ocurre solo es que aparezca como entrada propia en el menú lateral
-del panel, junto a MESC o Catequesis. Eso hoy no se activa desde el panel: es
-un cambio que hay que pedirle a quien lleva el sistema. La pastoral funciona
-igual mientras tanto; se entra por Parroquia → Pastorales → Panel básico.
+Para que aparezca como entrada propia en el menú lateral del panel, pídelo a
+quien lleva el sistema. Mientras tanto se entra por Parroquia → Pastorales →
+Panel básico.

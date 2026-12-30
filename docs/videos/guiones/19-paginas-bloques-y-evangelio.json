@@ -6,7 +6,7 @@
   "escenas": [
     {
       "imagen": "panel-menu",
-      "texto": "La sección Contenido del menú tiene cuatro módulos, cada uno para una cosa distinta: los textos del sitio, las páginas, el menú del sitio y el evangelio del día."
+      "texto": "La sección Contenido del menú tiene cinco módulos, cada uno para una cosa distinta: los textos del sitio, las páginas, el menú del sitio, la portada y el evangelio del día."
     },
     {
       "imagen": "bloques-lista",
@@ -14,8 +14,13 @@
     },
     {
       "imagen": "bloques-lista",
-      "texto": "Aquí no se crean ni se borran: la lista viene dada, porque cada uno tiene su hueco reservado en una página concreta. Lo que se hace es editarlos, y al abrir uno, el panel te dice dónde aparece.",
-      "foco": [0.21, 0.08, 0.98, 0.45]
+      "texto": "Aquí no se crean ni se borran: la lista viene dada. Lo que se hace es editarlos, y al abrir uno, el panel te dice dónde aparece.",
+      "foco": [
+        0.21,
+        0.08,
+        0.98,
+        0.45
+      ]
     },
     {
       "imagen": "publico-nosotros",
@@ -23,23 +28,43 @@
     },
     {
       "imagen": "publico-inicio-avisos",
-      "texto": "Dos textos de la portada cambiaron con el rediseño del sitio. Presentación es el que va debajo del lema, en la cabecera de la portada. Mientras esté vacío, sale un texto de bienvenida fijo.",
-      "foco": [0, 0.04, 0.7, 0.56]
+      "texto": "En la portada, el texto Presentación es el que va debajo del lema, en la cabecera. Mientras esté vacío, sale un texto de bienvenida fijo.",
+      "foco": [
+        0,
+        0.04,
+        0.7,
+        0.56
+      ]
     },
     {
       "imagen": "publico-inicio-avisos",
-      "texto": "Bienvenida, en cambio, ya no se muestra en ninguna parte. Si quieres un saludo del párroco en la portada, escríbelo en Presentación.",
-      "foco": [0.24, 0.2, 0.68, 0.56]
+      "texto": "El texto Bienvenida no se muestra en el sitio. Un saludo del párroco se escribe en Presentación.",
+      "foco": [
+        0.24,
+        0.2,
+        0.68,
+        0.56
+      ]
     },
     {
       "imagen": "bloques-lista",
       "texto": "Cada texto tiene su título, su contenido, con el editor de texto, y un interruptor de activo. Apagado, la sección simplemente no se dibuja en el sitio, sin dejar un hueco vacío.",
-      "foco": [0.21, 0.66, 0.98, 1]
+      "foco": [
+        0.21,
+        0.66,
+        0.98,
+        1
+      ]
     },
     {
       "imagen": "bloques-lista",
-      "texto": "El listado muestra además la última edición de cada texto, que es la forma rápida de ver qué lleva años sin tocarse.",
-      "foco": [0.7, 0.24, 0.98, 0.68]
+      "texto": "El listado muestra además la última edición de cada texto.",
+      "foco": [
+        0.7,
+        0.24,
+        0.98,
+        0.68
+      ]
     },
     {
       "imagen": "paginas-lista",
@@ -47,28 +72,53 @@
     },
     {
       "imagen": "paginas-lista",
-      "texto": "Cada página tiene su título, su contenido y su dirección, que es la parte final del enlace. Se genera sola a partir del título y se puede corregir, pero conviene dejarla quieta una vez publicada: si alguien ya la compartió, cambiarla rompe ese enlace.",
-      "foco": [0.21, 0.2, 0.6, 0.36]
+      "texto": "Cada página tiene su título, su contenido y su dirección, que es la parte final del enlace. Se genera sola a partir del título y se puede corregir. No la cambies una vez publicada, porque los enlaces compartidos dejan de funcionar.",
+      "foco": [
+        0.21,
+        0.2,
+        0.6,
+        0.36
+      ]
     },
     {
       "imagen": "paginas-lista",
       "texto": "También lleva un resumen para buscadores, de dos líneas, que es lo que Google muestra debajo del título. Y tiene su orden y la casilla Publicada: mientras no esté publicada, su dirección responde como no encontrada.",
-      "foco": [0.5, 0.2, 0.98, 0.36]
+      "foco": [
+        0.5,
+        0.2,
+        0.98,
+        0.36
+      ]
     },
     {
       "imagen": "editor-imagen",
       "texto": "Los textos largos del panel se escriben con el mismo editor: páginas, textos del sitio, avisos, eventos, cursos, sacramentos y el evangelio. Su barra tiene negrita, cursiva y subrayado, título y subtítulo, listas, enlaces, y el botón Insertar imagen.",
-      "foco": [0.22, 0.36, 0.72, 0.46]
+      "foco": [
+        0.22,
+        0.36,
+        0.72,
+        0.46
+      ]
     },
     {
       "imagen": "editor-imagen",
       "texto": "Para poner una imagen, deja el cursor donde la quieres, toca Insertar imagen y elige la foto. El panel te pide una descripción corta, que es lo que escucha quien usa un lector de pantalla. La imagen se sube y aparece en el texto; luego guardas el formulario como siempre.",
-      "foco": [0.22, 0.36, 0.72, 0.9]
+      "foco": [
+        0.22,
+        0.36,
+        0.72,
+        0.9
+      ]
     },
     {
       "imagen": "editor-imagen",
-      "texto": "Se aceptan fotos JPG, PNG, WebP y GIF de hasta cuatro megas, y si es muy ancha, el sistema la reduce sola. En el sitio se ve completa y centrada. Y si un día el botón no responde, recarga la página: el navegador guarda una copia del editor y a veces tarda en enterarse de que cambió.",
-      "foco": [0.22, 0.36, 0.72, 0.9]
+      "texto": "Se aceptan fotos JPG, PNG, WebP y GIF de hasta cuatro megas, y si es muy ancha, el sistema la reduce sola. En el sitio se ve completa y centrada. Si el botón no responde, recarga la página.",
+      "foco": [
+        0.22,
+        0.36,
+        0.72,
+        0.9
+      ]
     },
     {
       "imagen": "menu-sitio",
@@ -77,7 +127,20 @@
     {
       "imagen": "menu-sitio",
       "texto": "Cada renglón tiene su interruptor para mostrarlo u ocultarlo, flechas para subirlo o bajarlo, y un campo para cambiarle el nombre; vacío, se usa el de siempre. Inicio va siempre primero y Contacto siempre al final. Nada cambia en el sitio hasta que tocas Guardar menú.",
-      "foco": [0.2, 0.16, 1, 0.9]
+      "foco": [
+        0.2,
+        0.16,
+        1,
+        0.9
+      ]
+    },
+    {
+      "imagen": "menu-sitio",
+      "texto": "También se pueden armar submenús: con Nuevo menú o submenú se le pone nombre, y en Cuelga de se elige debajo de cuál va."
+    },
+    {
+      "imagen": "portada-panel",
+      "texto": "En Portada se decide qué franjas salen en la página de inicio y en qué orden. Cada una se sube, se baja o se oculta; la cabecera va siempre primero."
     },
     {
       "imagen": "evangelio-lista",
@@ -86,27 +149,52 @@
     {
       "imagen": "evangelio-lista",
       "texto": "En el evangelio va la cita y el texto. No hace falta escribir Evangelio arriba: la portada pone esa etiqueta sola. Lo mismo con la reflexión: escribir Reflexión al principio hace que se lea dos veces.",
-      "foco": [0.21, 0.22, 0.66, 0.58]
+      "foco": [
+        0.21,
+        0.22,
+        0.66,
+        0.58
+      ]
     },
     {
       "imagen": "evangelio-lista",
-      "texto": "La reflexión es opcional, y a propósito: hay días en que no da tiempo de escribirla, y el evangelio debe poder salir igual. Y mientras Publicado esté apagado, la entrada no aparece en el sitio.",
-      "foco": [0.64, 0.2, 0.98, 0.58]
+      "texto": "La reflexión es opcional. Mientras Publicado esté apagado, la entrada no aparece en el sitio.",
+      "foco": [
+        0.64,
+        0.2,
+        0.98,
+        0.58
+      ]
     },
     {
       "imagen": "publico-inicio-completa",
       "texto": "Cuando hay una entrada publicada para hoy, aparece en la portada, justo antes de los horarios, en dos columnas: el evangelio a la izquierda y la reflexión a la derecha.",
-      "foco": [0, 0.162, 1, 0.233]
+      "foco": [
+        0,
+        0.162,
+        1,
+        0.233
+      ]
     },
     {
       "imagen": "publico-inicio-completa",
       "texto": "Si los textos son largos, cada columna enseña sus primeras líneas y un botón Leer completo. Y si no hay entrada para hoy, la portada sencillamente no dibuja esa sección.",
-      "foco": [0, 0.175, 1, 0.233]
+      "foco": [
+        0,
+        0.175,
+        1,
+        0.233
+      ]
     },
     {
       "imagen": "evangelio-lista",
       "texto": "Y como la portada solo enseña la de hoy, puedes dejar preparadas las entradas de varios días y que vayan saliendo, cada una en su fecha.",
-      "foco": [0.21, 0.2, 0.98, 0.58]
+      "foco": [
+        0.21,
+        0.2,
+        0.98,
+        0.58
+      ]
     }
   ]
 }

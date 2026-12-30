@@ -7,7 +7,7 @@ publicados o no, a la agenda interna del equipo.
 **Menú:** Comunicación → Eventos.
 
 Arriba hay tres pestañas, que son tres maneras de ver los mismos eventos:
-**Lista**, **Calendario** y **Propuestas** del año que viene. Las dos últimas
+**Lista**, **Calendario** y **Propuestas Anuales**. Las dos últimas
 se explican más abajo.
 
 ## El listado
@@ -16,11 +16,9 @@ se explican más abajo.
 
 Como el de avisos, pero con **más filtros, y todos se combinan**:
 
-- **El estado**, en la fila de botones: *Todos*, *Publicados*, *Borradores*.
+- **El estado**, en la fila de botones: *Todos*, *Borradores*, *Autorizados* y *Publicados*.
 - **La pastoral** y **la sede**, cada una en su selector.
-- **Día, mes y año**, en tres selectores sueltos. Son los que más se usan: la
-  agenda de la parroquia tiene cientos de eventos cargados, y casi siempre se
-  busca «lo de este mes». Se eligen y se pulsa **Filtrar**.
+- **Día, mes y año**, en tres selectores sueltos. Se eligen y se pulsa **Filtrar**.
 
 Cada renglón dice el título —con la pastoral y la sede en dos etiquetas
 debajo—, la fecha con su hora, el lugar y el estado. A la derecha, el lápiz
@@ -55,14 +53,13 @@ lo general.
 
 La pestaña **Calendario** enseña los eventos **igual que el calendario del
 sitio** —con sus vistas de *Día*, *Semana*, *Mes* y *Año*, y las flechas para
-ir al periodo anterior o al siguiente—, pero con una diferencia que es la razón
-de que exista: **aquí también salen los borradores**. Se distinguen por el
+ir al periodo anterior o al siguiente—. Además, **aquí también salen los borradores**. Se distinguen por el
 **borde punteado**; lo publicado va lleno.
 
 Encima están los filtros:
 
-- **Todos / Publicados / Borradores.** Con *Borradores* queda solo lo que
-  todavía no se anuncia: lo que las pastorales tienen propuesto.
+- **Todos / Borradores / Autorizados / Publicados.** Con *Borradores* queda solo lo que
+  las pastorales tienen propuesto y falta autorizar.
 - **Pastoral** y **Sede**, para quedarse con lo de una comunidad.
 
 Para ir lejos sin dar clic mes por mes, junto a las flechas están los
@@ -79,10 +76,6 @@ Al pasar el ratón por una casilla se ve de qué pastoral es, y con un clic se
 abre su formulario. **Solo es enlace lo que puedes editar**: lo de las demás
 pastorales se ve, pero no lleva a ninguna parte. Es la misma regla de la
 agenda interna (capítulo 8): aquí se mira todo, y se toca lo tuyo.
-
-> La diferencia con la **Agenda** es que aquí solo hay eventos —la agenda
-> junta también los cursos— y que el filtro de borradores es de verdad: la
-> agenda los atenúa, este calendario puede quedarse solo con ellos.
 
 **Borrador, autorizado, publicado.** Todo evento nace en borrador. El
 administrador lo **autoriza** (el párroco revisa y él lo marca) y hasta entonces
@@ -107,19 +100,15 @@ pantalla para revisarlas antes de publicarlas.
 **Arriba, tres números:** cuántas fechas hay propuestas, cuántas pastorales ya
 propusieron algo y **cuántas no tienen ninguna fecha todavía**; con **Ver
 cuáles** sale la lista, que es la de a quién hay que recordarle. Las Comisiones
-no cuentan en esa lista, porque casi nunca programan a su nombre: lo hacen sus
-dimensiones.
+no cuentan en esa lista.
 
 **Los filtros:**
 
 - **Año.** Salen los años que tienen eventos, el actual y el siguiente. El
   botón **+** abre uno más; en cuanto le capturas una fecha, se queda en la
   lista y aparece el botón del que sigue.
-- **Año.** Por omisión, el que viene. Se puede ver también el actual, el
-  anterior o los siguientes.
-- **Mostrar.** Por omisión *Solo borradores*, que son las propuestas. Con
-  *Borradores y publicados* se ve el año completo, y con *Solo publicados*,
-  lo que ya se anunció.
+- **Mostrar.** Por omisión *Todos*; también *Solo borradores*, *Solo autorizados* y
+  *Solo publicados*. Se abre en el año que viene.
 - **Sede**, si la parroquia tiene más de una.
 - **Imprimir**, para llevar la tabla a la reunión de planeación.
 
@@ -164,7 +153,7 @@ clic, se enciende **Publicado** y se guarda.
 
 > **Un evento de varios días se marca en todos sus días.** Si pones inicio el
 > viernes y fin el domingo, aparece el viernes, el sábado y el domingo, no solo
-> el primer día. Es lo que se espera de un retiro o de un triduo.
+> el primer día.
 
 ### De quién es
 
@@ -176,21 +165,18 @@ clic, se enciende **Publicado** y se guarda.
   permite que el calendario del sitio se pueda filtrar por comunidad.
 - **Imagen.** La foto de la tarjeta en el sitio.
 - **Color en el calendario.** El color con el que se dibuja su casilla, tanto
-  en el calendario del sitio como en la agenda interna. Sirve para distinguir
-  de un vistazo lo de una pastoral, o para separar lo ordinario de lo
-  extraordinario. Si no lo tocas, va el azul de la casa.
+  en el calendario del sitio como en la agenda interna. Si no lo tocas, va el azul de la casa.
 
-### Publicar
+### Autorizar y publicar
 
-Los eventos **no tienen los tres escalones de los avisos**: llevan un solo
-interruptor, **Publicado**, con dos posiciones. Apagado es borrador —lo ve el
-equipo en la agenda interna y en el calendario y las propuestas de Eventos,
-nadie más—; encendido sale en el calendario del
-sitio. **En un evento nuevo viene encendido**: si todavía no quieres que se vea,
-apágalo antes de guardar.
+Un evento pasa por tres estados: **borrador**, **autorizado** y **publicado**.
 
-Si tu cuenta no puede publicar, el interruptor no aparece: lo que captures
-queda en borrador hasta que alguien con permiso lo publique.
+- **Autorizado** lo enciende solo el administrador.
+- **Publicado** lo saca al calendario del sitio. Quien no es administrador no puede
+  encenderlo hasta que el evento esté autorizado. Si el administrador publica, queda
+  autorizado.
+- **Un evento nuevo, o una copia, nace en borrador**: lo ve el equipo en la agenda interna y
+  en Eventos, nadie de fuera.
 
 ### En la portada
 
@@ -234,12 +220,12 @@ borrarlo, y el bote de basura lo elimina, preguntando antes.
 
 ### Duplicar: el mismo evento en otra fecha
 
-Como en cualquier calendario. Cuando un evento se repite con otra fecha —el
+Cuando un evento se repite con otra fecha —el
 retiro de cada trimestre, la junta mensual, la fiesta del año que viene— no
 hace falta capturarlo de nuevo: el botón de las **dos hojas** en el renglón
 de la lista, o **Duplicar** arriba del formulario de un evento, abre un
 evento **nuevo** ya lleno con todo lo del original: título, horario, lugar,
-descripción, pastoral, sede, color, imagen, si va publicado y, si quien duplica
+descripción, pastoral, sede, color, imagen (la copia **nace en borrador**) y, si quien duplica
 administra el sitio o es editor, si va destacado o con cuenta regresiva.
 
 - Solo hay que **poner la nueva fecha de inicio**. El cursor ya está ahí, y
@@ -257,6 +243,15 @@ administra el sitio o es editor, si va destacado o con cuenta regresiva.
 Para algo que se repite todas las semanas —la misa, la hora santa, el ensayo
 del coro— **no se capturan eventos uno por uno**: eso son horarios, y viven en
 Parroquia → Horarios, que es el capítulo 11.
+
+## Importar la agenda desde una hoja de cálculo
+
+![Importar la agenda](img/eventos-importar.webp)
+
+Para capturar muchas fechas de una vez, **Importar agenda** recibe un archivo CSV. Lo ven el
+administrador y el editor. Las columnas **fecha** y **titulo** son obligatorias; las demás
+(fecha_fin, hora, hora_fin, lugar, pastoral, tipo, descripcion, omitir, revisar) son
+opcionales. Primero se revisa en pantalla y después se guarda: entra como borrador.
 
 ## Avisos en la campanita
 
@@ -295,8 +290,6 @@ impresa»** permite:
 
 Lo que dura varios días sale como una barra, igual que «Oficina Cerrada». Si
 algo no cabe en su cuadro, se marca en rojo en la pantalla.
-
-La columna de actividades semanales todavía no se llena.
 
 ### Actividades semanales, portada y demás páginas
 

@@ -19,7 +19,7 @@
     },
     {
       "imagen": "panel-inicio",
-      "texto": "Casi todo el manual es del panel, pero conviene empezar por el capítulo uno, que enseña el sitio terminado: así sabrás dónde acaba lo que captures."
+      "texto": "Casi todo el manual es del panel. El capítulo uno enseña el sitio terminado."
     },
     {
       "imagen": "panel-menu",
@@ -35,7 +35,7 @@
     },
     {
       "imagen": "publico-inicio",
-      "texto": "Y las pantallas cambian con el tiempo. Si alguna no coincide con lo que tienes enfrente, avísale a quien lleva el sistema, para mantener el manual al día.",
+      "texto": "Si alguna pantalla no coincide con lo que tienes enfrente, avisa a quien lleva el sistema.",
       "foco": [0.45, 0.12, 0.88, 0.68]
     }
   ]

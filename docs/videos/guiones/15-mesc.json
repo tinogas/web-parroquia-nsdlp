@@ -6,31 +6,51 @@
   "escenas": [
     {
       "imagen": "mesc-visitas",
-      "texto": "MESC es el primero de los cuatro módulos que tienen pastorales concretas, y está en Pastorales, MESC. Lleva dos cosas a la vez: quiénes son los ministros y cuándo sirve cada uno, y a quién se le lleva la comunión a su casa."
+      "texto": "MESC está en Pastorales, MESC. Lleva dos cosas a la vez: quiénes son los ministros y cuándo sirve cada uno, y a quién se le lleva la comunión a su casa."
     },
     {
       "imagen": "mesc-visitas",
       "texto": "Solo entran quienes administran esta pastoral. El permiso de ver MESC lo tienen todos los coordinadores, pero no basta: hay que administrar esta pastoral en concreto. El capítulo cuatro lo explica.",
-      "foco": [0.0, 0.55, 0.3, 1.0]
+      "foco": [
+        0.0,
+        0.55,
+        0.3,
+        1.0
+      ]
     },
     {
       "imagen": "mesc-visitas",
-      "texto": "El módulo abre con Visitas a enfermos, la pantalla más delicada de todo el sistema. Lo dice su propio subtítulo: datos de salud, visibles solo aquí.",
-      "foco": [0.21, 0.1, 0.65, 0.45]
+      "texto": "El módulo abre con Visitas a enfermos. Lleva el subtítulo: datos de salud, visibles solo aquí.",
+      "foco": [
+        0.21,
+        0.1,
+        0.65,
+        0.45
+      ]
     },
     {
       "imagen": "mesc-visitas",
       "texto": "Cada visita guarda a quién se visita, su teléfono, su dirección y, si se capturó, su ubicación en el mapa, que es lo que marca el pin azul.",
-      "foco": [0.5, 0.2, 0.98, 0.7]
+      "foco": [
+        0.5,
+        0.2,
+        0.98,
+        0.7
+      ]
     },
     {
       "imagen": "mesc-visitas",
       "texto": "Arriba se filtra entre Activas y Dadas de baja. Cuando alguien mejora o fallece, la visita se da de baja, no se borra.",
-      "foco": [0.21, 0.15, 0.6, 0.45]
+      "foco": [
+        0.21,
+        0.15,
+        0.6,
+        0.45
+      ]
     },
     {
       "imagen": "mesc-visitas",
-      "texto": "Esta lista no sale del panel. No se publica ni se manda por WhatsApp, y solo sale de ahí en la ruta exportada, que se ve más adelante. Es la información de salud y el domicilio de personas mayores o enfermas de la parroquia: de todo lo que guarda el sistema, es lo que más cuidado merece."
+      "texto": "Esta lista no sale del panel. No se publica ni se manda por WhatsApp, y solo sale de ahí en la ruta exportada, que se ve más adelante. Son datos de salud y domicilios."
     },
     {
       "imagen": "mesc-ministros",
@@ -39,17 +59,32 @@
     {
       "imagen": "mesc-ministros",
       "texto": "Queda un campo de nombre corto, cómo se le llama en el rol, y se puede escribir un nombre libre si esa persona todavía no está en el equipo. El interruptor Activo saca a alguien del rol sin borrar su historial.",
-      "foco": [0.55, 0.38, 0.98, 0.8]
+      "foco": [
+        0.55,
+        0.38,
+        0.98,
+        0.8
+      ]
     },
     {
       "imagen": "mesc-ministros",
       "texto": "Cada renglón trae su botón de WhatsApp, y arriba está el Mensaje para todos del capítulo trece: escribes el recordatorio una vez y cada botón abre la conversación con el texto ya puesto.",
-      "foco": [0.22, 0.2, 0.75, 0.4]
+      "foco": [
+        0.22,
+        0.2,
+        0.75,
+        0.4
+      ]
     },
     {
       "imagen": "mesc-ministros",
       "texto": "El botón de la cadena le manda a cada ministro su enlace personal, el del capítulo trece: su página sin contraseña, donde ve sus turnos y el rol del mes, y pide cambios de turno. El nombre corto de esta lista es como lo saludan su página y su mensaje.",
-      "foco": [0.6, 0.4, 0.98, 0.8]
+      "foco": [
+        0.6,
+        0.4,
+        0.98,
+        0.8
+      ]
     },
     {
       "imagen": "mesc-turnos",
@@ -58,57 +93,116 @@
     {
       "imagen": "mesc-turnos",
       "texto": "Arriba hay cuatro botones: Nuevo turno, para agregar uno; Colores litúrgicos, el catálogo de referencia con el que se etiquetan los turnos según el tiempo o la fiesta; Cambios de turno, que se ve enseguida; y el de imprimir.",
-      "foco": [0.21, 0.15, 0.84, 0.27]
+      "foco": [
+        0.21,
+        0.15,
+        0.84,
+        0.27
+      ]
     },
     {
       "imagen": "mesc-turnos",
-      "texto": "Imprimir o Descargar PDF saca la hoja del mes, la que se pega en la sacristía. Es la razón de que este calendario exista: el rol se consulta en papel.",
-      "foco": [0.21, 0.17, 0.42, 0.25]
+      "texto": "Imprimir o Descargar PDF saca la hoja del mes, la que se pega en la sacristía.",
+      "foco": [
+        0.21,
+        0.17,
+        0.42,
+        0.25
+      ]
     },
     {
       "imagen": "mesc-turnos",
       "texto": "Encima del mes está Ver los turnos de. Si eliges un ministro, el calendario deja solo sus turnos y dice cuántos tiene ese mes. El filtro se mantiene al cambiar de mes, y la hoja de imprimir sale con su nombre: así cada quien puede tener su propio calendario.",
-      "foco": [0.22, 0.39, 0.62, 0.48]
+      "foco": [
+        0.22,
+        0.39,
+        0.62,
+        0.48
+      ]
     },
     {
       "imagen": "mesc-turnos",
-      "texto": "En la parte de arriba está el recordatorio de la coordinación: si alguien no puede, consigue el cambio con un compañero y avisa. Ese cambio ya no se queda en el aire: se registra en Cambios de turno.",
-      "foco": [0.21, 0.26, 0.98, 0.38]
+      "texto": "En la parte de arriba está el recordatorio de la coordinación: si alguien no puede, consigue el cambio con un compañero y avisa. El cambio se registra en Cambios de turno.",
+      "foco": [
+        0.21,
+        0.26,
+        0.98,
+        0.38
+      ]
+    },
+    {
+      "imagen": "mesc-importar",
+      "texto": "El rol de un mes también se puede importar desde una hoja de cálculo, con Importar CSV. Pide fecha, descripción y ministros, se revisa antes de guardar y los turnos que ya existen se omiten."
     },
     {
       "imagen": "mesc-cambios",
       "texto": "Cambios de turno es donde quedan escritas las permutas y coberturas que se acuerdan después de armar el rol. El rol original no se toca: el cambio se guarda aparte, y el calendario muestra quién sirve y quién estaba originalmente.",
-      "foco": [0.21, 0.04, 0.98, 0.14]
+      "foco": [
+        0.21,
+        0.04,
+        0.98,
+        0.14
+      ]
     },
     {
       "imagen": "mesc-cambios",
       "texto": "Hay tres tipos. Permuta: los marcados de cada turno toman el turno de los del otro, de la misma fecha o de fechas distintas. Cubre a otro: alguien toma el lugar de otro, sin devolución. Y Se agrega: alguien más se suma a un turno, y nadie sale.",
-      "foco": [0.22, 0.15, 0.98, 0.3]
+      "foco": [
+        0.22,
+        0.15,
+        0.98,
+        0.3
+      ]
     },
     {
       "imagen": "mesc-cambios",
       "texto": "Se elige primero la fecha, y el sistema ofrece los turnos de ese día; luego se marca quién deja el turno y quién entra. La coordinación lo registra directo con Registrar cambio, y se aplica de inmediato en el calendario.",
-      "foco": [0.22, 0.26, 0.98, 0.46]
+      "foco": [
+        0.22,
+        0.26,
+        0.98,
+        0.46
+      ]
     },
     {
       "imagen": "mesc-cambios",
       "texto": "Los ministros también pueden pedir un cambio desde su enlace personal, siempre uno que los incluya. La solicitud le llega a la coordinación arriba de esta pantalla y en la campana. Con Aprobar se aplica; con Rechazar, no. Y quien la pidió ve la respuesta en su página.",
-      "foco": [0.22, 0.6, 0.98, 0.79]
+      "foco": [
+        0.22,
+        0.6,
+        0.98,
+        0.79
+      ]
     },
     {
       "imagen": "mesc-cambios",
       "texto": "Debajo está el historial, con el filtro de año, mes y día, y separado en pestañas: lo registrado por la coordinación, las solicitudes aprobadas y rechazadas, lo deshecho y lo retirado. Cada renglón dice quién lo pidió, quién lo aprobó y cuándo.",
-      "foco": [0.22, 0.48, 0.98, 0.6]
+      "foco": [
+        0.22,
+        0.48,
+        0.98,
+        0.6
+      ]
     },
     {
       "imagen": "mesc-cambios",
       "texto": "Nada se borra: un cambio equivocado se deshace, y el turno vuelve a como estaba. Y lo que ya pasó no se mueve: ningún cambio que toque un turno de antes de hoy se registra, se aprueba ni se deshace.",
-      "foco": [0.22, 0.76, 0.98, 1.0]
+      "foco": [
+        0.22,
+        0.76,
+        0.98,
+        1.0
+      ]
     },
     {
       "imagen": "mesc-turno-cambios",
       "texto": "En el calendario, un turno con cambios lleva el icono de las dos flechas. Al abrirlo, abajo dice quiénes sirven, cuál era el rol original y qué cambios lo tocaron. Las palomitas de arriba siguen siendo el rol original: no hace falta moverlas.",
-      "foco": [0.21, 0.68, 0.98, 1.0]
+      "foco": [
+        0.21,
+        0.68,
+        0.98,
+        1.0
+      ]
     },
     {
       "imagen": "mesc-rutas",
@@ -117,12 +211,22 @@
     {
       "imagen": "mesc-rutas",
       "texto": "Se crean desde Generar ruta: le pones nombre y marcas las visitas que va a incluir, de entre las activas. Si no hay ninguna visita activa, el sistema lo dice y no deja generar una ruta vacía.",
-      "foco": [0.6, 0.1, 0.98, 0.39]
+      "foco": [
+        0.6,
+        0.1,
+        0.98,
+        0.39
+      ]
     },
     {
       "imagen": "mesc-rutas",
-      "texto": "Una vez creada, se puede reordenar, porque el orden es el del recorrido, y exportar: eso es lo que se le pasa a quien va a hacer la vuelta. Ese archivo lleva los mismos datos delicados que la lista, así que se entrega solo a quien hace el recorrido.",
-      "foco": [0.21, 0.18, 0.98, 0.38]
+      "texto": "Una vez creada, se puede reordenar según el recorrido, y exportar: eso es lo que se le pasa a quien va a hacer la vuelta. Ese archivo lleva los mismos datos delicados que la lista, así que se entrega solo a quien hace el recorrido.",
+      "foco": [
+        0.21,
+        0.18,
+        0.98,
+        0.38
+      ]
     }
   ]
 }

@@ -2,16 +2,16 @@
   "capitulo": 2,
   "titulo": "Entrar al panel",
   "subtitulo": "Dónde está la puerta y qué hacer si no te deja pasar",
-  "intro": "Capítulo dos: entrar al panel. En este video verás dónde está la puerta, qué hacer si no te deja pasar y cómo salir sin dejar tu sesión abierta.",
+  "intro": "Capítulo dos: entrar al panel. En este video verás cómo entrar, qué hacer si no te deja pasar y cómo cerrar tu sesión.",
   "escenas": [
     {
       "imagen": "publico-galeria",
-      "texto": "El panel es donde el equipo trabaja. Está detrás de una contraseña y no se anuncia en el menú del sitio. Para llegar, baja hasta el final de cualquier página: en la última línea del pie está el enlace Acceso.",
+      "texto": "El panel es donde el equipo trabaja. Está detrás de una contraseña y no aparece en el menú del sitio. Para llegar, baja hasta el final de cualquier página: en la última línea del pie está el enlace Acceso.",
       "foco": [0.7, 0.9, 0.98, 1.0]
     },
     {
       "imagen": "acceso-login",
-      "texto": "La otra forma es escribir la dirección de la parroquia con diagonal admin al final; guárdala en tus favoritos, porque es la que usarás todos los días. Las dos terminan en esta pantalla, y si ya habías entrado, te mandan directo a tu inicio."
+      "texto": "La otra forma es escribir la dirección de la parroquia con diagonal admin al final. Puedes guardarla en tus favoritos. Las dos terminan en esta pantalla, y si ya habías entrado, te mandan directo a tu inicio."
     },
     {
       "imagen": "acceso-login",
@@ -20,7 +20,7 @@
     },
     {
       "imagen": "acceso-error",
-      "texto": "Si algo no coincide, el mensaje siempre es el mismo, «Correo o contraseña incorrectos», aunque solo hayas fallado la contraseña. Es a propósito: así el sistema no le confirma a nadie qué correos tienen cuenta en la parroquia.",
+      "texto": "Si algo no coincide, el mensaje siempre es el mismo, «Correo o contraseña incorrectos», aunque solo hayas fallado la contraseña.",
       "foco": [0.36, 0.37, 0.64, 0.56]
     },
     {
@@ -57,7 +57,7 @@
     },
     {
       "imagen": "acceso-menu-usuario",
-      "texto": "Y toma en serio cerrar sesión, sobre todo en la computadora de la oficina: mientras tu sesión siga abierta, quien se siente después trabaja con tu nombre, y lo que haga queda registrado como hecho por ti. Cerrar el navegador la cierra; cerrar la pestaña, no.",
+      "texto": "En una computadora compartida, cierra tu sesión al terminar. Mientras siga abierta, lo que se haga queda registrado a tu nombre. Cerrar el navegador la cierra; cerrar la pestaña, no.",
       "foco": [0.82, 0.12, 0.99, 0.25]
     }
   ]

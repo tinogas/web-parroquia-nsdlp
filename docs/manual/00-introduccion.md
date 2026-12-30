@@ -15,22 +15,19 @@ El sistema tiene **dos caras**:
 - **El panel**, que está detrás de una contraseña y es donde el equipo captura
   lo que después aparece en el sitio.
 
-Casi todo este manual es del panel. Lo que ahí se guarda es lo que el visitante
-acaba viendo, así que conviene leer primero el capítulo 1, que enseña el sitio
-terminado, y después los capítulos que explican de dónde sale cada pedazo.
+Casi todo este manual es del panel. El capítulo 1 enseña el sitio terminado.
 
 ## No todos ven lo mismo
 
 El menú del panel se dibuja según lo que cada cuenta tiene permitido: una
 coordinadora de pastoral ve un menú corto y el administrador lo ve completo. Si
 un capítulo describe una pantalla que tú no encuentras, lo más probable es que
-tu cuenta no la tenga. El capítulo 4 explica por qué y quién puede darte
-acceso.
+tu cuenta no la tenga. El capítulo 4 explica quién puede darte acceso.
 
 ## Cómo leer las capturas
 
 Las imágenes son del sistema real, tomadas de la instalación de la parroquia.
-Dos cosas que conviene saber al mirarlas:
+Al mirarlas:
 
 - **Los datos personales están cambiados.** Teléfonos, correos particulares y
   los datos de quien escribe por el formulario de contacto o se inscribe a un
@@ -40,6 +37,5 @@ Dos cosas que conviene saber al mirarlas:
 - **Un recuadro rosa** señala el botón o la zona de la que habla el párrafo de
   al lado.
 
-Las pantallas cambian con el tiempo. Si una captura no coincide del todo con lo
-que tienes enfrente, manda el caso a quien lleva el sistema: el manual se
-rehace entero con un comando y conviene mantenerlo al día.
+Si una captura no coincide con lo que tienes enfrente, avisa a quien lleva el
+sistema.

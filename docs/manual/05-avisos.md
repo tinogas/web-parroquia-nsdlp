@@ -2,8 +2,7 @@
 
 Un aviso es un texto que la parroquia o una pastoral quiere que alguien lea:
 el boletín de la semana, la convocatoria a una reunión, la noticia de que ya
-abrieron las inscripciones. Es el módulo que más se usa y el que conviene
-entender bien, porque **publicar un aviso no es una sola cosa**: se puede
+abrieron las inscripciones. Se puede
 publicar para adentro, para la propia gente de la pastoral, o para todo el
 mundo en el sitio web.
 
@@ -24,7 +23,7 @@ Con el botón azul **Nuevo aviso** se empieza uno.
 
 ![Los tres escalones de publicación](img/avisos-escalon.webp)
 
-Es lo primero que hay que tener claro, y está abajo a la derecha del
+Está abajo a la derecha del
 formulario, bajo el título **Publicación**:
 
 1. **Borrador.** Solo lo ves tú y quien administre esa pastoral. Sirve para
@@ -36,12 +35,11 @@ formulario, bajo el título **Publicación**:
    donde lo ve cualquiera.
 
 Son excluyentes y van en ese orden: no existe «en la página pero no para la
-pastoral». Por eso son tres opciones y no dos palomitas sueltas.
+pastoral».
 
 **Si tu cuenta no puede publicar en el sitio**, el tercer escalón no aparece;
 en su lugar, el formulario te dice que para que salga en la página hace falta
-que lo publique un editor. No es un botón desactivado que hay que adivinar: es
-una frase que explica qué sigue.
+que lo publique un editor.
 
 ## El formulario
 
@@ -56,8 +54,7 @@ aparece.
   sitio y en la campana.
 - **Resumen.** Dos renglones. Es lo que aparece debajo del título en el listado
   y al compartir el aviso. Si lo dejas en blanco, el sistema toma el principio
-  del contenido, así que no es obligatorio pero casi siempre queda mejor
-  escribirlo.
+  del contenido, así que no es obligatorio.
 - **Contenido.** El aviso completo, con el editor de texto: negritas, listas,
   enlaces y también imágenes dentro del texto, con el botón **Insertar imagen**
   (ver el capítulo 19).
@@ -85,8 +82,7 @@ aparece.
   fecha futura, el aviso espera a ese día para aparecer en el sitio; sirve para
   dejar preparado el boletín del domingo.
 - **Visible hasta.** La fecha en que deja de mostrarse, **solo, sin que nadie
-  tenga que despublicarlo**. Es el campo que más trabajo ahorra: la
-  convocatoria de un curso que ya cerró se retira sola. En el listado, lo que
+  tenga que despublicarlo**. En el listado, lo que
   ya pasó de esa fecha aparece marcado como *Vencido*, y deja de contar en la
   campana aunque nadie lo haya abierto.
 
@@ -110,8 +106,7 @@ aparece.
 - **Boletín en PDF.** Solo para los de tipo boletín: el archivo que la gente
   descarga. Al editar aparece un enlace para verlo y una palomita para
   quitarlo.
-- **Destacado.** Lo sube en las listas y lo marca con su insignia. Conviene
-  usarlo con cuentagotas: si todo está destacado, nada lo está.
+- **Destacado.** Lo sube en las listas y lo marca con su insignia. 
 
 Al terminar, **Guardar**. Se vuelve al listado con el aviso en el escalón que
 hayas elegido.

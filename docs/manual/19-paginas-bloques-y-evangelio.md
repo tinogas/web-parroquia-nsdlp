@@ -6,6 +6,7 @@ distinta:
 - **Textos del sitio** (bloques): los párrafos que ya tienen su hueco hecho.
 - **Páginas**: secciones nuevas, con su propia dirección.
 - **Menú del sitio**: qué va en el menú de arriba, en qué orden y con qué nombre.
+- **Portada**: qué franjas salen en la página de inicio y en qué orden.
 - **Evangelio del día**: la lectura y la reflexión de cada día.
 
 ## El editor de texto
@@ -31,7 +32,7 @@ colores ni tipos de letra: el sitio usa los suyos.
 1. Pon el cursor donde quieres la imagen.
 2. Toca el botón **Insertar imagen** (el del cuadrito con montaña) y elige la
    foto de tu computadora o de tu celular.
-3. El panel pide una **descripción corta**. Es opcional, pero conviene: es lo
+3. El panel pide una **descripción corta**. Es opcional: es lo
    que escucha quien usa un lector de pantalla y lo que se muestra si la imagen
    no carga. Algo como «Cartel de la kermés 2026».
 4. La imagen se sube y aparece en el texto. Sigue escribiendo debajo.
@@ -53,23 +54,21 @@ Son los textos sueltos que el sitio tiene repartidos: la presentación de la
 portada, la historia de la parroquia, la misión, la visión, las ligas de
 interés, la introducción de la página de sacramentos.
 
-Dos de la portada cambiaron con el rediseño del sitio:
+En la portada:
 
 - **Presentación** es el texto que va debajo del lema, en la cabecera de la
   portada. Mientras esté vacío, sale un texto de bienvenida fijo.
-- **Bienvenida** ya no se muestra en ninguna parte. Si se quiere un saludo del
-  párroco en la portada, se escribe en **Presentación**.
+- **Bienvenida** no se muestra en el sitio. Un saludo del párroco se escribe en
+  **Presentación**.
 
-**Aquí no se crean ni se borran**: la lista viene dada, porque cada uno tiene
-su hueco reservado en una página concreta. Lo que se hace es **editarlos**. Al
-abrir uno, el panel dice dónde aparece, para no tener que adivinarlo.
+**Aquí no se crean ni se borran**: la lista viene dada. Lo que se hace es **editarlos**. Al
+abrir uno, el panel dice dónde aparece.
 
 Cada bloque tiene su **título**, su **contenido** —con el editor de texto— y un
 interruptor de **activo**: apagado, la sección simplemente no se dibuja en el
 sitio, sin dejar un hueco vacío.
 
-El listado muestra además **la última edición** de cada texto, que es la forma
-rápida de ver qué lleva años sin tocarse.
+El listado muestra además **la última edición** de cada texto.
 
 ## Páginas
 
@@ -80,8 +79,8 @@ reglamento, la convocatoria de una peregrinación. Cada página tiene:
 
 - **Título.**
 - **Dirección.** La parte final de la URL —`/pagina/reglamento`—, que se genera
-  sola a partir del título y se puede corregir. Conviene dejarla quieta una vez
-  publicada: si alguien ya la compartió, cambiarla rompe ese enlace.
+  sola a partir del título y se puede corregir. No la cambies una vez
+  publicada: los enlaces ya compartidos dejan de funcionar.
 - **Contenido**, con el editor.
 - **Resumen para buscadores.** Dos líneas: es lo que Google muestra debajo del
   título.
@@ -132,6 +131,8 @@ cambia el menú.
 
 ## Portada
 
+![La portada en el panel](img/portada-panel.webp)
+
 **Contenido → Portada** decide en qué orden salen los bloques de la página
 principal y cuáles se ven. La cabecera (o el carrusel) va siempre primero; lo
 demás —mensaje del párroco, evangelio, horarios, fiesta y cuentas regresivas,
@@ -159,13 +160,11 @@ sección.
 Cada entrada tiene:
 
 - **Fecha.** Una por día. Si ya existe una entrada para esa fecha, **se
-  actualiza en vez de crear otra**, así que no hay manera de acabar con dos
-  evangelios del mismo día.
+  actualiza en vez de crear otra**.
 - **Evangelio.** La cita y el texto. No hace falta escribir «EVANGELIO» arriba:
   la portada pone esa etiqueta sola. Lo mismo con la reflexión: escribir
   «REFLEXIÓN:» al principio hace que se lea dos veces.
-- **Reflexión.** Opcional, y a propósito: hay días en que no da tiempo de
-  escribirla, y el evangelio debe poder salir igual.
+- **Reflexión.** Opcional.
 - **Publicado.** Mientras esté apagado, no aparece en el sitio. La portada
   enseña solo la entrada **de hoy**, así que se pueden dejar preparadas y
   publicadas las de varios días: cada una sale sola en su fecha.

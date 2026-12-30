@@ -4,10 +4,6 @@ Esta es la cara que ve cualquiera: no pide contraseña, no distingue entre
 quien entra desde la parroquia y quien llega de fuera, y solo muestra lo que
 el equipo haya marcado como publicado.
 
-Vale la pena empezar por aquí aunque tu trabajo sea capturar en el panel:
-cada pantalla del panel existe para llenar un pedazo de estas páginas, y es
-más fácil entenderlas sabiendo dónde acaban.
-
 En cada sección viene una línea **«Se llena desde…»** con la ruta del panel
 que la alimenta. Esos capítulos se explican más adelante.
 
@@ -17,8 +13,7 @@ que la alimenta. Esos capítulos se explican más adelante.
 
 Siempre visible, arriba, en todas las páginas, en azul noche. A la izquierda el
 escudo y el nombre de la parroquia —que llevan a la portada—, y a la derecha las
-secciones y un botón de **Contacto**, destacado en dorado porque es la acción
-que más se busca. Al bajar por la página, la barra se queda arriba y toma una
+secciones y un botón de **Contacto**, destacado en dorado. Al bajar por la página, la barra se queda arriba y toma una
 sombra suave para separarse del contenido.
 
 El menú no es fijo: cualquier sección se puede apagar sin borrar nada, desde
@@ -40,10 +35,14 @@ sola columna. Todo lo que se describe aquí funciona igual en un celular.
 Es lo primero que ve quien llega. Está hecha de franjas a todo lo ancho, cada
 una con su fondo, y **cada franja se dibuja solo si tiene algo que mostrar**: si
 un día no hay evangelio publicado o no hay eventos próximos, esa franja
-sencillamente no aparece, sin dejar hueco. De arriba abajo:
+sencillamente no aparece, sin dejar hueco.
 
-**La cabecera.** Una ilustración del templo al atardecer, con el Cerro de la
-Campana al fondo. Debajo, a todo lo ancho y en letra grande, el lema *Una
+El orden de las franjas y cuáles se muestran se deciden en **Contenido → Portada** (la
+cabecera va siempre primero). Arriba puede ir además el **Mensaje del párroco**, un video.
+Este es el orden de fábrica:
+
+**La cabecera.** La **imagen de portada** que se carga en Configuración → Identidad; si no
+hay ninguna, una ilustración del templo al atardecer, con el Cerro de la Campana al fondo. Debajo, a todo lo ancho y en letra grande, el lema *Una
 comunidad en camino hacia la santidad*, y bajo él dos columnas: a la izquierda
 el decanato, la arquidiócesis y los centros de la parroquia («Una parroquia: Villa Bonita y 2
 Centros: San Pío y Jesús el Señor»); en medio una presentación
@@ -56,9 +55,7 @@ que bajan a esas franjas de la misma portada; y a la derecha el recuadro de
 **El recuadro de avisos.** Los cuatro avisos más recientes que estén publicados
 en el sitio y vigentes, cada uno con una miniatura de su imagen como referencia
 —o el ícono de su tipo, si no tiene—, su fecha y su título. Al tocar cualquiera
-se abre el aviso completo, y arriba del recuadro está **Ver todos**. Es lo
-primero que se lee al entrar, así que es el lugar de lo urgente: un cambio de
-horario, una misa especial. Cuando no hay ningún aviso vigente, el recuadro no
+se abre el aviso completo, y arriba del recuadro está **Ver todos**. Cuando no hay ningún aviso vigente, el recuadro no
 aparece y la cabecera vuelve a sus dos columnas. En el celular, el recuadro
 baja debajo de los botones.
 
@@ -81,7 +78,7 @@ primera, la más próxima, va resaltada en azul.
 
 **Evangelio del día.** Cuando el párroco publica la lectura del día, aparece en
 dos columnas: el **Evangelio** a la izquierda y su **Reflexión** a la derecha,
-bajo el título «Evangelio del» y la fecha. Para que la portada no se haga larguísima, cada columna
+bajo el título «Evangelio del» y la fecha. Cada columna
 muestra su título y las primeras líneas, que se desvanecen, y un botón **Leer
 completo** que la despliega; **Mostrar menos** la vuelve a recoger. Si un texto
 es corto, sale completo y sin botón. Si ese día no hay reflexión, el evangelio
@@ -148,8 +145,7 @@ desde dos meses antes, aunque todavía no estén entre los próximos.
 
 **Cursos y Facebook.** Los **Próximos cursos**, las publicaciones recientes de
 la página de Facebook de la parroquia —tal cual las muestra Facebook, sin
-copiar nada a mano— y las **Ligas de interés**. Los avisos ya no van aquí:
-subieron al recuadro de la cabecera.
+copiar nada a mano— y las **Ligas de interés**.
 
 > **Se llena desde:** Comunicación → Cursos,
 > Administración → Configuración (la dirección de Facebook) y Contenido →
@@ -174,9 +170,8 @@ Así se ve la portada entera, con todas esas franjas una debajo de otra:
 
 ![Portada del sitio, de arriba abajo](img/publico-inicio-completa.webp)
 
-> **El bloque «Bienvenida» ya no sale en la portada.** Con el diseño nuevo, el
-> texto de la cabecera es el del bloque **Presentación**. Si se quiere un saludo
-> del párroco, se escribe ahí.
+> Para poner un saludo del párroco en la cabecera, se escribe en el bloque
+> **Presentación**.
 
 ## Quiénes somos
 
@@ -221,12 +216,9 @@ Bonita*, *San Pío*, *Jesús el Señor*— para quedarse con una sola sin recarg
 la página. Si en esa sede no hay nada ese día, la columna lo dice: «Sin
 confesiones este día en esta sede».
 
-Es exactamente la misma sección que aparece en la portada. Los enlaces viejos
-que llevaban a una sede, como `/horarios?centro=3`, siguen funcionando: abren
-con esa ficha ya elegida.
+Es exactamente la misma sección que aparece en la portada.
 
-Los horarios de temporada —San Pío cambia de hora en octubre y en junio— se
-muestran solos según la fecha, de acuerdo con la vigencia que se les capturó.
+Los horarios de temporada se muestran solos según la fecha, de acuerdo con la vigencia que se les capturó.
 
 > **Se llena desde:** Parroquia → Horarios, y las sedes desde Parroquia →
 > Sede y centros.
@@ -241,9 +233,8 @@ abre su ficha, con los requisitos y los documentos a presentar. Al lado, la
 tarjeta de la **oficina parroquial**, con su horario y botones para llamar o
 escribir por WhatsApp.
 
-Es informativo: **no hay formulario de solicitud en línea**. Se decidió así;
-los trámites se hacen en la oficina parroquial, y la página está para que quien
-llegue sepa de antemano qué papeles llevar.
+Es informativo: **no hay formulario de solicitud en línea**. Los trámites se
+hacen en la oficina parroquial.
 
 > **Se llena desde:** Parroquia → Sacramentos, y el texto de arriba desde
 > Contenido → Textos del sitio.
@@ -266,11 +257,10 @@ un recuadro de **Información** con quien la coordina, su horario de reunión y
 su correo. Si es una comisión, arriba aparecen además las pastorales que
 agrupa, con enlace a cada una.
 
-Dos detalles que suelen confundir:
+Además:
 
-- **El correo es de la pastoral, no de quien la coordina.** Se escribe a mano y
-  sobrevive a los relevos, en vez de publicar el correo personal de quien esté
-  al frente hoy.
+- **El correo es de la pastoral**, no de quien la coordina.
+- **Sus fotos.** Si la pastoral tiene álbumes publicados, aparecen en «Álbumes de fotos».
 - **Quien coordina puede ser más de una persona.** Un matrimonio, como en
   Matrimonios, o dos o más personas que no lo son, como en Raíces: salen
   todos sus nombres, con un icono de dos siluetas.
@@ -306,10 +296,10 @@ completo, y su imagen se ve **entera, sin recortar**: nunca más alta que la
 pantalla, así que un cartel vertical cabe completo. Al tocarla se abre en su
 tamaño original. Los más recientes salen también en el recuadro de la portada.
 
-Aquí hay algo importante que el capítulo de Avisos explica a fondo: **no todo
+**No todo
 aviso llega a esta página**. Una pastoral puede publicar un aviso solo hacia
 dentro, para su propia gente, y ese se queda en el panel. A esta página solo
-sale lo que se publicó para el sitio.
+sale lo que se publicó para el sitio. El capítulo de Avisos lo explica.
 
 > **Se llena desde:** Comunicación → Avisos.
 
@@ -331,8 +321,11 @@ Al hacer clic en cualquiera se abre su detalle.
 
 ![Galería](img/publico-galeria.webp)
 
-Las fotografías publicadas, en cuadrícula y por páginas. Al hacer clic en una
-se abre grande, sin recortar, y se puede pasar a la siguiente con las flechas.
+Una tarjeta por **álbum**, con su fecha, cuántas fotos tiene y la pastoral que lo hizo. Al
+entrar se ven sus fotos; al hacer clic en una se abre grande, sin recortar, y se pasa a la
+siguiente con las flechas. Al pie está **Pedir que se quite una foto**.
+
+![Un álbum en el sitio](img/publico-galeria-album.webp)
 
 > **Se llena desde:** Comunicación → Galería.
 
@@ -355,23 +348,20 @@ marcan como atendidos y quedan guardados.
 
 ## El pie de página
 
+![El pie del sitio](img/publico-pie.webp)
+
 En todas las páginas, abajo: el escudo y el nombre de la parroquia con su
 decanato, el icono de Facebook, la dirección, los teléfonos y el horario de la
-oficina. Y en la última línea,
-dos enlaces discretos:
+oficina. En la última línea:
 
-- **Aviso de privacidad**, la versión vigente del aviso que se acepta en los
-  formularios.
-- **Acceso**, que es la puerta del panel. No está en el menú de arriba a
-  propósito: el visitante no tiene por qué encontrársela, y quien trabaja en el
-  panel la usa todos los días y sabe dónde está.
+- El **copyright**, que se escribe en Configuración.
+- El contador **Hermanos que nos han visitado**, como el tablero de los cantos (capítulo 23).
+- **Aviso de privacidad**, si esa página está publicada.
+- **Acceso**, que es la puerta del panel.
 
-El capítulo 2 continúa por ahí.
+Al bajar por cualquier página aparece además un botón para **volver arriba**.
 
 ## Qué no aparece nunca en el sitio
-
-Conviene tenerlo claro desde el principio, porque es la primera duda de quien
-empieza a capturar:
 
 - **Los borradores.** Mientras un aviso, un evento, un curso o una página estén
   en borrador, nadie de fuera los ve.
@@ -380,4 +370,4 @@ empieza a capturar:
 - **Los datos personales.** Los mensajes de contacto y las inscripciones a
   cursos no se publican nunca, ni completos ni en resumen. Del equipo pastoral
   salen al sitio el nombre, el cargo, la foto y la semblanza; nunca el teléfono
-  ni el correo personal, que se capturan para uso del propio equipo.
+  ni el correo personal.

@@ -2,7 +2,7 @@
   "capitulo": 11,
   "titulo": "Horarios y sedes",
   "subtitulo": "Lo que se repite cada semana, y dónde ocurre",
-  "intro": "Capítulo once: horarios y sedes. En este video verás cómo se capturan las misas y demás horarios de cada semana, y por qué el catálogo de sedes importa más de lo que parece.",
+  "intro": "Capítulo once: horarios y sedes. En este video verás cómo se capturan las misas y demás horarios de cada semana, y el catálogo de sedes.",
   "escenas": [
     {
       "imagen": "horarios-lista",
@@ -30,7 +30,7 @@
     },
     {
       "imagen": "horarios-form",
-      "texto": "Tiene coro marca qué misas llevan coro, para que el módulo de Coros pueda asignarles personal y encargado. Ya no hace falta escribir «con coro» en la nota.",
+      "texto": "Tiene coro marca qué misas llevan coro, para que el módulo de Coros pueda asignarles personal y encargado.",
       "foco": [0.22, 0.83, 0.72, 0.93]
     },
     {
@@ -44,7 +44,7 @@
     },
     {
       "imagen": "horarios-lista",
-      "texto": "Fuera de esas fechas, el horario deja de mostrarse solo, y vuelve al año siguiente si se cambian las fechas. Es la alternativa a acordarse de dar de baja y de alta cada año.",
+      "texto": "Fuera de esas fechas, el horario deja de mostrarse solo, y vuelve al año siguiente si se cambian las fechas.",
       "foco": [0.6, 0.36, 0.98, 0.7]
     },
     {
@@ -72,7 +72,7 @@
     },
     {
       "imagen": "centros-lista",
-      "texto": "Es un catálogo pequeño, pero lo usa medio sistema. Los horarios se agrupan por sede. Los eventos y los cursos guardan en qué sede ocurren. Y las personas del equipo se marcan en la sede donde sirven.",
+      "texto": "Las sedes se usan en varios módulos. Los horarios se agrupan por sede. Los eventos y los cursos guardan en qué sede ocurren. Y las personas del equipo se marcan en la sede donde sirven.",
       "foco": [0.21, 0.08, 0.7, 0.4]
     },
     {
@@ -82,12 +82,12 @@
     },
     {
       "imagen": "centros-lista",
-      "texto": "Las cuentas de usuario también se acotan por sede: así se distingue a las tres coordinadoras de catequesis sin duplicar la pastoral.",
+      "texto": "Las cuentas de usuario también se acotan por sede.",
       "foco": [0.21, 0.1, 0.6, 0.4]
     },
     {
       "imagen": "centros-lista",
-      "texto": "Por eso conviene no borrar un centro que ya está en uso. Si deja de haber actividad ahí, se apaga con Activo, y todo lo que cuelga de él se queda coherente.",
+      "texto": "No borres un centro que ya está en uso. Si deja de haber actividad ahí, se apaga con Activo.",
       "foco": [0.6, 0.08, 0.98, 0.4]
     }
   ]

@@ -2,11 +2,11 @@
   "capitulo": 18,
   "titulo": "Coros",
   "subtitulo": "Un coro por cada horario que lo lleva",
-  "intro": "Capítulo dieciocho: coros. En este video verás de dónde sale la lista de coros y cómo se lleva el catálogo de quienes cantan.",
+  "intro": "Capítulo dieciocho: coros. En este video verás la lista de coros y el catálogo de quienes cantan.",
   "escenas": [
     {
       "imagen": "panel-menu",
-      "texto": "Coros es la pastoral de música, organizada de una forma propia: un coro por cada horario marcado como Tiene coro. Se llega desde el menú, en Pastorales, Coros."
+      "texto": "Coros es la pastoral de música. Hay un coro por cada horario marcado como Tiene coro. Se llega desde el menú, en Pastorales, Coros."
     },
     {
       "imagen": "coros-lista",
@@ -20,7 +20,7 @@
     },
     {
       "imagen": "horarios-form",
-      "texto": "Eso tiene una consecuencia práctica: si un horario no aparece en Coros, revisa su casilla Tiene coro en Parroquia, Horarios. Se marca ahí y el coro aparece solo. Ya no hace falta anotarlo a mano en la nota del horario.",
+      "texto": "Si un horario no aparece en Coros, revisa su casilla Tiene coro en Parroquia, Horarios. Al marcarla, el coro aparece solo.",
       "foco": [0.22, 0.8, 0.72, 0.93]
     },
     {

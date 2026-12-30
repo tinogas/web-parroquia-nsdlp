@@ -1,6 +1,6 @@
 # 15. MESC — Ministros Extraordinarios de la Sagrada Comunión
 
-El primero de los cuatro módulos que tienen pastorales concretas. MESC lleva
+MESC lleva
 dos cosas a la vez: **quiénes son los ministros y cuándo sirve cada uno**, y
 **a quién se le lleva la comunión a su casa**.
 
@@ -14,8 +14,7 @@ concreto. El capítulo 4 lo explica.
 
 ![MESC — Visitas a enfermos](img/mesc-visitas.webp)
 
-Es la pantalla con la que abre el módulo, y la más delicada de todo el
-sistema. Lo dice su propio subtítulo: **«Datos de salud: visibles solo aquí.»**
+Es la pantalla con la que abre el módulo. Lleva el subtítulo **«Datos de salud: visibles solo aquí.»**
 
 Cada visita guarda a quién se visita, su teléfono, su dirección y —si se
 capturó— su ubicación en el mapa, que es lo que marca el pin azul. Se filtra
@@ -24,12 +23,7 @@ visita se da de baja, no se borra.
 
 > Esta lista no sale del panel. No se publica y no se manda por WhatsApp, y la
 > única forma de sacarla es la **ruta exportada** que se explica más abajo, que
-> lleva solo las visitas de ese recorrido. Es la información de salud y el
-> domicilio de personas mayores o enfermas de la parroquia; de todo lo que
-> guarda el sistema, esto es lo que más cuidado merece.
-
-En la captura de arriba los nombres y las direcciones están sustituidos por
-ejemplos, por esa misma razón.
+> lleva solo las visitas de ese recorrido.
 
 ## Ministros
 
@@ -60,16 +54,19 @@ Quién sirve en cada misa. Se ve por meses, con las flechas para moverse, y cada
 turno dice la hora y el servicio. El color de cada turno es el **color
 litúrgico** del día.
 
-Arriba, cuatro botones:
+Arriba, los botones:
 
 - **Nuevo turno**, para agregar uno.
+- **Importar CSV**, para cargar el rol de un mes desde una hoja de cálculo (quien puede
+  crear). Columnas obligatorias: **fecha**, **descripcion** y **ministros** (separados por
+  «;»); opcionales: hora, etiqueta y revisar. Se revisa antes de guardar y los turnos que
+  ya existen se omiten.
 - **Cambios de turno**, la pantalla de las permutas y coberturas que se explica
   enseguida.
 - **Colores litúrgicos**, el catálogo de referencia —verde, morado, blanco,
   rojo— con el que se etiquetan los turnos según el tiempo o la fiesta.
 - **Imprimir / Descargar PDF**, que saca la hoja del mes. Es la que se pega en
-  la sacristía, y la razón de que este calendario exista: el rol se consulta en
-  papel.
+  la sacristía.
 
 Encima del mes, **Ver los turnos de** deja en el calendario solo los turnos de
 un ministro, con el número de turnos que tiene ese mes. El filtro se mantiene
@@ -77,10 +74,11 @@ al cambiar de mes y también vale para la hoja de imprimir, que sale con su nomb
 en el título: así se le puede dar a cada quien su propio calendario. **Ver a
 todos** quita el filtro.
 
-En la parte de arriba aparece además el recordatorio que la coordinación quiso
-dejar por escrito: si alguien no puede, **consigue el cambio con un compañero y
-avisa a la coordinación**. Ese aviso ya no se queda en el aire: se registra en
+En la parte de arriba aparece además el recordatorio de la coordinación: si alguien no puede, **consigue el cambio con un compañero y
+avisa a la coordinación**. El cambio se registra en
 **Cambios de turno**.
+
+![Importar turnos](img/mesc-importar.webp)
 
 ## Cambios de turno
 
@@ -92,8 +90,8 @@ entra con el botón **Cambios de turno** del calendario.
 
 **El rol original no se toca.** El cambio se guarda aparte y el calendario lo
 aplica encima: muestra quién sirve y, al abrir el turno, quién estaba
-originalmente. Por eso deshacer un cambio no obliga a acordarse de cómo estaba:
-el rol original reaparece solo.
+originalmente. Al deshacer un cambio, el rol
+original reaparece.
 
 ### Los tres tipos
 
