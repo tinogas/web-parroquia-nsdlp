@@ -66,6 +66,24 @@ $canonica     = $urlCanonica ?? null;
              que lo que depende de él —las pestañas de días en Horarios— se vea
              completo, todo desplegado, cuando el script no llega a cargar. */ ?>
     <script>document.documentElement.classList.add('js');</script>
+    <?php /* Al recargar se empieza arriba, no donde se iba. Va en el head para
+             llegar antes de que el navegador restaure la posición; «Atrás»
+             sigue regresando al mismo lugar. */ ?>
+    <script>
+    (function () {
+        var nav = window.performance && performance.getEntriesByType('navigation')[0];
+        if (!nav || nav.type !== 'reload') { return; }
+        history.scrollRestoration = 'manual';
+        addEventListener('load', function () {
+            // Un turno después: el navegador restaura la posición (o salta al
+            // #ancla) al terminar de cargar, y esto tiene que ir detrás.
+            setTimeout(function () {
+                scrollTo({ top: 0, behavior: 'instant' });
+                history.scrollRestoration = 'auto';
+            }, 50);
+        });
+    })();
+    </script>
 
     <link rel="preload" href="<?= e(url_activo('assets/fonts/fraunces-latin-wght-normal.woff2')) ?>" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="<?= e(url_activo('assets/fonts/inter-latin-wght-normal.woff2')) ?>" as="font" type="font/woff2" crossorigin>
@@ -100,6 +118,10 @@ $canonica     = $urlCanonica ?? null;
 <?php endif; ?>
 
 <?php require BASE_PATH . '/shared/views/parciales/publico_footer.php'; ?>
+
+<button type="button" class="volver-arriba" aria-label="Volver arriba" title="Volver arriba">
+    <i class="bi bi-arrow-up" aria-hidden="true"></i>
+</button>
 
 <script>const APP_URL = <?= json_encode(url_base(), JSON_UNESCAPED_SLASHES) ?>;</script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

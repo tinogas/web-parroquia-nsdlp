@@ -1757,6 +1757,41 @@
     display: flex;
 }
 
+/* ---- Volver arriba ----
+   Oculto (y fuera del orden del tabulador) hasta que publico.js lo muestra. */
+.volver-arriba {
+    position: fixed;
+    right: 1rem;
+    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    z-index: 1030;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border: 2px solid var(--azul-oscuro);
+    border-radius: 50%;
+    background: var(--dorado);
+    color: var(--azul-oscuro);
+    font-size: 1.25rem;
+    box-shadow: 0 6px 18px -6px rgba(0, 0, 0, .5);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(.5rem);
+    transition: opacity .2s ease, transform .2s ease, visibility .2s;
+}
+.volver-arriba.visible { opacity: 1; visibility: visible; transform: none; }
+
+/* En el celular el botón cae sobre el último renglón del pie: se le deja sitio
+   para que no tape un copyright largo. */
+@media (max-width: 575.98px) {
+    .pie-legal .container { padding-right: 4.5rem; }
+}
+
+@media print {
+    .volver-arriba { display: none; }
+}
+
 /* ---- Lightbox de la galería ----
    La miniatura recorta a cuadrado (.tarjeta-galeria, arriba) para que la
    cuadrícula quede pareja; el lightbox existe porque esa foto casi nunca es

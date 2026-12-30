@@ -30,6 +30,23 @@
         window.addEventListener('scroll', alDesplazar, { passive: true });
     }
 
+    // «Volver arriba»: aparece cuando ya se bajó un buen tramo.
+    var subir = document.querySelector('.volver-arriba');
+    if (subir) {
+        var mostrarSubir = function () {
+            subir.classList.toggle('visible', window.scrollY > 400);
+        };
+        mostrarSubir();
+        window.addEventListener('scroll', mostrarSubir, { passive: true });
+        subir.addEventListener('click', function () {
+            // Suave o de golpe lo decide el CSS (respeta «reducir movimiento»).
+            window.scrollTo(0, 0);
+            // El teclado sigue desde arriba y no desde un botón que ya se ocultó.
+            var marca = document.querySelector('.barra-sitio .navbar-brand');
+            if (marca) { marca.focus({ preventScroll: true }); }
+        });
+    }
+
     // Horarios de la portada: las fichas de sede filtran los renglones de los
     // siete días sin recargar. Cada tarjeta recalcula su cuenta y, si se queda
     // vacía, dice "Sin misas este día en esta sede". Sin JavaScript las fichas
