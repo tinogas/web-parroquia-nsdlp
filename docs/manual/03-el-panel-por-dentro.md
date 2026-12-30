@@ -179,3 +179,15 @@ año. Debajo, una gráfica y una tabla que se pueden agrupar por **día, semana,
   los cantos.
 - Todo cuenta a partir del **1 de enero de 2027**: lo anterior es de prueba y ese día deja de
   sumarse solo.
+
+## Espacio de la galería y limpieza
+
+**Menú:** Galería → **Espacio y limpieza**. Solo el administrador.
+
+- Cuánto ocupa la galería, en total y por álbum.
+- **Fotos rechazadas:** se borran solas 30 días después del rechazo (la primera vez que alguien
+  entra al panel pasado el plazo). El botón las borra todas sin esperar.
+- **Archivos sueltos:** imágenes que están en el servidor y en ningún álbum.
+
+Para borrar en bloque hay que escribir **ELIMINAR**. No se puede deshacer. Las fotos
+autorizadas nunca se borran solas.

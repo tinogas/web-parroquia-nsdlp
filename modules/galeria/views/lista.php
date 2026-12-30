@@ -6,11 +6,18 @@
             <strong>autorizadas</strong> por el administrador.
         </p>
     </div>
-    <?php if (Auth::tienePermiso('galeria.crear')): ?>
-    <a href="<?= e(url_admin('galeria', 'crear')) ?>" class="btn btn-primary">
-        <i class="bi bi-plus-lg me-1"></i>Nuevo álbum
-    </a>
-    <?php endif; ?>
+    <div class="d-flex flex-wrap gap-2">
+        <?php if (Auth::esAdmin()): ?>
+        <a href="<?= e(url_admin('galeria', 'espacio')) ?>" class="btn btn-outline-secondary">
+            <i class="bi bi-hdd me-1"></i>Espacio y limpieza
+        </a>
+        <?php endif; ?>
+        <?php if (Auth::tienePermiso('galeria.crear')): ?>
+        <a href="<?= e(url_admin('galeria', 'crear')) ?>" class="btn btn-primary">
+            <i class="bi bi-plus-lg me-1"></i>Nuevo álbum
+        </a>
+        <?php endif; ?>
+    </div>
 </div>
 
 <?php if ($pendientes): ?>

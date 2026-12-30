@@ -329,6 +329,7 @@ CREATE TABLE IF NOT EXISTS galeria_imagenes (
     autorizado_por      INT UNSIGNED NULL,
     autorizado_at       DATETIME     NULL,
     motivo_rechazo      VARCHAR(300) NULL,
+    rechazado_at        DATETIME     NULL,
     orden               SMALLINT UNSIGNED NOT NULL DEFAULT 0,
     publicada           TINYINT(1)   NOT NULL DEFAULT 0,
     usuario_id          INT UNSIGNED NULL,
