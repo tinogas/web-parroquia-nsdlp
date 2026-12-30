@@ -1035,9 +1035,53 @@ module.exports = [
         espera: '.sidebar-link',
     },
     {
+        id: 'proclamadores-cambios',
+        titulo: 'Proclamadores — Cambios de turno',
+        url: '/admin/proclamadores/cambios?anio=2027&mes=1',
+        espera: '#form-cambio',
+        completa: true,
+    },
+    {
+        id: 'proclamadores-turnos-enero',
+        titulo: 'Proclamadores — Turnos con cambios',
+        url: '/admin/proclamadores/turnos?anio=2027&mes=1',
+        espera: '.sidebar-link',
+    },
+    {
+        id: 'proclamadores-enlace',
+        titulo: 'Proclamadores — El enlace personal',
+        url: '/admin/proclamadores',
+        espera: 'table',
+        antes: async (page) => {
+            await abrirEnlaceDe('Andrés')(page);
+            await page.evaluate((url) => {
+                const campo = document.querySelector('#modalEnlacePersonal [data-ep="url"]');
+                if (campo) { campo.value = url; }
+            }, TOKEN_DE_EJEMPLO);
+        },
+    },
+    {
+        id: 'proclamadores-mi-pagina',
+        titulo: 'La página personal de un proclamador',
+        url: '/admin/proclamadores',
+        espera: 'table',
+        recorte: '.mx-auto[style*="46rem"]',
+        antes: async (page) => {
+            await abrirEnlaceDe('Andrés')(page);
+            const ver = await page.$eval('#modalEnlacePersonal [data-ep="ver"]', (a) => a.href);
+            cookiesDelPanel = await page.cookies();
+            await page.deleteCookie(...cookiesDelPanel);
+            await page.goto(ver, { waitUntil: 'networkidle2' });
+        },
+        despues: async (page) => {
+            await page.deleteCookie(...(await page.cookies()));
+            await page.setCookie(...cookiesDelPanel);
+        },
+    },
+    {
         id: 'proclamadores-turnos',
         titulo: 'Proclamadores — Calendario de turnos',
-        url: '/admin/proclamadores/turnos',
+        url: '/admin/proclamadores/turnos?anio=2026&mes=11',
         espera: '.sidebar-link',
     },
     {

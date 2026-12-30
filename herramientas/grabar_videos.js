@@ -13,6 +13,7 @@
  *     ["ir", "/admin/galeria"]         ["clic", "selector"]
  *     ["mover", "selector"]            ["escribir", "selector", "texto"]
  *     ["archivo", "selector"]          ["esperar", 1.5]
+ *     ["valor", "selector", "2027-01-03"]   ["elegir", "selector", 1]
  *
  * Un selector puede llevar «texto=…» para buscar un botón o enlace por lo que dice.
  */
@@ -177,6 +178,16 @@ async function accion(page, base, [tipo, a, b]) {
     } else if (tipo === 'escribir') {
         await el.click();
         await el.type(b, { delay: 55 });
+    } else if (tipo === 'valor' || tipo === 'elegir') {
+        // Una fecha no se puede teclear igual en todos los idiomas, y una lista
+        // desplegada no sale en la grabación: se pone el valor y se avisa.
+        await el.click();
+        await el.evaluate((e, t, v) => {
+            e.value = t === 'elegir' ? e.options[Math.min(v, e.options.length - 1)].value : v;
+            e.dispatchEvent(new Event('change', { bubbles: true }));
+            e.blur();
+        }, tipo, b);
+        await pausa(700);
     } else if (tipo === 'archivo') {
         await el.uploadFile(await fotoDeEjemplo(page.browser()));
     }

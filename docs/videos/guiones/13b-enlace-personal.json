@@ -1,0 +1,190 @@
+{
+  "capitulo": 13,
+  "titulo": "El enlace personal",
+  "subtitulo": "La página de cada integrante, sin usuario ni contraseña",
+  "intro": "El enlace personal. En este video verás cómo mandarle a cada integrante su enlace y qué puede hacer con él.",
+  "escenas": [
+    {
+      "imagen": "proclamadores-lista",
+      "texto": "El enlace personal es para quien no tiene cuenta en el panel. Es una dirección solo suya, que abre en su teléfono sin usuario ni contraseña."
+    },
+    {
+      "imagen": "proclamadores-lista",
+      "texto": "El botón de la cadena está en cada renglón de las listas. Gris: todavía no tiene enlace. Azul: no lo ha abierto. Verde: ya lo abrió.",
+      "acciones": [
+        [
+          "mover",
+          "[data-enlace-personal]"
+        ],
+        [
+          "esperar",
+          3
+        ]
+      ]
+    },
+    {
+      "imagen": "proclamadores-enlace",
+      "texto": "Al oprimirlo se abre este cuadro, con la dirección y el botón Copiar.",
+      "acciones": [
+        [
+          "mover",
+          "#modalEnlacePersonal [data-ep=\"url\"]"
+        ],
+        [
+          "esperar",
+          1
+        ],
+        [
+          "mover",
+          "texto=Copiar"
+        ]
+      ]
+    },
+    {
+      "imagen": "proclamadores-enlace",
+      "texto": "Enviar por WhatsApp abre la conversación con el mensaje ya escrito. Solo falta que oprimas enviar.",
+      "acciones": [
+        [
+          "mover",
+          "texto=Enviar por WhatsApp"
+        ]
+      ]
+    },
+    {
+      "imagen": "proclamadores-enlace",
+      "texto": "Ver su página la muestra como la verá. Si lo perdió o lo reenvió, usa Generar un enlace nuevo: el anterior deja de funcionar.",
+      "acciones": [
+        [
+          "mover",
+          "texto=Ver su página"
+        ],
+        [
+          "esperar",
+          3
+        ],
+        [
+          "mover",
+          "texto=Generar un enlace nuevo"
+        ]
+      ]
+    },
+    {
+      "imagen": "proclamadores-mi-pagina",
+      "texto": "Así se ve su página. Lo saluda por su nombre y tiene una pestaña por cada pastoral en la que está."
+    },
+    {
+      "imagen": "proclamadores-mi-pagina",
+      "texto": "En cada pestaña ve quién coordina, cuándo se reúnen, los avisos, los eventos y los documentos.",
+      "foco": [
+        0.05,
+        0.25,
+        0.95,
+        0.6
+      ]
+    },
+    {
+      "imagen": "proclamadores-mi-pagina",
+      "texto": "En Proclamadores y en MESC ve además sus próximos turnos. Para pedir un cambio, oprime Pedir un cambio en el turno.",
+      "acciones": [
+        [
+          "mover",
+          "#titulo-turnos"
+        ],
+        [
+          "esperar",
+          2
+        ],
+        [
+          "clic",
+          "texto=Pedir un cambio"
+        ]
+      ]
+    },
+    {
+      "imagen": "proclamadores-mi-pagina",
+      "texto": "Elige Permuta, Cubre a otro o Se agrega, indica quién entra y oprime Enviar solicitud. El cambio se aplica cuando la coordinación lo aprueba.",
+      "acciones": [
+        [
+          "clic",
+          "label[for=tipo-sustitucion]"
+        ],
+        [
+          "elegir",
+          "#entra",
+          4
+        ],
+        [
+          "escribir",
+          "#notas",
+          "Ese día no puedo."
+        ],
+        [
+          "clic",
+          "#form-cambio button[type=submit]"
+        ]
+      ]
+    },
+    {
+      "imagen": "proclamadores-mi-pagina",
+      "texto": "Su solicitud queda en Tus solicitudes. Mientras esté pendiente, la puede retirar.",
+      "acciones": [
+        [
+          "mover",
+          "#titulo-solicitudes"
+        ],
+        [
+          "esperar",
+          2
+        ],
+        [
+          "mover",
+          "texto=Retirar"
+        ]
+      ]
+    },
+    {
+      "imagen": "proclamadores-mi-pagina",
+      "texto": "Abajo está el rol del mes, con sus turnos resaltados. Con las flechas ves los meses anteriores.",
+      "acciones": [
+        [
+          "mover",
+          "#titulo-rol"
+        ],
+        [
+          "esperar",
+          1
+        ],
+        [
+          "clic",
+          "a[href*=\"mes=11\"]"
+        ],
+        [
+          "clic",
+          "texto=Ver los días que ya pasaron"
+        ],
+        [
+          "mover",
+          "#titulo-rol"
+        ],
+        [
+          "esperar",
+          2
+        ]
+      ]
+    },
+    {
+      "imagen": "proclamadores-mi-pagina",
+      "texto": "Al final está Olvidar mi enlace en este teléfono, para cuando lo abrió en un teléfono prestado.",
+      "acciones": [
+        [
+          "mover",
+          "texto=Olvidar mi enlace"
+        ],
+        [
+          "esperar",
+          2
+        ]
+      ]
+    }
+  ]
+}

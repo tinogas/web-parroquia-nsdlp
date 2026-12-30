@@ -105,6 +105,8 @@ def anonimizar():
                 f"VALUES ({i},'CUR-2026-{i:05}',{curso},'{nombre}','198{i}-03-0{i}',0,'662 000 0000','persona{i}@ejemplo.com','Villa Bonita',"
                 f"'{['pendiente', 'confirmada', 'pendiente'][i - 1]}',1,'1.0')")
 
+    turnos_de_ejemplo()
+
     # Cuentas para grabar.
     clave = subprocess.run([str(XAMPP / 'php/php.exe'), '-r', 'echo password_hash("Video-123456", PASSWORD_DEFAULT);'],
                            capture_output=True, text=True, check=True).stdout
@@ -116,6 +118,59 @@ def anonimizar():
     sql('TRUNCATE visitas_dia; TRUNCATE visitas_huellas;' + ''.join(
         f"INSERT INTO visitas_dia (fecha,personas,vistas) VALUES (CURDATE() - INTERVAL {n} DAY, {p}, {p * 3 + r.randint(0, 20)});"
         for n in range(120) for p in [r.randint(14, 48) + (35 if n % 7 == 2 else 0)]))
+
+
+def turnos_de_ejemplo():
+    """
+    Un rol de Proclamadores para la copia: los tres meses que terminan en este,
+    con los días y horas de las misas de MESC, y cuatro domingos por venir (lo
+    que ya pasó no se puede cambiar). Con un par de cambios y una solicitud.
+    """
+    pastoral = sql('SELECT pastoral_id FROM proclamadores LIMIT 1')
+    if not pastoral:
+        return
+    gente = sql('SELECT id FROM proclamadores WHERE activo=1 AND persona_id IS NOT NULL ORDER BY nombre').split()
+    primero = sql("SELECT MIN(id) FROM proclamadores WHERE nombre LIKE 'Andrés%'")
+    if primero != 'NULL':
+        gente.remove(primero)
+        gente.insert(0, primero)
+    color = sql('SELECT MIN(id) FROM colores_liturgicos')
+    sql('DELETE FROM proclamadores_cambios; DELETE FROM proclamadores_turnos')
+
+    pasados = [f.split('\t') for f in sql(
+        "SELECT fecha, hora, MIN(COALESCE(color_liturgico_id, " + color + ")) FROM mesc_turnos "
+        "WHERE fecha >= DATE_FORMAT(CURDATE() - INTERVAL 2 MONTH, '%Y-%m-01') AND fecha <= CURDATE() "
+        "AND DAYOFWEEK(fecha) IN (1, 7) AND hora IS NOT NULL GROUP BY fecha, hora ORDER BY fecha, hora").splitlines()]
+    domingo = sql('SELECT CURDATE() + INTERVAL (8 - DAYOFWEEK(CURDATE())) DAY')
+    from datetime import date, timedelta
+    porvenir = [[str(date.fromisoformat(domingo) + timedelta(weeks=s)), h, color]
+                for s in range(4) for h in ('10:30:00', '12:00:00')]
+
+    ids = {}
+    for n, (fecha, hora, tono) in enumerate(pasados + porvenir, 1):
+        sql(f"INSERT INTO proclamadores_turnos (id,pastoral_id,fecha,hora,descripcion,color_liturgico_id) "
+            f"VALUES ({n},{pastoral},'{fecha}','{hora}','Misa {hora[:5]}',{tono})")
+        rol = [gente[(n * 2 + k) % len(gente)] for k in range(2)]
+        if n == len(pasados) + 3:
+            rol = gente[:2]          # el del ejemplo del enlace personal, con turno por venir
+        for p in rol:
+            sql(f'INSERT INTO proclamadores_turno_proclamadores VALUES ({n},{p})')
+        ids[n] = (fecha, rol)
+
+    def cambio(numero, turno, estado, persona='NULL', notas=''):
+        rol = ids[turno][1]
+        entra = next(p for p in gente[turno * 2 + 7:] + gente if p not in rol)
+        sql(f"INSERT INTO proclamadores_cambios (id,pastoral_id,tipo,notas,persona_id,estado) "
+            f"VALUES ({numero},{pastoral},'sustitucion','{notas}',{persona},'{estado}');"
+            f"INSERT INTO proclamadores_cambio_movimientos (cambio_id,turno_id,sale_id,entra_id) "
+            f"VALUES ({numero},{turno},{rol[0]},{entra})")
+
+    noviembre = [n for n, (fecha, _) in ids.items() if fecha[5:7] == '11']
+    for numero, turno in enumerate(noviembre[1:6:4], 1):
+        cambio(numero, turno, 'aprobado')
+    pendiente = len(pasados) + 5
+    persona = sql(f'SELECT persona_id FROM proclamadores WHERE id={ids[pendiente][1][0]}')
+    cambio(9, pendiente, 'pendiente', persona, 'Ese día estaré fuera.')
 
 
 def copiar_sitio(destino: Path):

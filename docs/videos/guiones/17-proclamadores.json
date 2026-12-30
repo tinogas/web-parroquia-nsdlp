@@ -2,7 +2,7 @@
   "capitulo": 17,
   "titulo": "Proclamadores",
   "subtitulo": "Quién proclama la Palabra en cada misa",
-  "intro": "Capítulo diecisiete: proclamadores. En este video verás el catálogo de quienes proclaman la Palabra, su calendario de turnos y sus cambios de turno.",
+  "intro": "Capítulo diecisiete: proclamadores. En este video verás quiénes proclaman la Palabra, su calendario de turnos y cómo cambiar un turno.",
   "escenas": [
     {
       "imagen": "proclamadores-lista",
@@ -40,11 +40,11 @@
     },
     {
       "imagen": "proclamadores-turnos",
-      "texto": "El calendario de turnos dice quién proclama en cada misa, mes a mes. Funciona igual que el de MESC: turnos con su hora y su servicio, colores litúrgicos y un botón para imprimir o descargar en PDF la hoja del mes."
+      "texto": "El calendario de turnos dice quién proclama en cada misa, mes a mes. Cada turno lleva fecha, hora, servicio, color litúrgico y sus proclamadores."
     },
     {
       "imagen": "proclamadores-turnos",
-      "texto": "Con Ver los turnos de eliges a un proclamador, y el calendario y la hoja de imprimir muestran solo sus turnos.",
+      "texto": "Con Nuevo turno agregas una misa. Con Imprimir sacas la hoja del mes, en papel o en PDF. Con Ver los turnos de, dejas solo los de una persona.",
       "foco": [
         0.22,
         0.28,
@@ -53,32 +53,200 @@
       ]
     },
     {
-      "imagen": "proclamadores-turnos",
-      "texto": "También tiene Cambios de turno: las permutas y coberturas que se acuerdan después de armar el rol. Las registra la coordinación o las piden los proclamadores desde su enlace personal. Funciona igual que en MESC, y el capítulo quince lo explica.",
-      "foco": [
-        0.21,
-        0.17,
-        0.6,
-        0.27
+      "imagen": "proclamadores-cambios",
+      "texto": "Para cambiar un turno, entra con el botón Cambios. Hay tres tipos: Permuta, Cubre a otro y Se agrega.",
+      "acciones": [
+        [
+          "mover",
+          "label[for=tipo-permuta]"
+        ],
+        [
+          "esperar",
+          1
+        ],
+        [
+          "mover",
+          "label[for=tipo-sustitucion]"
+        ],
+        [
+          "esperar",
+          1
+        ],
+        [
+          "mover",
+          "label[for=tipo-agregado]"
+        ]
       ]
     },
     {
+      "imagen": "proclamadores-cambios",
+      "texto": "En una permuta, dos personas intercambian sus turnos. Elige la fecha del primer turno, el turno, y marca quién lo deja.",
+      "acciones": [
+        [
+          "clic",
+          "label[for=tipo-permuta]"
+        ],
+        [
+          "valor",
+          "#fecha_a",
+          "2027-01-03"
+        ],
+        [
+          "elegir",
+          "#turno_a",
+          1
+        ],
+        [
+          "clic",
+          "[data-persona]:not(.d-none) input[name=\"salen_a[]\"]"
+        ]
+      ]
+    },
+    {
+      "imagen": "proclamadores-cambios",
+      "texto": "Haz lo mismo con el segundo turno. Con Todo el turno marcas a todos los que están en él.",
+      "acciones": [
+        [
+          "valor",
+          "#fecha_b",
+          "2027-01-10"
+        ],
+        [
+          "elegir",
+          "#turno_b",
+          2
+        ],
+        [
+          "clic",
+          "[data-persona]:not(.d-none) input[name=\"salen_b[]\"]"
+        ]
+      ]
+    },
+    {
+      "imagen": "proclamadores-cambios",
+      "texto": "Si quieres, escribe una nota. Oprime Registrar cambio: se aplica de inmediato en el calendario.",
+      "acciones": [
+        [
+          "escribir",
+          "#notas",
+          "Lo acordaron entre ellos."
+        ],
+        [
+          "clic",
+          "#form-cambio button[type=submit]"
+        ]
+      ]
+    },
+    {
+      "imagen": "proclamadores-cambios",
+      "texto": "Cubre a otro se usa cuando alguien toma el lugar de otro, sin devolución. Elige el turno, a quién cubre y quién entra.",
+      "acciones": [
+        [
+          "clic",
+          "label[for=tipo-sustitucion]"
+        ],
+        [
+          "valor",
+          "#fecha_a",
+          "2027-01-10"
+        ],
+        [
+          "elegir",
+          "#turno_a",
+          1
+        ],
+        [
+          "elegir",
+          "#sale_a",
+          1
+        ],
+        [
+          "elegir",
+          "#entra",
+          3
+        ]
+      ]
+    },
+    {
+      "imagen": "proclamadores-cambios",
+      "texto": "Se agrega se usa para sumar a alguien a un turno sin que nadie salga. Elige el turno y quién entra.",
+      "acciones": [
+        [
+          "clic",
+          "label[for=tipo-agregado]"
+        ],
+        [
+          "valor",
+          "#fecha_a",
+          "2027-01-03"
+        ],
+        [
+          "elegir",
+          "#turno_a",
+          2
+        ],
+        [
+          "elegir",
+          "#entra",
+          5
+        ]
+      ]
+    },
+    {
+      "imagen": "proclamadores-cambios",
+      "texto": "Lo que los proclamadores piden desde su enlace personal llega a Solicitudes por aprobar, y te avisa la campana. Oprime Aprobar para aplicarlo, o Rechazar, con un motivo si quieres.",
+      "acciones": [
+        [
+          "ir",
+          "/admin/proclamadores/cambios?anio=2027&mes=1"
+        ],
+        [
+          "mover",
+          "texto=Rechazar"
+        ],
+        [
+          "esperar",
+          2
+        ],
+        [
+          "clic",
+          "texto=Aprobar"
+        ]
+      ]
+    },
+    {
+      "imagen": "proclamadores-cambios",
+      "texto": "Abajo está el historial, con filtros por año, mes y día. Para anular un cambio, oprime la flecha circular: el turno vuelve a como estaba.",
+      "acciones": [
+        [
+          "mover",
+          "#filtro-mes"
+        ],
+        [
+          "esperar",
+          1.5
+        ],
+        [
+          "mover",
+          "button[title=Deshacer]"
+        ],
+        [
+          "esperar",
+          2
+        ]
+      ]
+    },
+    {
+      "imagen": "proclamadores-turnos-enero",
+      "texto": "En el calendario, un turno con cambios lleva el icono de dos flechas. Lo que ya pasó no se puede cambiar."
+    },
+    {
       "imagen": "proclamadores-turnos",
-      "texto": "Los colores litúrgicos tienen su propia pantalla: es el mismo catálogo de referencia que usa MESC, verde, morado, blanco y rojo, con el que se etiquetan los turnos según el tiempo o la fiesta del día.",
+      "texto": "Los colores litúrgicos tienen su propia pantalla. Actividades y Documentos guardan lo de la pastoral.",
       "foco": [
         0.5,
         0.15,
         0.8,
-        0.3
-      ]
-    },
-    {
-      "imagen": "proclamadores-turnos",
-      "texto": "Actividades y Documentos son las del panel básico de la pastoral. Un documento capturado aquí se ve desde el módulo y desde el panel básico.",
-      "foco": [
-        0.21,
-        0.15,
-        0.6,
         0.3
       ]
     }
