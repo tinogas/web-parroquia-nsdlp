@@ -1,7 +1,7 @@
 # 11. Horarios y sedes
 
 La parroquia no es un solo templo: tiene su sede y varios centros, y cada uno
-con sus misas. Estos dos módulos son los que sostienen eso.
+con sus misas.
 
 **Menú:** Parroquia → Horarios y Parroquia → Sede y centros.
 
@@ -30,9 +30,7 @@ posada— no es un horario, es un evento (capítulo 6).
 - **Lugar** y **Nota**, los dos en texto libre: «capilla del Santísimo»,
   «excepto el primer viernes».
 - **Tiene coro.** Marca qué misas llevan coro, para que el módulo de Coros
-  pueda asignarles personal y encargado. Ya no se escribe "con coro" en la
-  Nota: esa era texto libre, sin forma de filtrar por ahí ni de ligarlo a
-  nadie.
+  pueda asignarles personal y encargado.
 
 El listado también se puede **filtrar por sede o centro**, igual que el resto
 de catálogos de la parroquia.
@@ -59,7 +57,7 @@ En blanco, el horario vale todo el año, que es el caso normal.
 Se llenan para lo que solo dura una temporada: el horario de Cuaresma, las
 misas de verano, la novena de la fiesta patronal. Fuera de esas fechas el
 horario deja de mostrarse **solo**, y vuelve al año siguiente si se cambian las
-fechas. Es la alternativa a acordarse de dar de baja y de alta cada año.
+fechas.
 
 ## Sedes y centros
 
@@ -74,9 +72,7 @@ El catálogo de los lugares de la parroquia. Cada uno tiene:
 - **Orden**, que decide cómo se listan.
 - **Activo**, el interruptor que lo saca de circulación sin borrarlo.
 
-### Por qué este catálogo importa más de lo que parece
-
-Es pequeño —tres o cuatro renglones— pero lo usa medio sistema:
+### Dónde se usan las sedes
 
 - **Los horarios** se agrupan por sede, y el sitio permite filtrar por ella.
   El nombre corto de cada ficha sale solo: la sede parroquial se conoce por el
@@ -84,11 +80,8 @@ Es pequeño —tres o cuatro renglones— pero lo usa medio sistema:
   su nombre hasta el primer «de» (*San Pío de Pietrelcina* → *San Pío*).
 - **Los eventos y los cursos** guardan en qué sede ocurren.
 - **Las cuentas de usuario** se acotan por sede: es la mitad del alcance que
-  explica el capítulo 4, y es lo que distingue a las tres coordinadoras de
-  catequesis —la de la parroquia, la de San Pío y la de Jesús el Señor— sin
-  tener que duplicar la pastoral.
+  explica el capítulo 4.
 - **Las personas del equipo** se marcan en la sede donde sirven.
 
-Por eso conviene no borrar un centro que ya está en uso: si deja de haber
-actividad ahí, se apaga con **Activo** y todo lo que cuelga de él se queda
-coherente.
+No borres un centro que ya está en uso: si deja de haber actividad ahí, se
+apaga con **Activo**.

@@ -10,7 +10,7 @@
     },
     {
       "imagen": "eventos-lista",
-      "texto": "Arriba hay tres pestañas: Lista, Calendario y Propuestas. En la lista hay más filtros que en avisos, y todos se combinan: el estado, la pastoral, la sede, y el día, el mes y el año. Casi siempre se busca lo de este mes: se elige y se pulsa Filtrar.",
+      "texto": "Arriba hay tres pestañas: Lista, Calendario y Propuestas Anuales. En la lista los filtros se combinan: el estado, borradores, autorizados o publicados, la pastoral, la sede, y el día, el mes y el año.",
       "foco": [
         0.21,
         0.27,
@@ -60,7 +60,7 @@
     },
     {
       "imagen": "eventos-calendario",
-      "texto": "Encima están los filtros. Con Borradores queda solo lo que todavía no se anuncia: lo que las pastorales tienen propuesto. También se puede filtrar por pastoral y por sede. Solo lo que puedes editar se abre con un clic; lo demás se ve, pero no lleva a ninguna parte.",
+      "texto": "Encima están los filtros. Con Borradores queda solo lo que falta autorizar. También se puede filtrar por pastoral y por sede.",
       "foco": [
         0.21,
         0.27,
@@ -100,7 +100,7 @@
     },
     {
       "imagen": "eventos-propuestas",
-      "texto": "Por omisión muestra el año siguiente y solo los borradores, pero se puede cambiar el año o ver también lo publicado. Con Imprimir sale en papel horizontal, para la reunión de planeación. Una coordinación ve la misma tabla, solo con sus pastorales.",
+      "texto": "Propuestas abre en el año que viene y muestra todos; se puede dejar solo borradores, autorizados o publicados. Con Imprimir sale en papel para la reunión de planeación.",
       "foco": [
         0.21,
         0.27,
@@ -130,7 +130,7 @@
     },
     {
       "imagen": "agenda-semana",
-      "texto": "Un evento de varios días se marca en todos sus días. Si pones inicio el viernes y fin el domingo, aparece el viernes, el sábado y el domingo, no solo el primero. Es lo que se espera de un retiro o de un triduo.",
+      "texto": "Un evento de varios días se marca en todos sus días. Si pones inicio el viernes y fin el domingo, aparece el viernes, el sábado y el domingo, no solo el primero.",
       "foco": [
         0.34,
         0.6,
@@ -150,7 +150,7 @@
     },
     {
       "imagen": "eventos-form",
-      "texto": "El color en el calendario pinta su casilla, tanto en el sitio como en la agenda interna. Sirve para distinguir de un vistazo lo de una pastoral, o lo extraordinario de lo ordinario. Si no lo tocas, va el azul de la casa.",
+      "texto": "El color en el calendario pinta su casilla, tanto en el sitio como en la agenda interna. Si no lo tocas, va el azul de la casa.",
       "foco": [
         0.73,
         0.5,
@@ -160,7 +160,7 @@
     },
     {
       "imagen": "eventos-form",
-      "texto": "Los eventos no tienen los tres escalones de los avisos: llevan un solo interruptor, Publicado. Apagado es borrador, y solo lo ve el equipo en la agenda interna. Encendido, sale en el calendario del sitio.",
+      "texto": "Un evento pasa por tres estados: borrador, autorizado y publicado. Autorizar es solo del administrador. Publicado lo saca al calendario del sitio.",
       "foco": [
         0.73,
         0.55,
@@ -170,7 +170,7 @@
     },
     {
       "imagen": "eventos-form",
-      "texto": "Si tu cuenta no puede publicar, el interruptor no aparece: lo que captures queda en borrador hasta que alguien con permiso lo publique. Ojo: en un evento nuevo viene encendido; si todavía no quieres que se vea, apágalo antes de guardar.",
+      "texto": "Todo evento nuevo nace en borrador. Quien no es administrador puede publicarlo solo cuando ya está autorizado.",
       "foco": [
         0.73,
         0.56,
@@ -249,6 +249,14 @@
         0.98,
         1.0
       ]
+    },
+    {
+      "imagen": "eventos-importar",
+      "texto": "Para capturar muchas fechas de una vez, Importar agenda recibe una hoja de cálculo en formato CSV. La fecha y el título son obligatorios. Primero se revisa en pantalla y después se guarda, como borrador."
+    },
+    {
+      "imagen": "eventos-agenda-impresa",
+      "texto": "Y con Agenda impresa se arma el cuadernillo con los eventos del año, mes por mes o como libro completo, listo para imprimir o guardar en PDF."
     },
     {
       "imagen": "horarios-lista",

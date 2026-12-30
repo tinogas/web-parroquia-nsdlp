@@ -1,0 +1,82 @@
+{
+  "capitulo": 23,
+  "titulo": "Visitas al sitio",
+  "subtitulo": "Cuánta gente entra a la página",
+  "intro": "Capítulo veintitrés: visitas al sitio. Vas a ver cuánta gente entra a la página y cómo leer los números.",
+  "escenas": [
+    {
+      "imagen": "publico-pie",
+      "texto": "Al pie de cada página, un pequeño tablero como el de los cantos dice cuántos hermanos nos han visitado.",
+      "acciones": [
+        [
+          "mover",
+          ".tablero-visitas"
+        ],
+        [
+          "esperar",
+          3
+        ],
+        [
+          "mover",
+          ".pie-legal a"
+        ],
+        [
+          "esperar",
+          2
+        ],
+        [
+          "mover",
+          ".volver-arriba"
+        ]
+      ]
+    },
+    {
+      "imagen": "visitas-panel",
+      "texto": "En el panel, en Administración, Visitas, el administrador ve las personas y las páginas vistas de hoy, de la semana, del mes y del año."
+    },
+    {
+      "imagen": "visitas-panel",
+      "texto": "Los botones agrupan la gráfica por día, semana, mes o año.",
+      "acciones": [
+        [
+          "clic",
+          "texto=Semana"
+        ],
+        [
+          "esperar",
+          1.5
+        ],
+        [
+          "clic",
+          "texto=Mes"
+        ],
+        [
+          "esperar",
+          1.5
+        ],
+        [
+          "clic",
+          "texto=Año"
+        ],
+        [
+          "esperar",
+          1
+        ],
+        [
+          "clic",
+          "texto=Día"
+        ]
+      ]
+    },
+    {
+      "imagen": "visitas-panel",
+      "texto": "Una persona cuenta una vez al día. No se usan cookies ni se guardan direcciones. Todo cuenta desde el primero de enero de dos mil veintisiete.",
+      "foco": [
+        0.2,
+        0.3,
+        0.99,
+        0.75
+      ]
+    }
+  ]
+}

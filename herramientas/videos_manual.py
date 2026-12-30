@@ -18,11 +18,16 @@ guiones —JSON, que se revisan en un diff— y el video es lo que se entrega. L
 .mp4 no se versionan: pesan decenas de megas cada uno y se rehacen con este
 comando. Las correcciones van al guion, nunca al video.
 
-DE DÓNDE SALEN LAS IMÁGENES: de las capturas del manual (docs/manual/img/),
-nunca de una grabación de pantalla aparte. Esas capturas las toma
-capturas_manual.js con los teléfonos, correos y cumpleaños ya tapados; un video
-grabado a mano se llevaría todo eso a internet. Si un video necesita una
-pantalla que no está, se agrega al catálogo de capturas, no se graba suelta.
+DE DÓNDE SALEN LAS IMÁGENES: de una grabación en vivo que hace
+grabar_videos.js —cursor, clics, desplazamiento y tecleo, sin acercamientos de
+cámara— sobre una COPIA del sitio con los datos personales ya cambiados:
+
+    python herramientas/copia_pruebas.py CARPETA
+    php -S 127.0.0.1:8091 CARPETA/router_copia.php
+
+No se graba nunca sobre la base de uso diario: se llevaría a internet los
+teléfonos y correos de la gente. VIDEOS_PUBLICO permite tomar las pantallas del
+sitio público de la dirección real; VIDEOS_SERVIDOR cambia la de la copia.
 
 LA VOZ: es la voz neuronal es-MX-DaliaNeural de Microsoft, por medio del
 paquete edge-tts, que necesita internet. Solo se le manda el texto de la
@@ -47,10 +52,10 @@ Formato de un guion (docs/videos/guiones/05-avisos.json):
       ]
     }
 
-«imagen» es el nombre de una captura de docs/manual/img/ sin la extensión.
-«foco» es el rectángulo al que la cámara se acerca durante la escena, en
-fracciones del ancho y del alto de la captura: [izquierda, arriba, derecha,
-abajo]. Sin foco, la cámara recorre la pantalla despacio de arriba abajo.
+«imagen» es el nombre de una pantalla de capturas_manual_pantallas.js; de ahí
+salen su dirección y sus clics previos. «foco» es la zona, en fracciones de la
+captura [izquierda, arriba, derecha, abajo], por donde pasea el cursor, y
+«acciones» son pasos concretos (ver grabar_videos.js).
 
 Necesita Pillow, edge-tts, imageio-ffmpeg (que trae su propio ffmpeg) y, para
 mover la cámara a buena velocidad, OpenCV y NumPy —con Pillow solo, cada cuadro
@@ -64,6 +69,7 @@ import hashlib
 import json
 import os
 import math
+import shutil
 import subprocess
 import sys
 from concurrent.futures import ProcessPoolExecutor
@@ -86,6 +92,12 @@ GUIONES  = VIDEOS / 'guiones'
 VOZ_DIR  = VIDEOS / '.voz'
 FUENTES  = RAIZ / 'assets' / 'fonts'
 FFMPEG   = imageio_ffmpeg.get_ffmpeg_exe()
+
+# El panel se graba sobre una copia (copia_pruebas.py), nunca sobre lo real; el
+# sitio público, donde se diga.
+# Varias direcciones, separadas por coma, reparten la carga: php -S atiende de una en una.
+SERVIDORES = (os.environ.get('VIDEOS_SERVIDOR') or 'http://127.0.0.1:8091').split(',')
+PUBLICO    = os.environ.get('VIDEOS_PUBLICO') or SERVIDORES[0]
 
 # Otra voz para probar, sin tocar esta línea:
 #     VIDEOS_VOZ=es-MX-JorgeNeural python herramientas/videos_manual.py 05
@@ -300,65 +312,35 @@ def escudo() -> Image.Image | None:
 
 def fondo_cortinilla() -> Image.Image:
     """
-    La ilustración de la cabecera del sitio —el templo al atardecer—, tomada de
-    la captura de la portada y oscurecida hacia la izquierda, donde va el texto.
+    La foto de portada del sitio (docs/videos/cortinilla.jpg), completa y sin
+    velo en la parte de arriba: trae su propio letrero, así que el texto va
+    debajo, en una banda azul, y no encima.
     """
-    ruta = CAPTURAS / 'publico-inicio.webp'
-    if ruta.exists():
-        with Image.open(ruta) as cap:
-            w, h = cap.size
-            # La ilustración va de debajo del menú (8 %) a cerca del 76 % del alto.
-            arriba, abajo = int(h * 0.08), int(h * 0.76)
-            alto = abajo - arriba
-            ancho = int(alto * ANCHO / ALTO)
-            x = max(0, (w - ancho) // 2 + int(w * 0.08))
-            x = min(x, w - ancho)
-            fondo = cap.convert('RGB').crop((x, arriba, x + ancho, abajo)).resize((ANCHO, ALTO), Image.LANCZOS)
-    else:
-        fondo = Image.new('RGB', (ANCHO, ALTO), AZUL_NOCHE)
-
-    velo = Image.new('L', (ANCHO, 1))
-    for x in range(ANCHO):
-        velo.putpixel((x, 0), int(235 * max(0.0, 1 - x / (ANCHO * 0.78)) ** 0.9))
-    velo = velo.resize((ANCHO, ALTO))
-    noche = Image.new('RGB', (ANCHO, ALTO), AZUL_NOCHE)
-    return Image.composite(noche, fondo, velo)
+    lienzo = Image.new('RGB', (ANCHO, ALTO), AZUL_NOCHE)
+    with Image.open(VIDEOS / 'cortinilla.jpg') as imagen:
+        alto = round(imagen.height * ANCHO / imagen.width)
+        lienzo.paste(imagen.convert('RGB').resize((ANCHO, alto), Image.LANCZOS), (0, 0))
+    ImageDraw.Draw(lienzo).rectangle((0, alto, ANCHO, alto + 5), fill=DORADO)
+    return lienzo
 
 
 def cortinilla(capitulo: int, titulo: str, subtitulo: str, logo, final: bool = False) -> Image.Image:
+    # La foto ocupa de 0 a 853 y ya lleva el escudo; abajo caben un rótulo y
+    # el título, y el renglón de subtítulos queda al pie, sin taparlos.
     lienzo = fondo_cortinilla()
     d = ImageDraw.Draw(lienzo)
-    x = 150
-
-    if logo is not None:
-        marca = logo.copy()
-        marca.thumbnail((260, 120), Image.LANCZOS)
-        lienzo.paste(marca, (x, 150), marca)
-
-    sobre = fuente('inter', 34, 600)
     if final:
-        d.text((x, 360), 'MANUAL DE USUARIO', font=sobre, fill=DORADO)
-        grande = fuente('fraunces', 92, 500)
-        y = 420
-        for linea in renglones('Parroquia Nuestra Señora de la Paz', grande, 1100):
-            d.text((x, y), linea, font=grande, fill=BLANCO)
-            y += 108
-        d.text((x, y + 30), 'El manual completo, con todas las pantallas, acompaña a estos videos.',
-               font=fuente('inter', 34, 400), fill=MARFIL)
-        return lienzo
-
-    rotulo = f'CAPÍTULO {capitulo}' if capitulo else 'PRESENTACIÓN'
-    d.text((x, 360), f'MANUAL DE USUARIO  ·  {rotulo}', font=sobre, fill=DORADO)
-    grande = fuente('fraunces', 120, 500)
-    y = 430
-    for linea in renglones(titulo, grande, 1150):
-        d.text((x, y), linea, font=grande, fill=BLANCO)
-        y += 138
-    if subtitulo:
-        letra = fuente('inter', 42, 400)
-        for linea in renglones(subtitulo, letra, 1050):
-            d.text((x, y + 30), linea, font=letra, fill=MARFIL)
-            y += 58
+        rotulo, titulo = 'MANUAL DE USUARIO', 'Parroquia Nuestra Señora de la Paz'
+    else:
+        parte = f'CAPÍTULO {capitulo}' if capitulo else 'PRESENTACIÓN'
+        rotulo = f'MANUAL DE USUARIO  ·  {parte}'
+    letra = fuente('inter', 28, 600)
+    d.text(((ANCHO - letra.getlength(rotulo)) / 2, 868), rotulo, font=letra, fill=DORADO)
+    grande = fuente('fraunces', 62, 500)
+    d.text(((ANCHO - grande.getlength(titulo)) / 2, 902), titulo, font=grande, fill=BLANCO)
+    if subtitulo and not final:
+        chica = fuente('inter', 30, 400)
+        d.text(((ANCHO - chica.getlength(subtitulo)) / 2, 996), subtitulo, font=chica, fill=MARFIL)
     return lienzo
 
 
@@ -381,106 +363,25 @@ def tarjeta_subtitulo(texto: str, letra) -> Image.Image:
 ANCHO_SUBTITULO = 1480
 
 
-# ----------------------------------------------------------------- cámara ---
+# --------------------------------------------------------------- grabación ---
 
 def suave(t: float) -> float:
     return 0.5 - 0.5 * math.cos(math.pi * max(0.0, min(1.0, t)))
 
 
-def a_proporcion(caja, w, h):
-    """Agranda la caja lo justo para que tenga la forma del video y cabe en la imagen."""
-    x0, y0, x1, y1 = caja
-    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-    bw, bh = x1 - x0, y1 - y0
-    razon = ANCHO / ALTO
-    if bw / bh < razon:
-        bw = bh * razon
-    else:
-        bh = bw / razon
-    # No acercarse de más: nunca menos del 38 % del ancho de la captura.
-    if bw < w * 0.38:
-        bw, bh = w * 0.38, w * 0.38 / razon
-    if bw > w:
-        bw, bh = w, w / razon
-    if bh > h:
-        bh, bw = h, h * razon
-    x0 = min(max(0, cx - bw / 2), w - bw)
-    y0 = min(max(0, cy - bh / 2), h - bh)
-    return (x0, y0, x0 + bw, y0 + bh)
-
-
-class Escena:
-    """Una captura con su movimiento de cámara."""
-
-    def __init__(self, nombre: str, foco):
-        ruta = CAPTURAS / f'{nombre}.webp'
-        if not ruta.exists():
-            raise FileNotFoundError(f'No existe la captura {ruta.name}; ¿falta tomarla con capturas_manual.js?')
-        self.imagen = Image.open(ruta).convert('RGB')
-        w, h = self.imagen.size
-        self.suelta = w < 1300 or h / w < 0.2   # un recorte: menú, barra, tarjeta
-
-        if self.suelta:
-            self.lamina = np.asarray(self._lamina())
-            return
-
-        # Al alejarse, la cámara toma de una copia ya reducida al ancho del
-        # video: reducir con interpolación en cada cuadro hace que el texto
-        # tiemble; reducir una vez, bien, y luego solo acercarse, no.
-        self.original = np.asarray(self.imagen)
-        self.reduccion = ANCHO / w
-        self.reducida = cv2.resize(self.original, (ANCHO, round(h * self.reduccion)),
-                                   interpolation=cv2.INTER_AREA)
-
-        razon = ANCHO / ALTO
-        completa = (0, 0, w, min(h, w / razon))           # todo el ancho, desde arriba
-        if foco:
-            fx0, fy0, fx1, fy1 = foco
-            self.desde = completa
-            self.hasta = a_proporcion((fx0 * w, fy0 * h, fx1 * w, fy1 * h), w, h)
-        elif h / w > 1 / razon + 0.02:
-            # Más alta que la pantalla: se recorre de arriba abajo, a todo lo ancho.
-            self.desde = completa
-            self.hasta = (0, h - completa[3], w, h)
-        else:
-            # Un leve acercamiento hacia el centro.
-            self.desde = completa
-            mx, my = w * 0.035, completa[3] * 0.035
-            self.hasta = (mx, my, w - mx, completa[3] - my)
-
-    def _lamina(self) -> Image.Image:
-        """Un recorte pequeño se presenta entero, sobre marfil, como una hoja con sombra."""
-        lienzo = Image.new('RGB', (ANCHO, ALTO), MARFIL)
-        img = self.imagen.copy()
-        img.thumbnail((ANCHO - 240, ALTO - 260), Image.LANCZOS)
-        if img.width < 600 and img.height < 600:
-            escala = min(2.0, 700 / img.width)
-            img = self.imagen.resize((int(self.imagen.width * escala / 2 * 2),
-                                      int(self.imagen.height * escala / 2 * 2)), Image.LANCZOS)
-            img.thumbnail((ANCHO - 240, ALTO - 260), Image.LANCZOS)
-        x, y = (ANCHO - img.width) // 2, (ALTO - 200 - img.height) // 2 + 30
-        sombra = Image.new('L', (ANCHO, ALTO), 0)
-        ImageDraw.Draw(sombra).rounded_rectangle((x + 6, y + 14, x + img.width + 6, y + img.height + 14),
-                                                 radius=14, fill=90)
-        sombra = sombra.filter(ImageFilter.GaussianBlur(18))
-        lienzo.paste(Image.new('RGB', (ANCHO, ALTO), (60, 60, 70)), (0, 0), sombra)
-        lienzo.paste(img, (x, y))
-        return lienzo
-
-    def cuadro(self, t: float) -> np.ndarray:
-        if self.suelta:
-            return self.lamina.copy()
-        k = suave(t)
-        x0, y0, x1, _ = (a + (b - a) * k for a, b in zip(self.desde, self.hasta))
-        escala = (x1 - x0) / ANCHO
-        origen = self.original
-        if escala > 1.0001:
-            origen = self.reducida
-            x0, y0, escala = x0 * self.reduccion, y0 * self.reduccion, escala * self.reduccion
-        matriz = np.float32([[escala, 0, x0], [0, escala, y0]])
-        return cv2.warpAffine(origen, matriz, (ANCHO, ALTO),
-                              flags=cv2.INTER_CUBIC | cv2.WARP_INVERSE_MAP,
-                              borderMode=cv2.BORDER_REPLICATE)
+def grabar_pantalla(nombre: str, escenas: list, carpeta: Path, servidor: str) -> list:
+    """Le pide a grabar_videos.js los cuadros de cada escena, hechos en vivo."""
+    shutil.rmtree(carpeta, ignore_errors=True)
+    carpeta.mkdir(parents=True)
+    plan = carpeta / 'plan.json'
+    plan.write_text(json.dumps({'base': servidor, 'publico': PUBLICO, 'escenas': escenas}), encoding='utf-8')
+    hecho = subprocess.run(['node', str(RAIZ / 'herramientas' / 'grabar_videos.js'), str(plan)],
+                           cwd=RAIZ, capture_output=True, text=True, encoding='utf-8')
+    if hecho.stdout.strip():
+        print(f'  {nombre}:\n{hecho.stdout.rstrip()}', flush=True)
+    if hecho.returncode != 0:
+        raise RuntimeError(f'la grabación falló: {hecho.stderr.strip()[-400:]}')
+    return json.loads((carpeta / 'clips.json').read_text(encoding='utf-8'))
 
 
 # ------------------------------------------------------------------ video ---
@@ -493,16 +394,22 @@ def armar(guion_ruta: Path) -> str:
     letra_sub = fuente('inter', 46, 550)
     logo = escudo()
 
-    # 1. La voz de cada tramo, y con ella la línea de tiempo.
-    tramos = []   # (tipo, datos, inicio, duración, pcm, tiempos, texto)
-    t = 0.0
+    # 1. La voz de cada tramo, la grabación a su ritmo, y la línea de tiempo.
     intro = guion.get('intro') or f'Capítulo {guion["capitulo"]}: {guion["titulo"]}.'
     partes = [('cortinilla', None, intro)] + [('escena', e, e['texto']) for e in guion['escenas']]
-    for tipo, escena, texto in partes:
-        pcm, tiempos = voz(texto)
-        habla = len(pcm) / 2 / MUESTREO
-        dura = ANTES_DE_HABLAR + habla + DESPUES_DE_HABLAR
-        tramos.append((tipo, escena, t, dura, pcm, tiempos, texto, habla))
+    voces = [voz(texto) for _, _, texto in partes]
+    minimos = [ANTES_DE_HABLAR + len(pcm) / 2 / MUESTREO + DESPUES_DE_HABLAR for pcm, _ in voces]
+    carpeta = VIDEOS / '.grabacion' / guion_ruta.stem
+    clips = grabar_pantalla(guion_ruta.stem,
+                            [{**e, 'dura': d} for e, d in zip(guion['escenas'], minimos[1:])], carpeta,
+                            SERVIDORES[guion['capitulo'] % len(SERVIDORES)])
+
+    tramos = []   # (tipo, clip, inicio, duración, pcm, tiempos, texto, habla)
+    t = 0.0
+    for n, ((tipo, _, texto), (pcm, tiempos)) in enumerate(zip(partes, voces)):
+        clip = clips[n - 1] if tipo == 'escena' else None
+        dura = max(minimos[n], clip['dura']) if clip else minimos[n]
+        tramos.append((tipo, clip, t, dura, pcm, tiempos, texto, len(pcm) / 2 / MUESTREO))
         t += dura
     tramos.append(('cierre', None, t, CIERRE, b'', [], '', 0.0))
     total = t + CIERRE
@@ -535,35 +442,45 @@ def armar(guion_ruta: Path) -> str:
 
     portada = np.asarray(cortinilla(guion['capitulo'], guion['titulo'], guion.get('subtitulo', ''), logo))
     cierre = np.asarray(cortinilla(0, '', '', logo, final=True))
-    camaras = {}
     anterior = None
+    leido, imagen = None, None
     n_total = int(total * FPS)
     for n in range(n_total):
         ahora = n / FPS
         i = next(i for i, tr in enumerate(tramos) if ahora < tr[2] + tr[3] or i == len(tramos) - 1)
-        tipo, escena, inicio, dura = tramos[i][:4]
-        local = (ahora - inicio) / dura
+        tipo, clip, inicio, dura = tramos[i][:4]
 
         if tipo == 'cortinilla':
             cuadro = portada.copy()
         elif tipo == 'cierre':
             cuadro = cierre.copy()
         else:
-            if i not in camaras:
-                camaras[i] = Escena(escena['imagen'], escena.get('foco'))
-                camaras.pop(i - 2, None)
-            cuadro = camaras[i].cuadro(local)
+            # El último cuadro grabado hasta este momento.
+            archivo = clip['cuadros'][0][1]
+            for momento, nombre in clip['cuadros']:
+                if momento > ahora - inicio:
+                    break
+                archivo = nombre
+            if archivo != leido:
+                leido = archivo
+                imagen = cv2.cvtColor(cv2.imread(str(carpeta / archivo)), cv2.COLOR_BGR2RGB)
+                if imagen.shape[:2] != (ALTO, ANCHO):
+                    imagen = cv2.resize(imagen, (ANCHO, ALTO), interpolation=cv2.INTER_AREA)
+            cuadro = imagen.copy()
 
         # Fundido con el final del tramo anterior.
         desde_inicio = ahora - inicio
-        if i > 0 and desde_inicio < FUNDIDO and anterior is not None:
+        # Solo hacia y desde las cortinillas: entre escenas la pantalla sigue en vivo.
+        entre_escenas = tipo == 'escena' and i > 1
+        if i > 0 and desde_inicio < FUNDIDO and anterior is not None and not entre_escenas:
             k = suave(desde_inicio / FUNDIDO)
             cuadro = cv2.addWeighted(anterior, 1 - k, cuadro, k, 0)
         if i + 1 < len(tramos) and ahora + 1 / FPS >= inicio + dura:
             anterior = cuadro.copy()
 
-        # El subtítulo vigente.
-        for a, b, color, alfa in tarjetas:
+        # El subtítulo vigente. En la portadilla no: taparía el título, que ya
+        # dice lo mismo (en el .srt sí queda).
+        for a, b, color, alfa in tarjetas if tipo != 'cortinilla' else []:
             if a <= ahora < b:
                 h, w = alfa.shape[:2]
                 x, y = (ANCHO - w) // 2, ALTO - 70 - h
@@ -579,6 +496,7 @@ def armar(guion_ruta: Path) -> str:
     if ffmpeg.wait() != 0:
         raise RuntimeError(f'ffmpeg falló con {mp4.name}')
     wav.unlink(missing_ok=True)
+    shutil.rmtree(carpeta, ignore_errors=True)
     minutos, segundos = divmod(int(total), 60)
     return f'  [ok] {mp4.name} ({minutos}:{segundos:02}, {mp4.stat().st_size // 1048576} MB)'
 

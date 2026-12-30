@@ -669,19 +669,88 @@ module.exports = [
 
     {
         id: 'galeria-lista',
-        titulo: 'La galería en el panel',
+        titulo: 'La galería en el panel: un álbum por actividad',
         url: '/admin/galeria',
         espera: '.sidebar-link',
-        // El panel enseña también las fotos ocultas, que lo están justamente
-        // porque no se pueden publicar —hay menores reconocibles en alguna—.
-        // Lo que la pantalla explica son las tarjetas, no las fotos.
+        // Puede haber fotos sin autorizar, con menores reconocibles: lo que se
+        // explica son las tarjetas, no las fotos.
         fotos: ['.card-img-top'],
     },
     {
-        id: 'galeria-subir',
-        titulo: 'Subir fotografías',
-        url: '/admin/galeria/subir',
-        espera: '#fotos',
+        id: 'galeria-nuevo',
+        titulo: 'Crear un álbum',
+        url: '/admin/galeria/crear',
+        espera: '#titulo',
+    },
+    {
+        id: 'galeria-album',
+        titulo: 'Dentro de un álbum: subir, autorizar y publicar',
+        url: '/admin/galeria/album?id=3',
+        espera: '#formSubirFotos',
+        completa: true,
+        fotos: ['.card-img-top'],
+    },
+    {
+        id: 'galeria-espacio',
+        titulo: 'Espacio de la galería y limpieza',
+        url: '/admin/galeria/espacio',
+        espera: '.table',
+        completa: true,
+    },
+    {
+        id: 'eventos-importar',
+        titulo: 'Importar la agenda desde una hoja de cálculo',
+        url: '/admin/eventos/importar',
+        espera: 'input[type=file]',
+    },
+    {
+        id: 'eventos-agenda-impresa',
+        titulo: 'La agenda impresa',
+        url: '/admin/eventos/agenda_impresa',
+        espera: 'body',
+    },
+    {
+        id: 'mesc-importar',
+        titulo: 'MESC — Importar turnos',
+        url: '/admin/mesc/turnos_importar',
+        espera: 'input[type=file]',
+    },
+    {
+        id: 'portada-panel',
+        titulo: 'Las franjas de la portada',
+        url: '/admin/portada',
+        espera: '.sidebar-link',
+        completa: true,
+    },
+    {
+        id: 'visitas-panel',
+        titulo: 'Visitas al sitio',
+        url: '/admin/visitas',
+        espera: '.grafica-barras',
+        completa: true,
+    },
+    {
+        id: 'publico-galeria-album',
+        titulo: 'Un álbum en el sitio',
+        url: '/galeria',
+        sesion: 'publico',
+        espera: '.barra-sitio',
+        antes: async (page) => {
+            const enlace = await page.$('main a[href*="galeria/"]');
+            if (enlace) {
+                await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle2' }), enlace.click()]);
+            }
+        },
+    },
+    {
+        id: 'publico-pie',
+        titulo: 'El pie del sitio, con el contador de visitas',
+        url: '/',
+        sesion: 'publico',
+        espera: '.pie-legal',
+        antes: async (page) => {
+            await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
+        },
     },
     {
         id: 'carrusel-lista',

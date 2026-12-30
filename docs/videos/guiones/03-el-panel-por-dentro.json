@@ -34,15 +34,15 @@
     },
     {
       "imagen": "panel-menu",
-      "texto": "El menú lateral está agrupado por temas, siempre en el mismo orden: Contenido, Parroquia, Pastorales, Trámites, Comunicación y Administración. El administrador tiene todas las entradas."
+      "texto": "El menú lateral está agrupado por temas, siempre en el mismo orden: Contenido, Parroquia, Pastorales, Trámites, Comunicación y Administración, donde el administrador tiene también Visitas."
     },
     {
       "imagen": "panel-menu-coordinador",
-      "texto": "Tu menú probablemente es más corto, porque cada entrada se dibuja solo si tu cuenta tiene permiso para esa pantalla. Si no está, no es que esté escondida: tu cuenta no la tiene. Así lo ve una coordinación general."
+      "texto": "Tu menú probablemente es más corto, porque cada entrada se dibuja solo si tu cuenta tiene permiso para esa pantalla. Si no está, tu cuenta no la tiene. Así lo ve una coordinación general."
     },
     {
       "imagen": "panel-campana",
-      "texto": "Los módulos de pastoral piden algo más que el permiso: administrar esa pastoral en concreto. Por eso la coordinadora de Coros no ve Catequesis. Y Avisos y Mensajes pueden traer una insignia roja con lo que tienes sin leer.",
+      "texto": "Los módulos de pastoral piden algo más que el permiso: administrar esa pastoral en concreto. Y algunas entradas traen una insignia roja con lo que está pendiente: avisos, mensajes y, para el administrador, las fotos por autorizar.",
       "foco": [
         0.0,
         0.2,
@@ -52,7 +52,7 @@
     },
     {
       "imagen": "panel-campana",
-      "texto": "Es el mismo número de la campana, arriba a la derecha, que suma los mensajes del formulario de contacto, los avisos hacia dentro que te tocan y, en MESC y Proclamadores, las solicitudes de cambio de turno. Al pulsarla se despliega la lista.",
+      "texto": "Es la campana, arriba a la derecha. Suma los mensajes del formulario de contacto, los avisos hacia dentro, los eventos que se suben o se autorizan, las solicitudes de cambio de turno y, al administrador, las fotos por autorizar.",
       "foco": [
         0.54,
         0.0,
@@ -100,7 +100,7 @@
     },
     {
       "imagen": "auditoria-lista",
-      "texto": "Por último, el sistema lleva una bitácora de quién hizo qué: cada alta, cada cambio y cada borrado, con la cuenta y la fecha. No es para vigilar, sino para saber quién despublicó un aviso sin discutir. El administrador la consulta en Administración, Auditoría.",
+      "texto": "Por último, el sistema lleva una bitácora de quién hizo qué: cada alta, cada cambio y cada borrado, con la cuenta y la fecha. El administrador la consulta en Administración, Auditoría.",
       "foco": [
         0.2,
         0.08,

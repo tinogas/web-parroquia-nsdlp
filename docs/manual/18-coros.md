@@ -1,6 +1,6 @@
 # 18. Coros
 
-La pastoral de música, organizada de una forma propia: **un coro por horario
+La pastoral de música. Hay **un coro por horario
 marcado "Tiene coro"**.
 
 **Menú:** Pastorales → Coros.
@@ -19,10 +19,8 @@ eucarística también puede llevar coro—, y a cada uno se le asigna:
 - Sus **integrantes**, con el número de quienes cantan ahí y un **+** que
   despliega la lista.
 
-Eso tiene una consecuencia práctica: **si un horario no aparece aquí, revisa
-su casilla "Tiene coro" en Horarios.** Se marca ahí y el coro aparece solo —
-ya no se escribe "con coro" a mano en la Nota del horario, que era texto libre
-sin forma de filtrar por eso.
+**Si un horario no aparece aquí, revisa su casilla "Tiene coro" en Horarios.**
+Al marcarla, el coro aparece solo.
 
 ## Integrantes
 
@@ -32,8 +30,7 @@ El catálogo de la pastoral: quién canta, y en qué misas. Cada persona se elig
 del equipo pastoral, como en los demás módulos, y puede estar en más de un
 coro.
 
-El listado se despliega con el **+** de cada coro, para poder ver la lista
-completa sin que la pantalla se haga interminable. Y como en los otros
+El listado se despliega con el **+** de cada coro. Como en los otros
 catálogos, cada quien trae su botón de **WhatsApp** y arriba está el **Mensaje
 para todos**.
 

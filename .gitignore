@@ -106,6 +106,8 @@ docs/videos/*.srt
 docs/videos/*.vtt
 docs/videos/*.wav
 docs/videos/.voz/
+docs/videos/.grabacion/
+docs/videos/anteriores/
 docs/videos/.cuadricula/
 docs/videos/index.html
 

@@ -6,7 +6,7 @@
   "escenas": [
     {
       "imagen": "respaldos-lista",
-      "texto": "Estos dos módulos no sirven para publicar nada, sino para poder dormir tranquilo: uno guarda copias de todo y el otro registra quién hizo qué. Los dos están en Administración, y son solo para el administrador."
+      "texto": "Estos dos módulos están en Administración y son solo para el administrador. Uno guarda copias de todo y el otro registra quién hizo qué."
     },
     {
       "imagen": "respaldos-lista",
@@ -40,7 +40,7 @@
     },
     {
       "imagen": "respaldos-lista",
-      "texto": "Ahora, dos advertencias que valen todo el capítulo. La primera: descárgalos y guárdalos fuera del hosting. Un respaldo que vive en el mismo servidor que la base no protege del caso que más importa: que el servidor se pierda.",
+      "texto": "Hay dos advertencias. La primera: descarga los respaldos y guárdalos fuera del hosting. Si el servidor se pierde, se pierden también los respaldos que estén en él.",
       "foco": [
         0.17,
         0.17,
@@ -50,17 +50,7 @@
     },
     {
       "imagen": "respaldos-lista",
-      "texto": "Bajarlos cada tanto a una computadora o a un disco de la parroquia es lo que convierte esta lista en un respaldo de verdad.",
-      "foco": [
-        0.6,
-        0.3,
-        0.98,
-        0.7
-      ]
-    },
-    {
-      "imagen": "respaldos-lista",
-      "texto": "La segunda: restaurar reemplaza todo lo que hay hoy. Lo capturado después de la fecha de ese respaldo desaparece. Por eso el panel te pide confirmarlo antes de hacerlo.",
+      "texto": "La segunda: restaurar reemplaza todo lo que hay hoy. Lo capturado después de la fecha de ese respaldo desaparece. El panel te pide confirmarlo antes de hacerlo.",
       "foco": [
         0.17,
         0.32,
@@ -70,7 +60,7 @@
     },
     {
       "imagen": "respaldos-lista",
-      "texto": "Y por eso, antes de tocar nada, el panel genera por su cuenta un respaldo del estado actual. Si la restauración no era lo que querías, hay por dónde volver.",
+      "texto": "Antes de tocar nada, el panel genera un respaldo del estado actual, con el que se puede volver atrás.",
       "foco": [
         0.17,
         0.17,
@@ -80,7 +70,7 @@
     },
     {
       "imagen": "respaldos-lista",
-      "texto": "Un respaldo antes de cada cambio grande, como una carga masiva, una limpieza de datos o un cambio de servidor, es la costumbre que conviene tener."
+      "texto": "Genera un respaldo antes de cada cambio grande, como una carga masiva, una limpieza de datos o un cambio de servidor."
     },
     {
       "imagen": "auditoria-lista",
@@ -88,7 +78,7 @@
     },
     {
       "imagen": "auditoria-lista",
-      "texto": "Se puede filtrar por usuario, por tipo de acción, por tabla, que es el dato que se tocó, y por fechas. Así se responden las preguntas que de verdad se hacen. ¿Quién despublicó el aviso? ¿Quién borró esa foto? ¿Alguien entró a las inscripciones el mes pasado?",
+      "texto": "Se puede filtrar por usuario, por tipo de acción, por tabla, que es el dato que se tocó, y por fechas.",
       "foco": [
         0.21,
         0.14,
@@ -98,7 +88,7 @@
     },
     {
       "imagen": "auditoria-lista",
-      "texto": "Dos cosas que conviene saber. La primera: la impersonación queda registrada como lo que es. Cuando el administrador entra con Usar como, la bitácora anota quién es él en realidad. No hay forma de actuar en nombre de otra persona sin dejar rastro.",
+      "texto": "Cuando el administrador entra con Usar como, la bitácora anota también quién es él en realidad.",
       "foco": [
         0.21,
         0.78,
@@ -107,12 +97,8 @@
       ]
     },
     {
-      "imagen": "auditoria-lista",
-      "texto": "La segunda: no es para vigilar a nadie. Es para poder reconstruir lo que pasó sin que se vuelva una discusión de memoria contra memoria. La mayoría de las veces la respuesta es un descuido, y saberlo evita repetirlo."
-    },
-    {
       "imagen": "respaldos-lista",
-      "texto": "Para terminar, una rutina mínima que basta. Primero, un respaldo al mes, y otro antes de cualquier cambio grande. Segundo, descargarlo y guardarlo fuera del servidor.",
+      "texto": "La rutina recomendada es esta. Primero, un respaldo al mes, y otro antes de cualquier cambio grande. Segundo, descargarlo y guardarlo fuera del servidor.",
       "foco": [
         0.6,
         0.08,

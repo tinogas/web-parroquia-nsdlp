@@ -1,11 +1,8 @@
 # 7. Cursos e inscripciones
 
 Un curso es una formación con fechas, cupo y gente apuntada: el taller de
-catequistas, la preparación para el bautismo, un ciclo de pláticas. Se publica
-como cualquier otra cosa, pero tiene algo que los demás módulos no tienen:
-**recibe inscripciones desde el sitio**, y esas inscripciones son datos
-personales de gente que confió en la parroquia. Este capítulo trata las dos
-mitades.
+catequistas, la preparación para el bautismo, un ciclo de pláticas. Además,
+**recibe inscripciones desde el sitio**, que contienen datos personales.
 
 **Menú:** Comunicación → Cursos, y Trámites → Inscripciones.
 
@@ -20,15 +17,13 @@ título del curso, su modalidad, cuándo inicia y en qué escalón está.
 
 ![El formulario de un curso](img/cursos-form.webp)
 
-Es el formulario más largo del panel, pero está partido en cuatro bloques que
-se entienden solos.
+Está partido en cuatro bloques.
 
 ### De qué se trata
 
 - **Título.** Obligatorio.
 - **Dirigido a.** Una línea que dice a quién va: «Jóvenes de 15 a 18 años»,
-  «Papás y padrinos». Sale en la tarjeta del sitio y ayuda a que no se apunte
-  quien no debe.
+  «Papás y padrinos». Sale en la tarjeta del sitio.
 - **Descripción** y **Objetivos.** El detalle, con el editor de texto.
 
 ### Cómo se da
@@ -44,9 +39,7 @@ se entienden solos.
 ### Fechas y lugar
 
 - **Inicio** y **Fin**: solo la fecha, sin hora.
-- **Horario**, en texto libre: «Sábados de 10:00 a 12:00». Se escribe así
-  porque un curso rara vez cabe en una hora exacta, y esta línea es la que la
-  gente lee.
+- **Horario**, en texto libre: «Sábados de 10:00 a 12:00».
 - **Lugar**, también libre.
 
 ### Inscripciones
@@ -63,8 +56,8 @@ Este bloque es el que decide si el curso recibe gente o solo se anuncia:
 - **Cierre de inscripciones.** La fecha a partir de la cual el formulario deja
   de aceptar gente.
 - **Normalmente lo toman menores.** Con esto encendido, el formulario del sitio
-  pide además los datos del tutor. Es el interruptor que hay que recordar en
-  los cursos de niños y adolescentes.
+  pide además los datos del tutor. Enciéndelo en los cursos de
+  niños y adolescentes.
 
 ### Orden y publicación
 
@@ -79,8 +72,7 @@ Este bloque es el que decide si el curso recibe gente o solo se anuncia:
 Un curso puede llevar su lista de **sesiones**: número, fecha, título y
 descripción de cada clase. Esa parte **solo aparece cuando el curso ya está
 guardado**, debajo de la descripción: se agregan de una en una con el botón de
-arriba, y cada una se edita desde su propio renglón. Es a propósito —un curso
-sin guardar todavía no tiene a qué colgarle las sesiones—, así que el orden de
+arriba, y cada una se edita desde su propio renglón. El orden de
 trabajo es: llenar el curso, guardar, y entonces capturar el temario.
 
 ## Las inscripciones
@@ -110,7 +102,7 @@ Arriba hay dos filtros, el **curso** y el **estado**, y un botón para
 
 Con **Ver** se abre el expediente: el curso y el folio arriba, cuándo se
 recibió, y los datos de quien se inscribe —nombre, fecha de nacimiento,
-teléfono, correo y las notas que haya escrito—. Si es menor de edad, aparece
+teléfono, correo, el centro al que pertenece y las notas que haya escrito—. Si es menor de edad, aparece
 marcado como tal y con una segunda tarjeta con los datos de su tutor.
 
 A la derecha se cambia el estado y se guarda con **Actualizar estado**. Es lo
@@ -119,19 +111,16 @@ que se hace al confirmarle el lugar a alguien o al darlo de baja.
 ## Lo que hay que cuidar
 
 Estos datos —y los mensajes de contacto— son los únicos datos personales de
-fuera que guarda el sistema, y algunos son de menores. Tres reglas que no son
-del programa sino de la parroquia:
+fuera que guarda el sistema, y algunos son de menores. Tres reglas de la
+parroquia:
 
 - **No salen del panel.** No se publican, ni completos ni en resumen; el
   listado no es para pasarlo por WhatsApp.
-- **El archivo exportado es el eslabón débil.** Un CSV en la carpeta de
-  Descargas de una computadora compartida es una lista de nombres, teléfonos y
-  fechas de nacimiento al alcance de cualquiera. Se exporta para un trabajo
-  concreto y se borra al terminar.
-- **Solo quien tiene que verlos.** Por eso Secretaría es un rol aparte: quien
-  atiende la oficina necesita estos dos módulos y nadie más los ve. Ni
-  siquiera el Editor, que puede tocar todo el contenido del sitio.
+- **Cuida el archivo exportado.** Lleva nombres, teléfonos y fechas de
+  nacimiento: se exporta para un trabajo concreto y se borra al terminar.
+- **Solo quien tiene que verlos.** El rol Secretaría es para quien atiende
+  la oficina. El Editor no ve estos datos.
 
-Lo que el sistema garantiza por su cuenta es que nadie se inscribe sin haber
+Además, nadie se inscribe sin haber
 aceptado el aviso de privacidad, y que queda guardado **a qué versión del
 aviso** dijo que sí.

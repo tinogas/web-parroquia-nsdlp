@@ -1,10 +1,8 @@
 # Manual de usuario
 
 Cómo se usa el sitio de la Parroquia Nuestra Señora de la Paz y su panel de
-administración, escrito para el equipo parroquial. Lo que se entrega es un
-documento de **Word**; lo que se versiona aquí son sus capítulos en Markdown y
-las capturas, que es lo que se puede revisar en un diff y corregir sin abrir
-nada.
+administración, escrito para el equipo parroquial. Se entrega como documento
+de **Word**. Aquí están sus capítulos en Markdown y las capturas.
 
 ## Cómo se arma el Word
 
@@ -14,15 +12,13 @@ python herramientas/manual_a_word.py --pdf    # y además el PDF, para repartir
 ```
 
 Junta los capítulos en orden, les pone portada con el escudo de la parroquia,
-índice con números de página, y pie numerado. El .docx y el PDF **no se
-versionan** —se rehacen con ese comando—, así que las correcciones van siempre
-a los `.md`: editar el Word a mano funciona una vez, hasta que alguien vuelva a
-generar y lo pise.
+índice con números de página y pie numerado. El .docx y el PDF **no se
+versionan**. Las correcciones se hacen en los `.md`.
 
 ## Videos
 
-Cada capítulo tiene además su video narrado y subtitulado, hecho con las
-mismas capturas. Sus guiones y cómo se arman están en
+Cada capítulo tiene además su video narrado y subtitulado, grabado en vivo
+sobre una copia del sitio. Sus guiones y cómo se arman están en
 [`docs/videos/`](../videos/README.md). Cuando se corrige un capítulo, conviene
 revisar si su guion dice lo mismo.
 
@@ -70,6 +66,7 @@ El orden es el del número en el nombre del archivo.
 - [20 — Usuarios](20-usuarios.md)
 - [21 — Configuración](21-configuracion.md)
 - [22 — Respaldos y bitácora](22-respaldos-y-bitacora.md)
+- [23 — Visitas al sitio](23-visitas-al-sitio.md)
 
 ## Las capturas
 
@@ -83,10 +80,8 @@ node herramientas/capturas_manual.js                # todas
 node herramientas/capturas_manual.js avisos-*       # solo un capítulo
 ```
 
-Conviene tomarlas sobre **una copia de la base**, servida aparte, y no sobre la
-de uso diario: entrar al panel queda en la bitácora, y las capturas del enlace
-personal le crean uno a una persona y cuentan como que abrió su página. La
-dirección de ese sitio de pruebas se le pasa en `MANUAL_BASE`:
+Tómalas sobre **una copia de la base**, servida aparte, y no sobre la de uso
+diario. La dirección de ese sitio de pruebas se le pasa en `MANUAL_BASE`:
 
 ```sh
 MANUAL_BASE=http://127.0.0.1:8091 node herramientas/capturas_manual.js
@@ -116,11 +111,8 @@ MANUAL_PASSWORD_PERFILES=…
 Sin esas dos líneas, esas dos capturas fallan con un mensaje explicando qué
 falta; el resto del catálogo no las necesita y se genera igual.
 
-Las capturas se guardan en WebP, que pesa la quinta parte que un PNG y se ve
-igual; al armar el Word se convierten solas, porque Word no lee ese formato.
+Las capturas se guardan en WebP y se convierten solas al armar el Word.
 
-**El guion es también el que tapa los datos personales antes de disparar.** Una
-captura tomada por fuera de él —un recorte de pantalla pegado a mano— se lleva
-a un repositorio público los teléfonos y los correos de la gente de la
-parroquia. Si hace falta una pantalla que todavía no cubre, se agrega a la
+**El guion tapa los datos personales antes de disparar.** No pegues capturas
+tomadas a mano: pueden llevar teléfonos y correos al repositorio. Si hace falta una pantalla que todavía no cubre, se agrega a la
 lista; no se pega una captura suelta.
