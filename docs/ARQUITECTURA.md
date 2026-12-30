@@ -2222,7 +2222,7 @@ las personas (`autorizacion_imagen`, quien sube) y la autorizó el administrador
 - El botón de autorizar manda una huella del texto de cada foto: si cambió mientras el
   administrador revisaba, esa no se autoriza.
 - El navegador reduce cada foto a 1600 px y la manda sola (`assets/js/subir_galeria.js`), y
-  el servidor la regraba con GD (`Upload::fotosGaleria()`), con lo que se van los datos de
+  el servidor la regraba con GD y la comprime a WebP calidad 80 (`Upload::fotosGaleria()`), con lo que se van los datos de
   la cámara, ubicación incluida. **Sin GD en el servidor no hay miniaturas** y las fotos que
   lleguen sin pasar por el JavaScript conservan esos datos.
 - Una foto sin autorizar no aparece en ninguna página, pero el archivo existe: quien tenga

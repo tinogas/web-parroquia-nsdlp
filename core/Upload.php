@@ -61,12 +61,14 @@ class Upload
     // ── Fotos de la galería ─────────────────────────────────────────────
 
     private const LADO_MINIATURA  = 480;
+    private const CALIDAD_FOTO    = 80;         // a 1600 px no se distingue del original en pantalla
     private const PIXELES_MAXIMOS = 40000000;   // más que eso agota la memoria del hosting
 
     /**
      * Fotos de la galería, de un input con multiple. Con GD se regraba cada una
      * —lo que borra los datos de la cámara, ubicación incluida—, se endereza,
-     * se limita a 1600 px por lado y se le hace miniatura. Sin GD se guarda tal
+     * se limita a 1600 px por lado, se comprime a WebP (o JPEG, si el GD del
+     * servidor no sabe de WebP) y se le hace miniatura. Sin GD se guarda tal
      * como llegó y sin miniatura.
      *
      * @return array<int, array{archivo: string, miniatura: ?string}>
@@ -91,7 +93,7 @@ class Upload
                     'size'     => $archivos['size'][$i],
                 ], 'galeria', 'galeria', self::TIPOS_IMAGEN, self::MAX_IMAGEN, false);
 
-                $fotos[] = ['archivo' => $ruta, 'miniatura' => self::prepararFoto($ruta)];
+                $fotos[] = self::prepararFoto($ruta);
             } catch (RuntimeException $e) {
                 $errores[] = $archivos['name'][$i] . ': ' . $e->getMessage();
             }
@@ -99,8 +101,12 @@ class Upload
         return $fotos;
     }
 
-    /** Regraba la foto y devuelve la ruta de su miniatura, o null sin GD. */
-    private static function prepararFoto(string $ruta): ?string
+    /**
+     * Comprime la foto y le hace miniatura. La ruta puede cambiar de extensión.
+     *
+     * @return array{archivo: string, miniatura: ?string}
+     */
+    private static function prepararFoto(string $ruta): array
     {
         $absoluta = rtrim(BASE_PATH, '/\\') . '/' . $ruta;
         $info     = @getimagesize($absoluta);
@@ -108,8 +114,9 @@ class Upload
             self::borrar($ruta);
             throw new RuntimeException($info ? 'La imagen es demasiado grande.' : 'La imagen está dañada.');
         }
+        $sinCambios = ['archivo' => $ruta, 'miniatura' => null];
         if (!function_exists('imagecreatetruecolor')) {
-            return null;
+            return $sinCambios;
         }
 
         $mime   = $info['mime'];
@@ -125,7 +132,7 @@ class Upload
             throw new RuntimeException('La imagen está dañada.');
         }
         if ($origen === null) {
-            return null;   // formato que este GD no sabe leer: se queda como llegó
+            return $sinCambios;   // formato que este GD no sabe leer: se queda como llegó
         }
 
         // La cámara anota el giro aparte; al regrabar se pierde la nota, así que
@@ -138,8 +145,22 @@ class Upload
         }
 
         // Los GIF pueden estar animados: el original no se toca.
+        $final = $ruta;
         if ($mime !== 'image/gif') {
-            self::grabar(self::reducir($origen, self::ANCHO_MAXIMO, $mime), $absoluta, $mime);
+            $destino = function_exists('imagewebp') ? 'image/webp' : $mime;
+            if ($destino !== $mime) {
+                $final = preg_replace('/\.[a-z]+$/', '.webp', $ruta);
+            }
+            // Un PNG puede ser transparente: la copia la conserva solo si el
+            // formato de salida la admite.
+            self::grabar(
+                self::reducir($origen, self::ANCHO_MAXIMO, $destino),
+                rtrim(BASE_PATH, '/\\') . '/' . $final,
+                $destino
+            );
+            if ($final !== $ruta) {
+                self::borrar($ruta);
+            }
         }
 
         $miniatura = preg_replace('/\.[a-z]+$/', '_min.jpg', $ruta);
@@ -148,7 +169,7 @@ class Upload
             rtrim(BASE_PATH, '/\\') . '/' . $miniatura,
             'image/jpeg'
         );
-        return $miniatura;
+        return ['archivo' => $final, 'miniatura' => $miniatura];
     }
 
     /** Copia de la imagen con su lado mayor no más largo que $lado. */
@@ -174,11 +195,17 @@ class Upload
 
     private static function grabar(\GdImage $imagen, string $destino, string $mime): void
     {
-        match ($mime) {
-            'image/png'  => imagepng($imagen, $destino, 8),
-            'image/webp' => imagewebp($imagen, $destino, 85),
-            default      => imagejpeg($imagen, $destino, 85),
+        if ($mime === 'image/jpeg') {
+            imageinterlace($imagen, true);   // progresivo: pesa algo menos
+        }
+        $grabada = match ($mime) {
+            'image/png'  => imagepng($imagen, $destino, 9),
+            'image/webp' => imagewebp($imagen, $destino, self::CALIDAD_FOTO),
+            default      => imagejpeg($imagen, $destino, self::CALIDAD_FOTO),
         };
+        if (!$grabada) {
+            throw new RuntimeException('No se pudo guardar la foto en el servidor.');
+        }
     }
 
     /** Documentos PDF: el boletín semanal, principalmente. */

@@ -65,6 +65,21 @@ class GaleriaModel extends Model
         return (int) $this->fetchColumn('SELECT COUNT(*) FROM galeria_imagenes f WHERE ' . self::PENDIENTE);
     }
 
+    /** Los álbumes con fotos por autorizar, para la campanita del administrador. */
+    public function albumesConPendientes(int $limite): array
+    {
+        return $this->fetchAll(
+            'SELECT a.id, a.titulo, p.nombre AS pastoral_nombre, COUNT(*) AS pendientes
+               FROM galeria_imagenes f
+               JOIN galeria_albumes a ON a.id = f.album_id
+               LEFT JOIN pastorales p ON p.id = a.pastoral_id
+              WHERE ' . self::PENDIENTE . '
+              GROUP BY a.id, a.titulo, p.nombre
+              ORDER BY MAX(f.id) DESC
+              LIMIT ' . max(1, $limite)
+        );
+    }
+
     public function albumPorId(int $id): ?array
     {
         return $this->fetchOne(

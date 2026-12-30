@@ -26,8 +26,9 @@ esperan autorización.
 3. **Publicar álbum**. En el sitio se ven solo las fotos ya autorizadas; las demás van
    apareciendo conforme el administrador las autorice.
 
-Las fotos se reducen antes de enviarse y se les quitan los datos de la cámara, incluida la
-ubicación donde se tomaron.
+Las fotos se reducen y se comprimen al subirlas, para que ocupen poco espacio sin perder
+calidad a la vista, y se les quitan los datos de la cámara, incluida la ubicación donde se
+tomaron.
 
 ### La palomita que no hay que pasar por alto
 
@@ -40,8 +41,9 @@ permiso. La casilla es donde esa responsabilidad se hace explícita.
 
 ### La autorización del administrador
 
-Toda foto nueva queda **Pendiente**. El administrador ve cuántas hay (en el menú y en la
-galería), entra al álbum y:
+Toda foto nueva queda **Pendiente**. Al administrador se le enciende la **campanita** con
+los álbumes que tienen fotos esperando (también las ve en el menú y en la galería). Entra al
+álbum y:
 
 - **autoriza todas** de una vez con un botón, o una por una;
 - **rechaza** las que no deban salir, escribiendo el motivo, que ve quien las subió.

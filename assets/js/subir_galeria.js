@@ -57,7 +57,7 @@
                 lienzo.toBlob(function (blob) {
                     if (!blob) { mal(new Error('No se pudo reducir la imagen.')); return; }
                     bien({ blob: blob, nombre: archivo.name.replace(/\.[^.]*$/, '') + '.jpg' });
-                }, 'image/jpeg', 0.85);
+                }, 'image/jpeg', 0.92);
             });
         });
     }
