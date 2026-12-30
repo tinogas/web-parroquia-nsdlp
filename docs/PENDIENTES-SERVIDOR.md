@@ -196,4 +196,4 @@ sigue con los pasos 3 y 4.
 
 | Fecha | Qué se aplicó | Quién | Notas |
 |---|---|---|---|
-| | | | |
+| 29-dic-2026 | Migraciones 22, 23 y 24, y los archivos de `main` (`60fbd9a`): menús y submenús, portada configurable y copyright del pie | Administrador del sitio | Primero la base y enseguida el código |
