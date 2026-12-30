@@ -157,6 +157,9 @@ corrigió «Diacono» por «Diácono»; allá se hace igual, desde su ficha.
 ## 4. Comprobar en el sitio
 
 - [ ] Contenido → Menú del sitio abre.
+- [ ] En esa pantalla, crear un menú de prueba, colgarle una página, verlo en el sitio y
+      quitarlo.
+- [ ] Contenido → Portada abre y la portada del sitio se ve como siempre.
 - [ ] MESC → Ministros y Proclamadores abren, y cada quien tiene su botón de enlace.
 - [ ] Coros → Integrantes, Catequesis → Catequistas y el panel de cualquier pastoral abren.
 - [ ] MESC → Cambios de turno y Proclamadores → Cambios de turno abren.
