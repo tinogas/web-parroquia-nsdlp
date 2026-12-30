@@ -11,49 +11,69 @@ acaban:
 
 ## La galería
 
-![La galería en el panel](img/galeria-lista.webp)
+La galería se organiza en **álbumes**, uno por actividad: la posada, las primeras
+comuniones, la kermés. Cada álbum lleva nombre, fecha, descripción y la pastoral que lo
+hizo.
 
-Las fotos se ven en cuadrícula, cada una con sus etiquetas. Arriba, los filtros
-*Todas*, *Publicadas* y *Ocultas*, y el botón azul **Subir fotografías**.
+En el panel se ven como tarjetas, con cuántas fotos tienen, si están publicados y cuántas
+esperan autorización.
 
-Cada foto lleva tres etiquetas, y conviene leerlas juntas:
+### Cómo se publica un álbum
 
-| Etiqueta | Qué dice |
-|---|---|
-| **Publicada** / **Oculta** | Si se ve en el sitio o no |
-| **Autorizada** / **Sin autorizar** | Si hay permiso de las personas que salen |
-| *(nombre de pastoral)* | De quién es la foto |
+1. **Nuevo álbum**: nombre, fecha, descripción y pastoral.
+2. **Subir fotografías**, dentro del álbum. Se pueden elegir muchas a la vez, también desde
+   el celular: se van subiendo una por una, con una barra de avance.
+3. **Publicar álbum**. En el sitio se ven solo las fotos ya autorizadas; las demás van
+   apareciendo conforme el administrador las autorice.
 
-Al hacer clic en una foto se ve a tamaño completo. Su ficha se abre con el
-botón **Editar** de la tarjeta: ahí se le pone **título**, **texto
-alternativo** —la descripción que leen quienes usan lector de pantalla— y
-**orden**, y se cambian los dos interruptores.
-
-### Subir fotos
-
-![Subir fotografías](img/galeria-subir.webp)
-
-Se pueden elegir **varias a la vez**, hasta 4 MB cada una, en JPG, PNG, WebP o
-GIF. Se indica de qué pastoral son y se sube el lote entero de una vez.
-
-**Las fotos se suben sin publicar**, aunque se marque la autorización: quedan
-como *Ocultas* para revisarlas, y se publican una por una desde su ficha, con
-el botón **Editar** del listado.
+Las fotos se reducen y se comprimen al subirlas, para que ocupen poco espacio sin perder
+calidad a la vista, y se les quitan los datos de la cámara, incluida la ubicación donde se
+tomaron.
 
 ### La palomita que no hay que pasar por alto
 
-> **«Cuento con autorización para usar estas fotografías en el sitio»**
+> **«Tengo permiso de las personas que salen en las fotos, o de sus padres o tutores si son
+> menores»**
 
-Es la casilla más importante del módulo, y el sistema la toma en serio: **sin
-marcarla, las fotos se guardan pero nunca se muestran en el sitio público.** No
-se pierden ni hay que volver a subirlas: quedan ahí, marcadas como *Sin
-autorizar*, y se pueden ir autorizando una por una cuando el lote es mixto.
+Sin marcarla no se suben. Una foto de una posada o de una primera comunión es una fotografía
+de personas identificables, muchas veces de menores, y publicarla en internet requiere
+permiso. La casilla es donde esa responsabilidad se hace explícita.
 
-Vale la pena decir por qué existe. Una foto de una posada o de una primera
-comunión es una fotografía de personas identificables, muchas veces de menores,
-y publicarla en internet requiere permiso de quien aparece —de sus padres, si
-son niños—. La casilla es el sitio donde esa responsabilidad se hace explícita:
-quien sube las fotos declara que ese permiso existe.
+### La autorización del administrador
+
+Toda foto nueva queda **Pendiente**. Al administrador se le enciende la **campanita** con
+los álbumes que tienen fotos esperando (también las ve en el menú y en la galería). Entra al
+álbum y:
+
+- **autoriza todas** de una vez con un botón, o una por una;
+- **rechaza** las que no deban salir, escribiendo el motivo, que ve quien las subió.
+
+Solo el administrador autoriza; el editor no.
+
+| Etiqueta | Qué dice |
+|---|---|
+| **Pendiente** | Falta que el administrador la revise |
+| **Autorizada** | Se ve en el sitio si el álbum está publicado |
+| **Rechazada** | No se ve; abajo dice por qué |
+| **Sin permiso de las personas** | No se puede autorizar hasta marcar el permiso en *Editar* |
+
+### Qué se puede cambiar después
+
+- En **Editar** de cada foto: título, texto alternativo (lo que leen quienes usan lector de
+  pantalla), orden, **Usar de portada** y **Eliminar**.
+- Si cambias el título o el texto de una foto ya autorizada, **vuelve a Pendiente**.
+- El nombre y la descripción de un álbum **publicado** solo los cambia el administrador.
+- **Quitar del sitio** esconde el álbum sin borrar nada. **Eliminar álbum** borra también
+  sus fotos, y no se puede deshacer.
+
+Quien coordina una pastoral ve y cambia solo los álbumes de la suya.
+
+### En el sitio
+
+La sección *Galería* muestra una tarjeta por álbum, con una etiqueta pequeña con el nombre
+de la pastoral (los álbumes generales no la llevan). Los álbumes aparecen además en la
+página de su pastoral. Al pie de cada uno está **Pedir que se quite una foto**, que lleva a
+Contacto.
 
 ## El carrusel
 

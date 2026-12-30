@@ -110,7 +110,25 @@
             }
         }
 
-        $sinLeerTotal = $mensajesSinLeer + $avisosSinLeer + $campanaCambios['total'] + $eventosSinLeer;
+        // Fotos de la galería que esperan autorización, solo al administrador,
+        // que es el único que puede darla. No se marcan como leídas: siguen
+        // contando hasta que se autorizan o rechazan. Sin la migración de
+        // álbumes, la campana sigue como antes.
+        $fotosPendientes = 0;
+        $fotosAlbumes = [];
+        if (Auth::estaAutenticado() && Auth::esAdmin()) {
+            try {
+                require_once BASE_PATH . '/modules/galeria/GaleriaModel.php';
+                $galeriaModel = new GaleriaModel();
+                $fotosPendientes = $galeriaModel->pendientesTotal();
+                $fotosAlbumes = $fotosPendientes ? $galeriaModel->albumesConPendientes(5) : [];
+            } catch (PDOException $e) {
+                $fotosPendientes = 0;
+            }
+        }
+
+        $sinLeerTotal = $mensajesSinLeer + $avisosSinLeer + $campanaCambios['total'] + $eventosSinLeer
+                      + $fotosPendientes;
         $puedeVerCampana = Auth::tienePermiso('mensajes.ver') || Auth::tienePermiso('avisos.ver')
                         || Auth::tienePermiso('eventos.ver') || $campanaCambios['total'] > 0;
         ?>
@@ -143,6 +161,30 @@
                 <span class="dropdown-item-text text-muted small mb-0">
                     <i class="bi bi-check2-circle me-1"></i>Nada sin leer.
                 </span>
+                <?php endif; ?>
+
+                <?php if ($fotosAlbumes): ?>
+                <h6 class="dropdown-header">
+                    Fotos por autorizar
+                    <span class="badge rounded-pill bg-danger"><?= (int) $fotosPendientes ?></span>
+                </h6>
+                <?php foreach ($fotosAlbumes as $fa): ?>
+                <a class="dropdown-item d-flex gap-2 align-items-start py-2"
+                   href="<?= e(url_admin('galeria', 'album', ['id' => $fa['id']])) ?>">
+                    <i class="bi bi-images text-dorado mt-1"></i>
+                    <span class="flex-grow-1" style="white-space:normal">
+                        <span class="d-block small fw-semibold"><?= e($fa['titulo']) ?></span>
+                        <span class="d-block small text-muted">
+                            <?= (int) $fa['pendientes'] ?> por autorizar · <?= e($fa['pastoral_nombre'] ?? 'General') ?>
+                        </span>
+                    </span>
+                </a>
+                <?php endforeach; ?>
+                <a class="dropdown-item small text-muted"
+                   href="<?= e(url_admin('galeria', '', ['filtro' => 'pendientes'])) ?>">Ver todos</a>
+                <?php if ($eventosUltimos || $campanaCambios['grupos'] || $avisosUltimos || $mensajesUltimos): ?>
+                <hr class="dropdown-divider">
+                <?php endif; ?>
                 <?php endif; ?>
 
                 <?php if ($eventosUltimos): ?>

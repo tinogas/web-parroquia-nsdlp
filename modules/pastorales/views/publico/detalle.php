@@ -92,6 +92,17 @@
                 </div>
                 <?php endif; ?>
 
+                <?php if ($albumes): ?>
+                <h2 class="h5 fw-bold mb-3">Álbumes de fotos</h2>
+                <div class="row g-3 mb-4">
+                    <?php foreach ($albumes as $album): ?>
+                    <div class="col-6">
+                        <?php require BASE_PATH . '/modules/galeria/views/publico/tarjeta.php'; ?>
+                    </div>
+                    <?php endforeach; ?>
+                </div>
+                <?php endif; ?>
+
                 <?php if ($proximosEventos): ?>
                 <h2 class="h5 fw-bold mb-3">Próximos eventos</h2>
                 <div class="row g-3 mb-2">

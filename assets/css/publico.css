@@ -697,6 +697,48 @@
     transform: scale(1.05);
 }
 
+/* Álbumes: la tarjeta y la etiqueta de su pastoral en una esquina. */
+.tarjeta-album { overflow: hidden; border-radius: var(--radio); }
+
+.tarjeta-album-foto {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--marfil);
+}
+
+.tarjeta-album-foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .25s ease;
+}
+
+.tarjeta-album:hover img { transform: scale(1.05); }
+
+.etiqueta-pastoral {
+    position: absolute;
+    top: .5rem;
+    left: .5rem;
+    max-width: calc(100% - 1rem);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    padding: .15rem .6rem;
+    border-radius: 1rem;
+    background: rgba(15, 20, 30, .75);
+    color: #fff;
+    font-size: .7rem;
+    font-weight: 600;
+}
+
+/* En el encabezado del álbum va en el flujo, no sobre una foto. */
+.etiqueta-pastoral-suelta {
+    position: static;
+    max-width: 100%;
+    white-space: normal;
+}
+
 /* ---- Listas con icono ---- */
 
 .lista-contacto li,

@@ -258,18 +258,29 @@ Es la cuarta migración del día: `docs/migraciones/2026-09-04-evangelio-del-dia
 Diapositivas de la portada. `imagen` obligatoria, más `titulo`, `subtitulo`, `enlace`,
 `orden` y `activo`. `id TINYINT UNSIGNED`: no van a ser muchas.
 
+### `galeria_albumes`
+
+`titulo`, `slug` (único; no cambia al renombrar), `descripcion`, `fecha`, `pastoral_id`
+(NULL = álbum general), `portada_id` (FK a `galeria_imagenes`, opcional), `publicado`,
+`usuario_id`, `created_at`, `updated_at`.
+
 ### `galeria_imagenes`
 
-`archivo`, `titulo`, `alt_texto`, `pastoral_id` y `evento_id` opcionales, `orden`,
-`publicada`, `usuario_id`, `created_at`. `evento_id` tiene FK real a `eventos(id)` — esa
-tabla ya existe en el mismo `install.sql`. `pastoral_id` todavía no: se agrega en la
-etapa 6, cuando exista `pastorales`. Mismo caso en `avisos.pastoral_id` y
-`eventos.pastoral_id`.
+`album_id` (FK en cascada), `archivo`, `miniatura` (NULL sin GD), `titulo`, `alt_texto`,
+`pastoral_id` (copia la de su álbum) y `evento_id` opcionales, `orden`, `usuario_id`,
+`created_at`. `publicada` quedó sin uso desde que publicar es del álbum.
 
-La columna que importa es **`autorizacion_imagen TINYINT(1) NOT NULL DEFAULT 0`**: deja
-constancia de que existe autorización para usar esa fotografía. La consulta pública filtra
-`WHERE publicada = 1 AND autorizacion_imagen = 1`, de modo que una foto sin autorización
-registrada no puede llegar al sitio ni por descuido.
+Dos columnas deciden si una foto puede verse, además de que su álbum esté publicado:
+
+- **`autorizacion_imagen`**: constancia de que hay permiso de las personas que salen.
+- **`autorizado`**: la revisó y la aprobó el administrador; `autorizado_por` y
+  `autorizado_at` dicen quién y cuándo. Con `autorizado = 0` y `motivo_rechazo` NULL está
+  pendiente; con motivo, rechazada.
+
+La consulta pública exige `publicado = 1` en el álbum y `autorizado = 1 AND
+autorizacion_imagen = 1` en la foto. La migración
+`docs/migraciones/2026-12-29-galeria-albumes.sql` pasa las fotos anteriores al álbum general
+«Galería parroquial» y deja autorizadas las que ya se veían.
 
 ---
 
@@ -1176,7 +1187,7 @@ Es la única tabla que se purga de verdad: los registros de más de 24 horas se 
 | Grupo | Tablas |
 |---|---|
 | Núcleo y seguridad | `usuarios`, `usuarios_pastorales`, `usuarios_centros`, `usuarios_perfiles`, `auditoria`, `respaldos_log`, `configuracion` |
-| Contenido | `bloques_contenido`, `paginas`, `evangelios_dia`, `carrusel`, `galeria_imagenes` |
+| Contenido | `bloques_contenido`, `paginas`, `evangelios_dia`, `carrusel`, `galeria_albumes`, `galeria_imagenes` |
 | Parroquia | `centros`, `personas`, `persona_pastorales`, `persona_centros`, `persona_enlaces`, `organigrama_nodos`, `horarios`, `pastorales`, `pastoral_actividades`, `pastoral_tablero`, `pastoral_documentos`, `parejas`, `pastoral_coordinadores` |
 | MESC | `mesc_visitas`, `mesc_rutas`, `mesc_ruta_visitas`, `mesc_ministros`, `mesc_turnos`, `mesc_turno_ministros`, `mesc_cambios`, `mesc_cambio_movimientos`, y `colores_liturgicos` (sin prefijo: la comparte con Proclamadores) |
 | Catequesis | `catequesis_catequistas`, `catequesis_periodos`, `catequesis_periodo_catequistas`, más `pastoral_tablero` y `pastoral_documentos`, que no son suyas |

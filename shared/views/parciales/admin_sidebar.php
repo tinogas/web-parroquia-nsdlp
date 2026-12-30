@@ -172,6 +172,12 @@ $activo = static fn (string $modulo): string => $moduloActual === $modulo ? 'act
         <?php if (Auth::tienePermiso('galeria.ver')): ?>
         <a href="<?= e(url_admin('galeria')) ?>" class="sidebar-link <?= $activo('galeria') ?>">
             <i class="bi bi-images"></i> Galería
+            <?php /* Contado en layout_admin.php, como la campanita. */ ?>
+            <?php if (!empty($fotosPendientes)): ?>
+            <span class="badge rounded-pill bg-danger ms-auto" title="Fotos por autorizar">
+                <?= $fotosPendientes > 99 ? '99+' : (int) $fotosPendientes ?>
+            </span>
+            <?php endif; ?>
         </a>
         <?php endif; ?>
         <?php if (Auth::tienePermiso('carrusel.ver')): ?>

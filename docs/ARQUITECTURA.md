@@ -772,10 +772,9 @@ condicional más allá de `Auth::tienePermiso()`:
   algo que la pastoral ya decidió, y que las demás necesitan ver publicada para no pisarla;
   hacerla esperar a que un editor pase a revisarla convertía la moderación en un cuello de
   botella sobre información que de todos modos es cierta.
-- **Textos —avisos y galería— siguen moderados.** Ahí el coordinador tiene
-  `*.crear`/`*.editar` pero no `*.publicar`: un aviso va dirigido a toda la parroquia y
-  entra como borrador para que un editor lo revise. `galeria.publicar` sigue el mismo
-  patrón, independiente de `galeria.editar`.
+- **La galería la modera el administrador foto por foto.** El coordinador tiene
+  `galeria.editar` y `galeria.publicar`: arma su álbum y lo publica, pero ninguna foto se ve
+  hasta que el administrador la autoriza. Ver «Álbumes de fotos».
 
 Cuando falta el permiso, el controlador fuerza el valor guardado (`$puedePublicar ?
 $this->postBool('publicado') : …`) y el formulario cambia la casilla por el aviso de que
@@ -832,9 +831,9 @@ ROL_ADMIN               Todo, incluidos usuarios, configuración y auditoría.
 ROL_EDITOR              Todo el contenido del sitio; publica y modera.
                         Sin acceso a usuarios ni configuración.
 ROL_COORDINADOR         Su pastoral en UNA sede. Publica sus eventos, sus
-                        cursos y sus avisos (los dos escalones); su galería
-                        la sube, pero publicarla no le toca. NO edita la ficha
-                        de la pastoral.
+                        cursos, sus avisos (los dos escalones) y sus álbumes
+                        de fotos (cada foto la autoriza el admin). NO edita la
+                        ficha de la pastoral.
 ROL_COORDINADOR_GENERAL Lo mismo, en varias sedes o en todas. Además edita la
                         ficha de su pastoral y administra las cuentas
                         Coordinador y Consulta de la misma.
@@ -1012,10 +1011,10 @@ filtroPastoralSql(): ?array
 
 Reglas sin excepción:
 
-- Toda escritura sobre `avisos`, `eventos`, `cursos`, `galeria_imagenes` y
+- Toda escritura sobre `avisos`, `eventos`, `cursos`, `galeria_albumes`, `galeria_imagenes` y
   `pastoral_actividades` llama a `requireAlcancePastoral()` con el `pastoral_id` **leído de
   la base de datos** cuando se edita o borra, nunca el que venga en el POST.
-- Los listados del panel de `avisos` y `galeria_imagenes` pasan `pastoralesPermitidas()` al
+- Los listados del panel de `avisos` y `galeria_albumes` pasan `pastoralesPermitidas()` al
   modelo, que añade `AND pastoral_id IN (…)`. **Eventos, cursos y la agenda ya no**: ahí
   leer es de todos y solo escribir está acotado — ver "Ver es de todos, editar es de la
   pastoral dueña".
@@ -2206,10 +2205,34 @@ equivocados abren la conversación de un desconocido, y eso no lo detecta nada.
 
 ### Moderación
 
-Los coordinadores no tienen `avisos.publicar` ni `galeria.publicar`, así que en esas dos
-escrituras el campo `publicado` se fuerza a 0 y el panel del editor muestra una bandeja de
-"Pendientes de publicar". Con diez coordinadores con cuenta, esto es lo que evita que la
-web parroquial amanezca con cualquier cosa. Sus eventos y sus cursos sí se publican solos
+### Álbumes de fotos
+
+Una foto se ve en el sitio solo si se cumplen tres cosas, que deciden personas distintas:
+su álbum está publicado (`galeria_albumes.publicado`, quien coordina), consta el permiso de
+las personas (`autorizacion_imagen`, quien sube) y la autorizó el administrador
+(`autorizado`). Autorizar y rechazar **no están en la matriz `PERMISOS`**: se limitan con
+`requireAdmin()`, porque el editor, que en lo demás puede con todo, aquí no.
+
+- El alcance se comprueba con la `pastoral_id` **del álbum**; la de cada foto la copia. Un
+  álbum sin pastoral es general: solo admin y editor.
+- Si alguien que no es admin cambia el título o el texto alternativo de una foto ya
+  autorizada o rechazada, vuelve a pendiente.
+- El nombre y la descripción de un álbum **publicado** solo los cambia el admin. Cambiar la
+  pastoral de un álbum, también.
+- El botón de autorizar manda una huella del texto de cada foto: si cambió mientras el
+  administrador revisaba, esa no se autoriza.
+- El navegador reduce cada foto a 1600 px y la manda sola (`assets/js/subir_galeria.js`), y
+  el servidor la regraba con GD y la comprime a WebP calidad 80 (`Upload::fotosGaleria()`), con lo que se van los datos de
+  la cámara, ubicación incluida. **Sin GD en el servidor no hay miniaturas** y las fotos que
+  lleguen sin pasar por el JavaScript conservan esos datos.
+- Una foto sin autorizar no aparece en ninguna página, pero el archivo existe: quien tenga
+  su dirección exacta (nombre aleatorio) podría abrirlo.
+
+### Moderación de avisos
+
+Quien no tiene `avisos.publicar` no puede pasar un aviso al sitio: el campo `publicado` se
+fuerza a 0 y el panel del editor muestra una bandeja de «Pendientes de publicar».
+Sus eventos y sus cursos sí se publican solos
 —ver "Publicación: el calendario lo publica quien lo organiza"—: una fecha del calendario
 no es un texto dirigido a la parroquia, y la demora de la revisión costaba más que el
 riesgo que evitaba.

@@ -5,6 +5,7 @@ require_once BASE_PATH . '/modules/bloques/BloqueModel.php';
 require_once BASE_PATH . '/modules/centros/CentroModel.php';
 require_once BASE_PATH . '/modules/avisos/AvisoModel.php';
 require_once BASE_PATH . '/modules/eventos/EventoModel.php';
+require_once BASE_PATH . '/modules/galeria/GaleriaModel.php';
 
 class PastoralPublicoController extends ControllerPublico
 {
@@ -53,6 +54,7 @@ class PastoralPublicoController extends ControllerPublico
             'avisos'          => seccion_visible('avisos') ? (new AvisoModel())->publicadosPorPastoral($pastoralId) : [],
             'documentos'      => $modelo->documentosActivos($pastoralId),
             'proximosEventos' => seccion_visible('eventos') ? (new EventoModel())->proximos(4, $pastoralId) : [],
+            'albumes'         => seccion_visible('galeria') ? (new GaleriaModel())->albumesPublicosDePastoral($pastoralId) : [],
         ]);
     }
 
