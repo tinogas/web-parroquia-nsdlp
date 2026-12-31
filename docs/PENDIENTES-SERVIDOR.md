@@ -211,3 +211,4 @@ sigue con los pasos 3 y 4.
 |---|---|---|---|
 | 29-dic-2026 | Migraciones 22, 23 y 24, y los archivos de `main` (`60fbd9a`): menús y submenús, portada configurable y copyright del pie | Administrador del sitio | Primero la base y enseguida el código |
 | 29-dic-2026 | Migraciones 25 y 26, y los archivos de `main` (`fcb0c02`): álbumes de fotos con autorización del administrador y contador de visitas | Administrador del sitio | El contador se ve con sesión iniciada; la página en construcción seguía encendida |
+| 30-dic-2026 | Migraciones 27 y 28, y los archivos cambiados de `main` (`874743a`): limpieza de la galería y escuela CEFyCAP | Administrador del sitio | Primero la base y enseguida el código. Sin los datos de ejemplo. Falta crear allá la cuenta del coordinador de CEFyCAP |
