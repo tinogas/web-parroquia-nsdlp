@@ -26,7 +26,7 @@ $paramsPastoral = $pastoral ? ['pastoral' => $pastoral['slug']] : [];
                        data-calendario-ir="<?= e($celda['fecha']) ?>"><?= (int) $celda['dia'] ?></a>
                     <?php foreach ($celda['eventos'] as $evento): ?>
                     <a href="<?= e(url_publica('eventos', ['slug' => $evento['slug']])) ?>"
-                       class="evento-punto" style="background:<?= e($evento['color'] ?: '#1e4d8b') ?>"
+                       class="evento-punto" style="background:<?= e($evento['color'] ?: '#002A80') ?>"
                        title="<?= e($evento['titulo']) ?>">
                         <?= e($evento['titulo']) ?>
                     </a>

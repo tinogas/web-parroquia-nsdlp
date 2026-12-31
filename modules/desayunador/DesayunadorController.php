@@ -17,7 +17,7 @@ class DesayunadorController extends Controller
     private const MAX_DIAS = 371;
 
     /** Un color por equipo; se reparten según el orden en que se crearon. */
-    private const COLORES = ['#1e4d8b', '#b35309', '#2e7d32', '#7b2d8e', '#c0392b',
+    private const COLORES = ['#002A80', '#b35309', '#2e7d32', '#7b2d8e', '#c0392b',
                              '#00796b', '#8d6e00', '#ad1457', '#455a64', '#5d4037'];
 
     private DesayunadorModel $modelo;

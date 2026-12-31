@@ -31,7 +31,7 @@ final class ImportadorAgenda
 {
     public const TAMANO_MAXIMO = 512 * 1024;
 
-    private const COLOR          = '#1e4d8b';
+    private const COLOR          = '#002A80';
     private const COLOR_PERIODO  = '#55a54a';
 
     /**

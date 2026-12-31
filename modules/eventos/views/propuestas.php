@@ -63,7 +63,7 @@ $fila = static function (?array $pastoral, string $nombre, int $nivel, bool $esC
             ?>
             <<?= $marca ?> <?= $ev['url'] ? 'href="' . e($ev['url']) . '"' : '' ?>
                 class="propuesta es-<?= EventoModel::estado($ev) ?>"
-                style="--color:<?= e($ev['color'] ?: '#1e4d8b') ?>" title="<?= e($detalle) ?>">
+                style="--color:<?= e($ev['color'] ?: '#002A80') ?>" title="<?= e($detalle) ?>">
                 <span class="propuesta-dia"><?= ['borrador' => '', 'autorizado' => '✓ ', 'publicado' => '● '][EventoModel::estado($ev)] ?><?= e($dias) ?></span>
                 <span class="propuesta-titulo"><?= e($ev['titulo']) ?></span>
             </<?= $marca ?>>
@@ -168,8 +168,8 @@ $fila = static function (?array $pastoral, string $nombre, int $nivel, bool $esC
 <div class="card border-0 shadow-sm">
     <div class="card-body p-2 p-md-3">
         <p class="small text-muted mb-2">
-            <span class="propuesta d-inline-flex" style="--color:#1e4d8b"><span class="propuesta-dia">12</span> Publicado</span>
-            <span class="propuesta es-borrador d-inline-flex" style="--color:#1e4d8b"><span class="propuesta-dia">12</span> Borrador</span>
+            <span class="propuesta d-inline-flex" style="--color:#002A80"><span class="propuesta-dia">12</span> Publicado</span>
+            <span class="propuesta es-borrador d-inline-flex" style="--color:#002A80"><span class="propuesta-dia">12</span> Borrador</span>
             <span class="ms-1">El número es el día; «12–14» dura varios días, y «28+» sigue en el mes siguiente.
                 Al pasar el ratón se ve el detalle<?= Auth::tienePermiso('eventos.editar') ? ', y con un clic se abre para editarlo' : '' ?>.</span>
         </p>

@@ -65,6 +65,10 @@ SELECT m.orden AS `#`, m.archivo AS `Migración`,
 -- La 22 no cambia el esquema, solo datos: se reconoce porque borra una clave.
 SELECT 22, '2026-12-29-secciones-en-menu.sql',
        IF(EXISTS(SELECT 1 FROM configuracion WHERE clave = 'cursos_activo'), 'FALTA', 'ya está')
+-- La 30 tampoco: se reconoce porque ya no quedan eventos con el azul anterior.
+UNION ALL
+SELECT 30, '2026-12-31-tono-azul.sql',
+       IF(EXISTS(SELECT 1 FROM eventos WHERE color = '#1e4d8b'), 'FALTA', 'ya está')
  ORDER BY `#`;
 ```
 
@@ -112,6 +116,7 @@ de la base local; en el servidor no sirve.
 | 27 | `2026-12-30-galeria-rechazadas.sql` | Fecha de rechazo de las fotos, para borrar las rechazadas a los 30 días | **Antes** que el código: sin ella, rechazar una foto da error. No se puede repetir |
 | 28 | `2026-12-30-cefycap.sql` | Escuela CEFyCAP: maestros, alumnos, materias, ciclos y boletas; crea su pastoral | **Antes** que el código: sin ella, guardar una ficha del equipo pastoral da error. Se puede repetir |
 | 29 | `2026-12-30-desayunador.sql` | Cáritas Desayunador: equipos y calendario de sábados | **Antes** que el código: sin ella, el módulo da error. Se puede repetir |
+| 30 | `2026-12-31-tono-azul.sql` | Los eventos con el azul anterior pasan al nuevo `#002A80` | Solo cambia colores, después o junto con el código. Se puede repetir |
 
 **De la 11, `main` tiene la columna pero no su pantalla.** El campo para capturar el enlace
 del grupo y el botón «Copiar y abrir grupo» siguen en la rama `whatsapp-check`, sin unir.

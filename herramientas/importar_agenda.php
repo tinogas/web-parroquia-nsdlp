@@ -201,7 +201,7 @@ foreach ($datos['eventos'] as $e) {
         'fecha_fin'    => $fechaFin,
         'todo_el_dia'  => $todoElDia,
         'pastoral_id'  => $e['pastoral_id'] ?? null,
-        'color'        => $e['color'] ?? '#1e4d8b',
+        'color'        => $e['color'] ?? '#002A80',
         'publicado'    => $borrador ? 0 : 1,
     ];
 

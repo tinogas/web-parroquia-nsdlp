@@ -77,9 +77,9 @@ $sinEstado = array_diff_key($comunes, ['estado' => true]);
 </div>
 
 <p class="small text-muted mb-3">
-    <span class="evento-punto d-inline-block" style="background:#1e4d8b">Publicado</span>
-    <span class="evento-punto es-autorizado d-inline-block" style="background:#1e4d8b">Autorizado</span>
-    <span class="evento-punto es-borrador d-inline-block" style="background:#1e4d8b">Borrador</span>
+    <span class="evento-punto d-inline-block" style="background:#002A80">Publicado</span>
+    <span class="evento-punto es-autorizado d-inline-block" style="background:#002A80">Autorizado</span>
+    <span class="evento-punto es-borrador d-inline-block" style="background:#002A80">Borrador</span>
     <span class="ms-1">Borrador: borde punteado. Autorizado (falta publicar): palomita. Al pasar el ratón se ve la pastoral.</span>
 </p>
 

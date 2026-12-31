@@ -399,7 +399,7 @@ if (!function_exists('e')) {
     /**
      * Avatar de iniciales como SVG en Data URI. Local, sin pedir nada a internet.
      */
-    function avatar_iniciales(string $nombre, int $size = 64, string $bg = '1e4d8b', string $fg = 'ffffff'): string
+    function avatar_iniciales(string $nombre, int $size = 64, string $bg = '002A80', string $fg = 'ffffff'): string
     {
         $partes  = preg_split('/\s+/', trim($nombre)) ?: [];
         $primera = $partes[0] ?? '';

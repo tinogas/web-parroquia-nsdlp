@@ -87,7 +87,7 @@ class EventoPublicoController extends ControllerPublico
                     'fecha'  => $fecha,
                     'hora'   => $evento['todo_el_dia'] ? null : substr((string) $evento['fecha_inicio'], 11, 5),
                     'lugar'  => $evento['lugar'],
-                    'color'  => $evento['color'] ?: '#1e4d8b',
+                    'color'  => $evento['color'] ?: '#002A80',
                     'url'    => url_publica('eventos', ['slug' => $evento['slug']]),
                 ];
             }

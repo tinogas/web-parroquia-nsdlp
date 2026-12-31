@@ -52,7 +52,7 @@ parse_str((string) parse_url($destino, PHP_URL_QUERY), $ocultos);
   body { background: #777; color: #000; font-family: 'Arial Narrow', 'Roboto Condensed', Arial, sans-serif;
          -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .barra-herramientas { position: sticky; top: 0; z-index: 9; display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
-         background: #16233a; color: #fff; padding: 10px 16px; font: 14px system-ui, sans-serif; }
+         background: #002A80; color: #fff; padding: 10px 16px; font: 14px system-ui, sans-serif; }
   .barra-herramientas select, .barra-herramientas button, .barra-herramientas a { font: inherit; padding: 4px 10px; }
   .barra-herramientas a { color: #fff; }
   #aviso-desborde { color: #ffd45c; }

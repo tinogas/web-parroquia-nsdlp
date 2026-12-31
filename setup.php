@@ -105,7 +105,7 @@ if (!$error && $_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <style>
-        body { background:#16233a; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:2rem 1rem; }
+        body { background:#002A80; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:2rem 1rem; }
         .setup-card { width:100%; max-width:500px; }
     </style>
 </head>

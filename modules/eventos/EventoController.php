@@ -231,7 +231,7 @@ class EventoController extends Controller
     // ── Calendario y propuestas ─────────────────────────────────────────────
 
     /** Color de un evento sin color propio: el mismo azul del sitio y de la agenda. */
-    private const COLOR_EVENTO = '#1e4d8b';
+    private const COLOR_EVENTO = '#002A80';
 
     /**
      * Los eventos en calendario, con la misma cuadrícula que el sitio (día,
@@ -700,7 +700,7 @@ class EventoController extends Controller
             'todo_el_dia'  => $this->postBool('todo_el_dia'),
             'pastoral_id'  => $pastoralId,
             'centro_id'    => $centroId,
-            'color'        => $this->postStr('color') ?: '#1e4d8b',
+            'color'        => $this->postStr('color') ?: '#002A80',
             'publicado'    => $publicado,
             'autorizado'   => $autorizado,
             'destacado'        => $destacado,
@@ -765,7 +765,7 @@ class EventoController extends Controller
         $capturado = $horario + [
             'descripcion'      => SanitizadorHtml::limpiar($this->postHtml('descripcion')),
             'imagen'           => $base['imagen'] ?? null,
-            'color'            => $this->postStr('color') ?: '#1e4d8b',
+            'color'            => $this->postStr('color') ?: '#002A80',
             'publicado'        => $this->postBool('publicado'),
             'autorizado'       => $this->postBool('autorizado'),
             'destacado'        => $this->postBool('destacado'),

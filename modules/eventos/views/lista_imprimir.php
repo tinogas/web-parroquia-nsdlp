@@ -32,9 +32,9 @@ $publicados = count(array_filter($eventos, static fn ($ev) => (int) $ev['publica
     * { box-sizing: border-box; }
     body { font-family: Arial, "Segoe UI", sans-serif; color: #000; margin: 0; padding: 1.25rem; background: #f4f6f9; font-size: 10pt; }
     .li-barra { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
-    .li-volver { color: #1e4d8b; text-decoration: none; font-size: .9rem; }
+    .li-volver { color: #002A80; text-decoration: none; font-size: .9rem; }
     .li-volver:hover { text-decoration: underline; }
-    .li-boton { background: #1e4d8b; color: #fff; border: 0; border-radius: .4rem; padding: .55rem 1.1rem; font-size: .9rem; cursor: pointer; }
+    .li-boton { background: #002A80; color: #fff; border: 0; border-radius: .4rem; padding: .55rem 1.1rem; font-size: .9rem; cursor: pointer; }
     .li-aviso { background: #fff8e1; border: 1px solid #f0c36d; border-radius: .4rem; padding: .6rem .9rem; margin-bottom: 1rem; font-size: .9rem; }
     .li-hoja { background: #fff; max-width: 1100px; margin: 0 auto; padding: 1.5rem; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
     .encabezado-reporte { display: flex; align-items: center; gap: 1rem; padding-bottom: .6rem; margin-bottom: .6rem; border-bottom: 2px solid #000; }
@@ -44,9 +44,9 @@ $publicados = count(array_filter($eventos, static fn ($ev) => (int) $ev['publica
     .encabezado-reporte-titulo { font-size: 16pt; font-weight: bold; color: #000; }
     .li-datos { margin: 0 0 1rem; color: #444; font-size: 9pt; }
     table { width: 100%; border-collapse: collapse; }
-    thead th { text-align: left; background: #1e4d8b; color: #fff; padding: .35rem .45rem; font-size: 9pt; }
+    thead th { text-align: left; background: #002A80; color: #fff; padding: .35rem .45rem; font-size: 9pt; }
     td { padding: .3rem .45rem; border-bottom: 1px solid #ddd; vertical-align: top; }
-    tr.li-mes th { text-align: left; background: #e8eef7; color: #16233a; padding: .4rem .45rem; font-size: 10pt; border-bottom: 1px solid #b9c7dd; }
+    tr.li-mes th { text-align: left; background: #e8eef7; color: #002A80; padding: .4rem .45rem; font-size: 10pt; border-bottom: 1px solid #b9c7dd; }
     .li-fecha { white-space: nowrap; width: 7.5rem; }
     .li-hora { white-space: nowrap; width: 6.5rem; color: #333; }
     .li-titulo { font-weight: bold; }
@@ -136,7 +136,7 @@ $publicados = count(array_filter($eventos, static fn ($ev) => (int) $ev['publica
                 <td class="li-fecha"><?= e($fecha) ?></td>
                 <td class="li-hora"><?= e($hora) ?></td>
                 <td>
-                    <span class="li-punto" style="background:<?= e($ev['color'] ?: '#1e4d8b') ?>"></span><span class="li-titulo"><?= e($ev['titulo']) ?></span>
+                    <span class="li-punto" style="background:<?= e($ev['color'] ?: '#002A80') ?>"></span><span class="li-titulo"><?= e($ev['titulo']) ?></span>
                     <div class="li-sub"><?= e($ev['pastoral_nombre'] ?? 'General de la parroquia') ?></div>
                 </td>
                 <td class="li-sub"><?= e($lugar ? implode(' · ', $lugar) : '—') ?></td>

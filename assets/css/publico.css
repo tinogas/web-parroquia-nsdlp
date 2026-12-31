@@ -47,8 +47,8 @@
 }
 
 :root {
-    --azul:         #1e4d8b;
-    --azul-oscuro:  #16233a;
+    --azul:         #002A80;
+    --azul-oscuro:  #002A80;
     --dorado:       #c9a227;
     --crema:        #faf7f0;
     --marfil:       #f1ece0;
@@ -75,8 +75,8 @@
     --bs-body-bg:            var(--crema);
     --bs-secondary-color:    var(--tinta-suave);
     --bs-border-color:       var(--borde);
-    --bs-link-color-rgb:     30, 77, 139;
-    --bs-link-hover-color-rgb: 22, 35, 58;
+    --bs-link-color-rgb:     0, 42, 128;
+    --bs-link-hover-color-rgb: 0, 42, 128;
 }
 
 .sitio-publico {
@@ -228,10 +228,10 @@
 .sitio-publico .btn-primary {
     --bs-btn-bg: var(--azul);
     --bs-btn-border-color: var(--azul);
-    --bs-btn-hover-bg: #18406f;
-    --bs-btn-hover-border-color: #18406f;
-    --bs-btn-active-bg: #143559;
-    --bs-btn-active-border-color: #143559;
+    --bs-btn-hover-bg: #002470;
+    --bs-btn-hover-border-color: #002470;
+    --bs-btn-active-bg: #001F60;
+    --bs-btn-active-border-color: #001F60;
 }
 
 /* El botón secundario es una superficie en marfil, no un contorno. */
@@ -468,7 +468,7 @@
     border: 1px solid var(--borde);
     border-radius: var(--radio);
     padding: 1.25rem 1.25rem .75rem;
-    box-shadow: 0 10px 30px -22px rgba(22, 35, 58, .45);
+    box-shadow: 0 10px 30px -22px rgba(0, 42, 128, .45);
 }
 
 .avisos-portada-cabecera {
@@ -665,7 +665,7 @@
 }
 
 .carrusel-inicio .carousel-caption {
-    background: rgba(22, 35, 58, .6);
+    background: rgba(0, 42, 128, .6);
     border-radius: var(--radio);
     padding: 1rem 1.5rem;
     bottom: 2.5rem;
@@ -762,7 +762,7 @@
     height: 2.25rem;
     margin-top: -.3rem;
     border-radius: .5rem;
-    background: rgba(30, 77, 139, .07);
+    background: rgba(0, 42, 128, .07);
     color: var(--azul);
 }
 
@@ -1191,7 +1191,7 @@
     width: 2.25rem;
     height: 2.25rem;
     border-radius: .5rem;
-    background: rgba(30, 77, 139, .08);
+    background: rgba(0, 42, 128, .08);
     color: var(--azul);
     font-size: 1.05rem;
     transition: background .25s ease;
@@ -1377,7 +1377,7 @@
 }
 
 .calendario-tabla th {
-    background: rgba(30, 77, 139, .05);
+    background: rgba(0, 42, 128, .05);
     font-size: .72rem;
     letter-spacing: .04em;
     color: #6c757d;
@@ -1435,7 +1435,7 @@
 
 .evento-linea {
     border-left: 3px solid var(--azul);
-    background: rgba(30, 77, 139, .04);
+    background: rgba(0, 42, 128, .04);
     border-radius: .25rem;
     padding: .4rem .6rem;
     margin-bottom: .35rem;
@@ -1443,7 +1443,7 @@
 }
 
 .evento-linea:hover {
-    background: rgba(30, 77, 139, .09);
+    background: rgba(0, 42, 128, .09);
     color: inherit;
 }
 
@@ -1600,7 +1600,7 @@
     font-size: .68rem;
     font-weight: 600;
     color: #6c757d;
-    background: rgba(30, 77, 139, .07);
+    background: rgba(0, 42, 128, .07);
     border-radius: 1rem;
     padding: .05rem .4rem;
 }
@@ -1642,7 +1642,7 @@
 }
 
 .mini-dia.con-eventos:hover {
-    background: rgba(30, 77, 139, .09);
+    background: rgba(0, 42, 128, .09);
 }
 
 .mini-dia.es-hoy {
@@ -1714,7 +1714,7 @@
 }
 
 .arbol-organigrama ul {
-    border-left: 2px solid rgba(30, 77, 139, .15);
+    border-left: 2px solid rgba(0, 42, 128, .15);
     margin-top: .5rem;
     padding-top: .25rem;
 }
@@ -1725,7 +1725,7 @@
     gap: .6rem;
     max-width: 100%;
     background: #fff;
-    border: 1px solid rgba(30, 77, 139, .15);
+    border: 1px solid rgba(0, 42, 128, .15);
     border-radius: .5rem;
     padding: .5rem .9rem;
 }
@@ -2404,7 +2404,7 @@ html:not(.js) .acordeon-sacramentos .collapse { display: block; }
     width: 2.5rem;
     height: 2.5rem;
     border-radius: .5rem;
-    background: rgba(30, 77, 139, .08);
+    background: rgba(0, 42, 128, .08);
     color: var(--azul);
 }
 
@@ -2559,3 +2559,36 @@ html.js .lectura.plegada .lectura-texto {
     font: 700 13px/1 Cambria, 'Times New Roman', serif;
     font-variant-numeric: lining-nums;
 }
+
+/* ---- El azul de la parroquia también en lo que Bootstrap pinta de fábrica ---- */
+
+:root {
+    --bs-primary:               #002A80;
+    --bs-primary-rgb:           0, 42, 128;
+    --bs-primary-text-emphasis: #001F60;
+    --bs-primary-bg-subtle:     #d9dfec;
+    --bs-primary-border-subtle: #99aacc;
+    --bs-info:                  #002A80;
+    --bs-info-rgb:              0, 42, 128;
+    --bs-info-text-emphasis:    #001F60;
+    --bs-info-bg-subtle:        #d9dfec;
+    --bs-info-border-subtle:    #99aacc;
+}
+
+.text-bg-info { color: #fff !important; }
+
+.btn-outline-primary,
+.btn-outline-info {
+    --bs-btn-color:               #002A80;
+    --bs-btn-border-color:        #002A80;
+    --bs-btn-hover-color:         #fff;
+    --bs-btn-hover-bg:            #002A80;
+    --bs-btn-hover-border-color:  #002A80;
+    --bs-btn-active-color:        #fff;
+    --bs-btn-active-bg:           #002A80;
+    --bs-btn-active-border-color: #002A80;
+}
+
+.nav-pills { --bs-nav-pills-link-active-bg: #002A80; }
+.dropdown-menu { --bs-dropdown-link-active-bg: #002A80; }
+.form-check-input:checked { background-color: #002A80; border-color: #002A80; }

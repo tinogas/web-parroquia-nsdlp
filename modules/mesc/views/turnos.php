@@ -112,7 +112,7 @@ if (!function_exists('mesc_texto_legible')) {
                             <div class="numero-dia"><?= $celda['dia'] ?></div>
                             <?php foreach ($celda['turnos'] as $turno): ?>
                             <?php
-                            $fondo   = $turno['color_hex'] ?: '#1e4d8b';
+                            $fondo   = $turno['color_hex'] ?: '#002A80';
                             $titulo  = $turno['descripcion']
                                      . ($turno['color_nombre'] ? ' — color ' . $turno['color_nombre'] : '')
                                      . ($turno['ministros_nombres'] ? ' — ' . $turno['ministros_nombres'] : ' — sin ministros asignados')

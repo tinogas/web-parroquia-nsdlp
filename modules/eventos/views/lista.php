@@ -224,7 +224,7 @@ $MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio',
                                aria-label="Marcar «<?= e($evento['titulo']) ?>»"></td>
                     <?php endif; ?>
                     <td>
-                        <span class="badge rounded-pill me-1" style="background:<?= e($evento['color'] ?: '#1e4d8b') ?>;width:.6rem;height:.6rem;padding:0"></span>
+                        <span class="badge rounded-pill me-1" style="background:<?= e($evento['color'] ?: '#002A80') ?>;width:.6rem;height:.6rem;padding:0"></span>
                         <span class="fw-semibold"><?= e($evento['titulo']) ?></span>
                         <?php if (!empty($evento['destacado'])): ?>
                         <i class="bi bi-star-fill text-dorado" title="Destacado en la portada" aria-label="Destacado en la portada"></i>

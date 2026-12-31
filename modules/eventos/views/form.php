@@ -143,7 +143,7 @@ $paraInput = static fn (?string $valor): string => $valor ? str_replace(' ', 'T'
                     <div class="mb-3">
                         <label for="color" class="form-label fw-semibold">Color en el calendario</label>
                         <input type="color" name="color" id="color" class="form-control form-control-color"
-                               value="<?= e($base ? ($base['color'] ?: '#1e4d8b') : '#1e4d8b') ?>">
+                               value="<?= e($base ? ($base['color'] ?: '#002A80') : '#002A80') ?>">
                     </div>
 
                     <?php

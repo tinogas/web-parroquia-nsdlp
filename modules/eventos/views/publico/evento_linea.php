@@ -6,7 +6,7 @@
  * Lo usan las vistas de día y de semana; la de mes usa el punto de color y la
  * de año solo marca el día, porque ahí no cabe el título.
  */
-$color = $ev['color'] ?: '#1e4d8b';
+$color = $ev['color'] ?: '#002A80';
 $dura  = !empty($ev['fecha_fin']) && substr((string) $ev['fecha_fin'], 0, 10) !== substr((string) $ev['fecha_inicio'], 0, 10);
 ?>
 <a href="<?= e(url_publica('eventos', ['slug' => $ev['slug']])) ?>"

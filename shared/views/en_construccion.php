@@ -12,7 +12,7 @@ $nombreSitio = Config::get('parroquia_nombre', APP_NAME);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#1e4d8b">
+    <meta name="theme-color" content="#002A80">
     <title>Página en Creación — <?= e($nombreSitio) ?></title>
     <?php if (Config::tiene('favicon')): ?>
     <link rel="icon" href="<?= e(url_activo(Config::get('favicon'))) ?>">
@@ -28,7 +28,7 @@ $nombreSitio = Config::get('parroquia_nombre', APP_NAME);
             min-height: 100vh; min-height: 100dvh;
             display: flex; flex-direction: column; align-items: center;
             padding: clamp(2rem, 7vh, 5rem) 1.25rem 2rem;
-            background: #1e4d8b; color: #fff; text-align: center;
+            background: #002A80; color: #fff; text-align: center;
             font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
         }
         .logo { width: min(72vw, 340px); max-height: 30vh; object-fit: contain; }

@@ -301,7 +301,7 @@ class Calendario
                     'fecha'   => $fecha,
                     'cuantos' => $cuantos,
                     'hoy'     => $fecha === $hoy,
-                    'color'   => $cuantos ? ($porDia[$fecha][0]['color'] ?: '#1e4d8b') : null,
+                    'color'   => $cuantos ? ($porDia[$fecha][0]['color'] ?: '#002A80') : null,
                 ];
             }
             while (count($celdas) % 7 !== 0) {

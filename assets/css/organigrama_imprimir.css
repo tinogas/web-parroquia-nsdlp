@@ -6,8 +6,8 @@
    ============================================================ */
 
 :root {
-    --oi-azul:        #1e4d8b;
-    --oi-azul-oscuro: #16233a;
+    --oi-azul:        #002A80;
+    --oi-azul-oscuro: #002A80;
     --oi-linea:       #adb9c7;
     --oi-espacio:     2.25rem;
 }
@@ -188,7 +188,7 @@ body {
     align-items: center;
     gap: .3rem;
     background: #fff;
-    border: 1px solid rgba(30, 77, 139, .3);
+    border: 1px solid rgba(0, 42, 128, .3);
     border-radius: .5rem;
     padding: .6rem .9rem;
     min-width: 110px;

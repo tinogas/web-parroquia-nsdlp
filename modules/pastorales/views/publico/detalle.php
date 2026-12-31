@@ -111,7 +111,7 @@
                         <a href="<?= e(url_publica('eventos', ['slug' => $evento['slug']])) ?>" class="text-decoration-none">
                             <div class="card border-0 shadow-sm h-100">
                                 <div class="card-body p-3 d-flex gap-3 align-items-center">
-                                    <div class="fecha-destacada" style="border-color:<?= e($evento['color'] ?: '#1e4d8b') ?>">
+                                    <div class="fecha-destacada" style="border-color:<?= e($evento['color'] ?: '#002A80') ?>">
                                         <span class="dia"><?= e(date('j', strtotime($evento['fecha_inicio']))) ?></span>
                                         <span class="mes text-uppercase"><?= e(mes_abreviado($evento['fecha_inicio'])) ?></span>
                                     </div>

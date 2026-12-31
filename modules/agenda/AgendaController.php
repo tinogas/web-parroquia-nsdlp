@@ -32,7 +32,7 @@ class AgendaController extends Controller
 {
     /** Los cursos no tienen columna de color; van todos con el dorado de la casa. */
     private const COLOR_CURSO = '#c9a227';
-    private const COLOR_EVENTO = '#1e4d8b';
+    private const COLOR_EVENTO = '#002A80';
 
     public function index(): void
     {

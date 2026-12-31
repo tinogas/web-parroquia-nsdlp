@@ -38,9 +38,9 @@
 :root {
     --sidebar-ancho:  248px;
     --navbar-alto:    60px;
-    --color-primario: #1e4d8b;
+    --color-primario: #002A80;
     --color-dorado:   #c9a227;
-    --color-oscuro:   #16233a;
+    --color-oscuro:   #002A80;
     --fondo:          #f8f6f1;
     --marfil:         #f1ece0;
     --borde:          #e6dfcf;
@@ -54,7 +54,7 @@
     --bs-body-bg:          var(--fondo);
     --bs-secondary-color:  var(--tinta-suave);
     --bs-border-color:     var(--borde);
-    --bs-link-color-rgb:   30, 77, 139;
+    --bs-link-color-rgb:   0, 42, 128;
 }
 
 body {
@@ -295,7 +295,7 @@ body.impersonando .sidebar {
 
 .pantalla-acceso {
     background:
-        linear-gradient(180deg, rgba(22, 35, 58, .55) 0%, rgba(22, 35, 58, .85) 100%),
+        linear-gradient(180deg, rgba(0, 42, 128, .55) 0%, rgba(0, 42, 128, .85) 100%),
         url('../img/portada.svg') center 65% / cover no-repeat,
         var(--color-oscuro);
     min-height: 100vh;
@@ -343,10 +343,10 @@ body.impersonando .sidebar {
 .btn-primary {
     --bs-btn-bg: var(--color-primario);
     --bs-btn-border-color: var(--color-primario);
-    --bs-btn-hover-bg: #18406f;
-    --bs-btn-hover-border-color: #18406f;
-    --bs-btn-active-bg: #143559;
-    --bs-btn-active-border-color: #143559;
+    --bs-btn-hover-bg: #002470;
+    --bs-btn-hover-border-color: #002470;
+    --bs-btn-active-bg: #001F60;
+    --bs-btn-active-border-color: #001F60;
 }
 
 /* ---- Campos de imagen ---- */
@@ -445,7 +445,7 @@ body.impersonando .sidebar {
 }
 
 .editor-area:focus {
-    box-shadow: inset 0 0 0 2px rgba(30, 77, 139, .18);
+    box-shadow: inset 0 0 0 2px rgba(0, 42, 128, .18);
 }
 
 .editor-area > :first-child { margin-top: 0; }
@@ -589,7 +589,7 @@ body.impersonando .sidebar {
 }
 
 .calendario-tabla th {
-    background: rgba(30, 77, 139, .05);
+    background: rgba(0, 42, 128, .05);
     font-size: .72rem;
     letter-spacing: .04em;
     color: #6c757d;
@@ -652,7 +652,7 @@ body.impersonando .sidebar {
 
 .evento-linea {
     border-left: 3px solid var(--color-primario);
-    background: rgba(30, 77, 139, .04);
+    background: rgba(0, 42, 128, .04);
     border-radius: .25rem;
     padding: .4rem .6rem;
     margin-bottom: .35rem;
@@ -660,7 +660,7 @@ body.impersonando .sidebar {
 }
 
 a.evento-linea:hover {
-    background: rgba(30, 77, 139, .09);
+    background: rgba(0, 42, 128, .09);
     color: inherit;
 }
 
@@ -840,7 +840,7 @@ a.evento-linea:hover {
     font-size: .68rem;
     font-weight: 600;
     color: #6c757d;
-    background: rgba(30, 77, 139, .07);
+    background: rgba(0, 42, 128, .07);
     border-radius: 1rem;
     padding: .05rem .4rem;
 }
@@ -882,7 +882,7 @@ a.evento-linea:hover {
 }
 
 .mini-dia.con-eventos:hover {
-    background: rgba(30, 77, 139, .09);
+    background: rgba(0, 42, 128, .09);
 }
 
 .mini-dia.es-hoy {
@@ -1044,7 +1044,7 @@ a.evento-linea:hover {
     border: 1px solid #d7dbe0;
     border-radius: .3rem;
     background: #fff;
-    box-shadow: 0 1px 2px rgba(22, 35, 58, .08);
+    box-shadow: 0 1px 2px rgba(0, 42, 128, .08);
     font-size: .95rem;
     font-weight: 700;
     line-height: 1;
@@ -1152,7 +1152,7 @@ a.evento-linea:hover {
 .main-content a.card:hover {
     border-color: rgba(201, 162, 39, .6) !important;
     transform: translateY(-1px);
-    box-shadow: 0 6px 18px -12px rgba(22, 35, 58, .35) !important;
+    box-shadow: 0 6px 18px -12px rgba(0, 42, 128, .35) !important;
 }
 
 /* ---- Tablas ---- */
@@ -1213,9 +1213,9 @@ a.evento-linea:hover {
 }
 
 .main-content td .btn-sm.btn-outline-primary {
-    --bs-btn-hover-bg: rgba(30, 77, 139, .1);
+    --bs-btn-hover-bg: rgba(0, 42, 128, .1);
     --bs-btn-hover-color: var(--color-primario);
-    --bs-btn-active-bg: rgba(30, 77, 139, .16);
+    --bs-btn-active-bg: rgba(0, 42, 128, .16);
     --bs-btn-active-color: var(--color-primario);
 }
 
@@ -1277,7 +1277,7 @@ a.evento-linea:hover {
 }
 
 .main-content .badge.bg-info-subtle {
-    background: rgba(30, 77, 139, .1) !important;
+    background: rgba(0, 42, 128, .1) !important;
     color: var(--color-primario) !important;
 }
 
@@ -1287,7 +1287,7 @@ a.evento-linea:hover {
 }
 
 .main-content .badge.bg-primary-subtle {
-    background: rgba(30, 77, 139, .1) !important;
+    background: rgba(0, 42, 128, .1) !important;
     color: var(--color-primario) !important;
 }
 
@@ -1334,7 +1334,7 @@ a.evento-linea:hover {
     --bs-btn-active-color: var(--tinta);
     background: #fff !important;
     color: var(--tinta) !important;
-    box-shadow: 0 1px 3px rgba(22, 35, 58, .14);
+    box-shadow: 0 1px 3px rgba(0, 42, 128, .14);
 }
 
 /* ---- Botones ---- */
@@ -1448,7 +1448,7 @@ a.evento-linea:hover {
 .dropdown-menu {
     border-color: var(--borde);
     border-radius: .65rem;
-    box-shadow: 0 12px 32px -12px rgba(22, 35, 58, .3);
+    box-shadow: 0 12px 32px -12px rgba(0, 42, 128, .3);
     padding: .4rem;
 }
 
@@ -1545,7 +1545,7 @@ a.evento-linea:hover {
 .propuestas-tabla .propuestas-comision td { background: #f8f9fc; }
 .propuestas-tabla .propuestas-vacia th.propuestas-pastoral { color: var(--bs-secondary-color, #6c757d); }
 .propuestas-tabla td { vertical-align: top; padding: .25rem; }
-.propuestas-grupo th { background: #1e3050 !important; color: #fff; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; }
+.propuestas-grupo th { background: #002A80 !important; color: #fff; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; }
 .propuesta { display: flex; gap: .25rem; align-items: baseline; margin-bottom: .2rem; padding: .1rem .3rem;
              border-radius: .3rem; border: 1px solid var(--color); border-left-width: 4px;
              background: color-mix(in srgb, var(--color) 10%, #fff); color: #1f2937; text-decoration: none; line-height: 1.2; }
@@ -1647,11 +1647,11 @@ a.propuesta:hover { background: color-mix(in srgb, var(--color) 22%, #fff); }
     width: 100%;
     max-width: 40px;
     border-radius: 4px 4px 0 0;
-    background: #2a78d6;
+    background: #002A80;
 }
 
 .grafica-columna:hover .grafica-barra,
-.grafica-columna:focus .grafica-barra { background: #1c5cab; }
+.grafica-columna:focus .grafica-barra { background: #001F60; }
 
 .grafica-valor,
 .grafica-fecha {
@@ -1699,3 +1699,36 @@ a.propuesta:hover { background: color-mix(in srgb, var(--color) 22%, #fff); }
 @media (max-width: 575.98px) {
     .calendario-tabla .ds-chip { font-size: 0; height: 1.4rem; padding: 0; }
 }
+
+/* ---- El azul de la parroquia también en lo que Bootstrap pinta de fábrica ---- */
+
+:root {
+    --bs-primary:               #002A80;
+    --bs-primary-rgb:           0, 42, 128;
+    --bs-primary-text-emphasis: #001F60;
+    --bs-primary-bg-subtle:     #d9dfec;
+    --bs-primary-border-subtle: #99aacc;
+    --bs-info:                  #002A80;
+    --bs-info-rgb:              0, 42, 128;
+    --bs-info-text-emphasis:    #001F60;
+    --bs-info-bg-subtle:        #d9dfec;
+    --bs-info-border-subtle:    #99aacc;
+}
+
+.text-bg-info { color: #fff !important; }
+
+.btn-outline-primary,
+.btn-outline-info {
+    --bs-btn-color:               #002A80;
+    --bs-btn-border-color:        #002A80;
+    --bs-btn-hover-color:         #fff;
+    --bs-btn-hover-bg:            #002A80;
+    --bs-btn-hover-border-color:  #002A80;
+    --bs-btn-active-color:        #fff;
+    --bs-btn-active-bg:           #002A80;
+    --bs-btn-active-border-color: #002A80;
+}
+
+.nav-pills { --bs-nav-pills-link-active-bg: #002A80; }
+.dropdown-menu { --bs-dropdown-link-active-bg: #002A80; }
+.form-check-input:checked { background-color: #002A80; border-color: #002A80; }
