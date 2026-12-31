@@ -56,6 +56,7 @@ SELECT m.orden AS `#`, m.archivo AS `Migración`,
         UNION ALL SELECT 26, '2026-12-29-visitas.sql',                          'visitas_dia',      'fecha'
         UNION ALL SELECT 27, '2026-12-30-galeria-rechazadas.sql',               'galeria_imagenes', 'rechazado_at'
         UNION ALL SELECT 28, '2026-12-30-cefycap.sql',                          'cefycap_calificaciones', 'calificacion'
+        UNION ALL SELECT 29, '2026-12-30-desayunador.sql',                      'desayunador_turnos', 'fecha'
        ) m
   LEFT JOIN information_schema.columns c
          ON c.table_schema = DATABASE() AND c.table_name = m.tabla AND c.column_name = m.columna
@@ -110,6 +111,7 @@ de la base local; en el servidor no sirve.
 | 26 | `2026-12-29-visitas.sql` | Contador de visitas | Antes del 1 de enero. Sin ella el sitio sigue igual, sin contador. Se puede repetir |
 | 27 | `2026-12-30-galeria-rechazadas.sql` | Fecha de rechazo de las fotos, para borrar las rechazadas a los 30 días | **Antes** que el código: sin ella, rechazar una foto da error. No se puede repetir |
 | 28 | `2026-12-30-cefycap.sql` | Escuela CEFyCAP: maestros, alumnos, materias, ciclos y boletas; crea su pastoral | **Antes** que el código: sin ella, guardar una ficha del equipo pastoral da error. Se puede repetir |
+| 29 | `2026-12-30-desayunador.sql` | Cáritas Desayunador: equipos y calendario de sábados | **Antes** que el código: sin ella, el módulo da error. Se puede repetir |
 
 **De la 11, `main` tiene la columna pero no su pantalla.** El campo para capturar el enlace
 del grupo y el botón «Copiar y abrir grupo» siguen en la rama `whatsapp-check`, sin unir.

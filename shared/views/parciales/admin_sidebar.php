@@ -71,6 +71,7 @@ $activo = static fn (string $modulo): string => $moduloActual === $modulo ? 'act
             ['proclamadores', 'Proclamadores', 'bi-mic',         'proclamadores.ver', PASTORAL_PROCLAMADORES],
             ['coros',         'Coros',         'bi-music-note-list', 'coros.ver',     PASTORAL_COROS],
             ['cefycap',       'CEFyCAP',       'bi-mortarboard', 'cefycap.ver',       PASTORAL_CEFYCAP],
+            ['desayunador',   'Cáritas Desayunador', 'bi-cup-hot', 'desayunador.ver', PASTORAL_DESAYUNADOR],
         ], static fn (array $m): bool => Auth::tienePermiso($m[3]) && Auth::administraPastoral($m[4])));
         ?>
         <?php if (Auth::tienePermiso('horarios.ver') || Auth::tienePermiso('centros.ver') || Auth::tienePermiso('personas.ver')

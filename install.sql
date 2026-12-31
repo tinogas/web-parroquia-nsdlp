@@ -1711,4 +1711,37 @@ CREATE TABLE IF NOT EXISTS cefycap_calificaciones (
     CONSTRAINT fk_cfc_materia     FOREIGN KEY (materia_id)     REFERENCES cefycap_materias(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- CÁRITAS DESAYUNADOR — ver docs/migraciones/2026-12-30-desayunador.sql
+CREATE TABLE IF NOT EXISTS desayunador_equipos (
+    id          SMALLINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    pastoral_id TINYINT UNSIGNED  NOT NULL,
+    nombre      VARCHAR(100)      NOT NULL,
+    orden       SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+    activo      TINYINT(1)        NOT NULL DEFAULT 1,
+    PRIMARY KEY (id),
+    KEY idx_dse_pastoral (pastoral_id, orden),
+    CONSTRAINT fk_dse_pastoral FOREIGN KEY (pastoral_id) REFERENCES pastorales(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS desayunador_integrantes (
+    equipo_id  SMALLINT UNSIGNED NOT NULL,
+    persona_id SMALLINT UNSIGNED NOT NULL,
+    PRIMARY KEY (equipo_id, persona_id),
+    CONSTRAINT fk_dsi_equipo  FOREIGN KEY (equipo_id)  REFERENCES desayunador_equipos(id) ON DELETE CASCADE,
+    CONSTRAINT fk_dsi_persona FOREIGN KEY (persona_id) REFERENCES personas(id)            ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Un renglón por sábado. equipo_id NULL = ese sábado no hay desayuno.
+CREATE TABLE IF NOT EXISTS desayunador_turnos (
+    id          INT UNSIGNED      NOT NULL AUTO_INCREMENT,
+    pastoral_id TINYINT UNSIGNED  NOT NULL,
+    fecha       DATE              NOT NULL,
+    equipo_id   SMALLINT UNSIGNED NULL,
+    nota        VARCHAR(160)      NULL,
+    PRIMARY KEY (id),
+    UNIQUE KEY uq_dst_fecha (pastoral_id, fecha),
+    CONSTRAINT fk_dst_pastoral FOREIGN KEY (pastoral_id) REFERENCES pastorales(id) ON DELETE CASCADE,
+    CONSTRAINT fk_dst_equipo   FOREIGN KEY (equipo_id)   REFERENCES desayunador_equipos(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 SET foreign_key_checks = 1;

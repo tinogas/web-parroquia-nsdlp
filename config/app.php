@@ -142,7 +142,7 @@ define('ROLES_DESCRIPCION', [
     ROL_COORDINADOR =>
         'Su pastoral en una sede: publica sus avisos, sus eventos, sus cursos y sus álbumes '
         . 'de fotos (el administrador autoriza cada foto), sube documentos, pone el cargo de su gente en su pastoral, y entra al módulo propio '
-        . 'de su pastoral si lo tiene (MESC, Catequesis, Proclamadores, Coros o CEFyCAP). No edita la '
+        . 'de su pastoral si lo tiene (MESC, Catequesis, Proclamadores, Coros, CEFyCAP o Cáritas Desayunador). No edita la '
         . 'ficha de la pastoral ni administra cuentas: eso es de la coordinación general.',
     ROL_CONSULTA =>
         'Solo mira, sin poder cambiar nada: el calendario de la parroquia, su pastoral, sus '
@@ -224,6 +224,7 @@ define('PASTORAL_CATEQUESIS',    'catecismo');
 define('PASTORAL_PROCLAMADORES', 'proclamadores');
 define('PASTORAL_COROS',         'coros');
 define('PASTORAL_CEFYCAP',       'cefycap');
+define('PASTORAL_DESAYUNADOR',   'desayunador');
 
 /**
  * Slugs que cambiaron: el viejo apunta al nuevo. El sitio público redirige con
@@ -246,6 +247,7 @@ define('MODULO_POR_PASTORAL', [
     PASTORAL_PROCLAMADORES => 'proclamadores',
     PASTORAL_COROS         => 'coros',
     PASTORAL_CEFYCAP       => 'cefycap',
+    PASTORAL_DESAYUNADOR   => 'desayunador',
 ]);
 
 // ------------------------------------------------------------
@@ -301,6 +303,7 @@ define('PERMISOS_COORDINACION', [
     // La escuela CEFyCAP guarda calificaciones: solo la coordinación (y el
     // administrador por su comodín). No agregar a Editor ni a Consulta.
     'cefycap.ver', 'cefycap.crear', 'cefycap.editar', 'cefycap.eliminar',
+    'desayunador.ver', 'desayunador.crear', 'desayunador.editar', 'desayunador.eliminar',
     'cursos.ver', 'cursos.crear', 'cursos.editar', 'cursos.publicar',
 ]);
 
@@ -343,6 +346,7 @@ define('PERMISOS', [
         'catequesis.ver', 'catequesis.crear', 'catequesis.editar', 'catequesis.eliminar',
         'proclamadores.ver', 'proclamadores.crear', 'proclamadores.editar', 'proclamadores.eliminar',
         'coros.ver', 'coros.crear', 'coros.editar', 'coros.eliminar',
+        'desayunador.ver', 'desayunador.crear', 'desayunador.editar', 'desayunador.eliminar',
         'sacramentos.ver', 'sacramentos.editar',
         'cursos.ver', 'cursos.crear', 'cursos.editar', 'cursos.eliminar', 'cursos.publicar',
     ],
@@ -408,6 +412,7 @@ define('PERMISOS', [
         'catequesis.ver',
         'proclamadores.ver',
         'coros.ver',
+        'desayunador.ver',
         // Lo único que el laico propone en vez de solo mirar: un cambio de
         // turno (permuta, cobertura o sumarse a un turno) que lo incluya a él.
         // Nace como solicitud pendiente y no toca el calendario hasta que una
