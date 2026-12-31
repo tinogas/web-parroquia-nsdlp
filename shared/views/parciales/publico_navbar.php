@@ -28,6 +28,14 @@ $contieneActiva = static function (array $menu) use (&$contieneActiva, $estaActi
     }
     return false;
 };
+
+// El nombre sale de Configuración, tal como se capturó. Si empieza con
+// «Parroquia», esa palabra va arriba, en dorado, y el resto debajo.
+$nombreMarca = trim(Config::get('parroquia_nombre', APP_NAME));
+$lineaArriba = '';
+if (preg_match('/^(parroquia)\s+(.+)$/iu', $nombreMarca, $partes)) {
+    [, $lineaArriba, $nombreMarca] = $partes;
+}
 ?>
 <header>
 <nav class="navbar navbar-expand-xl navbar-dark barra-sitio sticky-top">
@@ -40,8 +48,10 @@ $contieneActiva = static function (array $menu) use (&$contieneActiva, $estaActi
                 <i class="bi bi-house-heart fs-4 text-dorado"></i>
             <?php endif; ?>
             <span class="marca-texto">
-                <span class="marca-linea1">Parroquia</span>
-                <span class="marca-linea2">Nuestra Señora de la Paz</span>
+                <?php if ($lineaArriba !== ''): ?>
+                <span class="marca-linea1"><?= e($lineaArriba) ?></span>
+                <?php endif; ?>
+                <span class="marca-linea2"><?= e($nombreMarca) ?></span>
             </span>
         </a>
 

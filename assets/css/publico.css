@@ -298,6 +298,13 @@
     line-height: 1.15;
 }
 
+/* En el teléfono un nombre largo se parte en dos renglones en vez de
+   empujar el botón del menú hacia abajo. */
+@media (max-width: 575.98px) {
+    .barra-sitio .navbar-brand { flex: 1; min-width: 0; margin-right: .5rem; white-space: normal; }
+    .barra-sitio .marca-texto  { min-width: 0; }
+}
+
 .barra-sitio .marca-linea1 {
     font-size: var(--fs-nota);
     color: var(--dorado);
