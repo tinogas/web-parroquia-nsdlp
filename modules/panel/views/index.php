@@ -24,6 +24,7 @@ $secciones = [
     ['catequesis',    'Catequesis',         'bi-book',               'catequesis.ver'],
     ['proclamadores',  'Proclamadores',      'bi-mic',                'proclamadores.ver'],
     ['coros',         'Coros',              'bi-music-note-list',    'coros.ver'],
+    ['cefycap',       'CEFyCAP',            'bi-mortarboard',        'cefycap.ver'],
     ['sacramentos',   'Sacramentos',        null,                    'sacramentos.ver'],
     ['cursos',        'Cursos',             'bi-mortarboard',        'cursos.ver'],
     ['inscripciones', 'Inscripciones',      'bi-pencil-square',      'inscripciones.ver'],
@@ -45,6 +46,7 @@ $pastoralPorModulo = [
     'catequesis'    => PASTORAL_CATEQUESIS,
     'proclamadores' => PASTORAL_PROCLAMADORES,
     'coros'         => PASTORAL_COROS,
+    'cefycap'       => PASTORAL_CEFYCAP,
 ];
 $disponibles = array_values(array_filter(
     $secciones,

@@ -142,7 +142,7 @@ define('ROLES_DESCRIPCION', [
     ROL_COORDINADOR =>
         'Su pastoral en una sede: publica sus avisos, sus eventos, sus cursos y sus álbumes '
         . 'de fotos (el administrador autoriza cada foto), sube documentos, pone el cargo de su gente en su pastoral, y entra al módulo propio '
-        . 'de su pastoral si lo tiene (MESC, Catequesis, Proclamadores o Coros). No edita la '
+        . 'de su pastoral si lo tiene (MESC, Catequesis, Proclamadores, Coros o CEFyCAP). No edita la '
         . 'ficha de la pastoral ni administra cuentas: eso es de la coordinación general.',
     ROL_CONSULTA =>
         'Solo mira, sin poder cambiar nada: el calendario de la parroquia, su pastoral, sus '
@@ -223,6 +223,7 @@ define('PASTORAL_MESC',          'ministro-extraordinario-de-la-sagrada-comunion
 define('PASTORAL_CATEQUESIS',    'catecismo');
 define('PASTORAL_PROCLAMADORES', 'proclamadores');
 define('PASTORAL_COROS',         'coros');
+define('PASTORAL_CEFYCAP',       'cefycap');
 
 /**
  * Slugs que cambiaron: el viejo apunta al nuevo. El sitio público redirige con
@@ -244,6 +245,7 @@ define('MODULO_POR_PASTORAL', [
     PASTORAL_CATEQUESIS    => 'catequesis',
     PASTORAL_PROCLAMADORES => 'proclamadores',
     PASTORAL_COROS         => 'coros',
+    PASTORAL_CEFYCAP       => 'cefycap',
 ]);
 
 // ------------------------------------------------------------
@@ -296,6 +298,9 @@ define('PERMISOS_COORDINACION', [
     'catequesis.ver', 'catequesis.crear', 'catequesis.editar', 'catequesis.eliminar',
     'proclamadores.ver', 'proclamadores.crear', 'proclamadores.editar', 'proclamadores.eliminar',
     'coros.ver', 'coros.crear', 'coros.editar', 'coros.eliminar',
+    // La escuela CEFyCAP guarda calificaciones: solo la coordinación (y el
+    // administrador por su comodín). No agregar a Editor ni a Consulta.
+    'cefycap.ver', 'cefycap.crear', 'cefycap.editar', 'cefycap.eliminar',
     'cursos.ver', 'cursos.crear', 'cursos.editar', 'cursos.publicar',
 ]);
 

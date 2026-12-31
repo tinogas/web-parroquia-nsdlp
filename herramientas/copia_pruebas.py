@@ -66,7 +66,10 @@ def anonimizar():
                'Ana Rivas Domínguez', 'Rosa María Gil Ochoa', 'Carlos Medina Vázquez']
     for tabla, cols in (('mesc_visitas', ['nombre_enfermo', 'solicitante_nombre']),
                         ('mensajes_contacto', ['nombre']),
-                        ('inscripciones_curso', ['nombre', 'tutor_nombre'])):
+                        ('inscripciones_curso', ['nombre', 'tutor_nombre']),
+                        ('cefycap_alumnos', ['nombre'])):
+        if not any(t == tabla for t, _, _ in columnas):
+            continue                                  # base sin esa migración
         for i, col in enumerate(cols):
             consultas.append(f"UPDATE {tabla} SET {col}=ELT(1 + (id+{i*3}) % 6, "
                              + ','.join(f"'{n}'" for n in nombres) + f") WHERE {col}<>''")

@@ -43,7 +43,7 @@ class EnlacePersonal extends Model
      * activo); el enlace sale de su ficha, persona_id. Lista cerrada: el
      * nombre de la tabla va dentro del SQL.
      */
-    public const LISTAS = ['mesc_ministros', 'proclamadores', 'coristas', 'catequesis_catequistas'];
+    public const LISTAS = ['mesc_ministros', 'proclamadores', 'coristas', 'catequesis_catequistas', 'cefycap_maestros'];
 
     /**
      * Lo que verá con el enlace, para el mensaje de WhatsApp: «Ahí ves …».

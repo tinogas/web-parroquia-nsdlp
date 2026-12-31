@@ -706,6 +706,10 @@ class PersonaModel extends Model
             [':nombre' => $datos['nombre'], ':telefono' => $datos['telefono'], ':email' => $datos['email'], ':persona' => $personaId]
         );
         $this->execute(
+            'UPDATE cefycap_maestros SET nombre = :nombre, telefono = :telefono, email = :email WHERE persona_id = :persona',
+            [':nombre' => $datos['nombre'], ':telefono' => $datos['telefono'], ':email' => $datos['email'], ':persona' => $personaId]
+        );
+        $this->execute(
             'UPDATE proclamadores SET nombre = :nombre, telefono = :telefono, email = :email WHERE persona_id = :persona',
             [':nombre' => $datos['nombre'], ':telefono' => $datos['telefono'], ':email' => $datos['email'], ':persona' => $personaId]
         );

@@ -15,7 +15,9 @@ ha trabajado un segundo bloque de cambios pedidos por la parroquia:
   pastorales ligadas a su sede, contenido y documentos propios de
   cada pastoral, y cuatro módulos dedicados —MESC (visitas a enfermos, rutas y calendario de
   turnos), Catequesis (catequistas, periodos y grado), Proclamadores (turnos) y Coros (un coro
-  por misa dominical, con su encargado y sus integrantes)—. El formulario de
+  por misa dominical, con su encargado y sus integrantes)—. La escuela CEFyCAP tiene además su
+  propio módulo: maestros, alumnos, grados y materias, cursos de seis meses, calificaciones
+  (E, MB, B, R, NA) y boleta por grado, visibles solo para su coordinación y el administrador. El formulario de
   solicitud de sacramentos en línea se retiró por decisión del administrador: esa sección
   queda como información de requisitos.
 - **Respaldos con restauración desde el panel** e **impersonación** ("Usar como…"), los dos a
