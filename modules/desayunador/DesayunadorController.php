@@ -1,5 +1,6 @@
 <?php
 require_once BASE_PATH . '/core/Controller.php';
+require_once BASE_PATH . '/core/Calendario.php';
 require_once BASE_PATH . '/modules/desayunador/DesayunadorModel.php';
 
 /**
@@ -15,6 +16,10 @@ class DesayunadorController extends Controller
     /** Lo más largo que se genera de una vez, en días. */
     private const MAX_DIAS = 371;
 
+    /** Un color por equipo; se reparten según el orden en que se crearon. */
+    private const COLORES = ['#1e4d8b', '#b35309', '#2e7d32', '#7b2d8e', '#c0392b',
+                             '#00796b', '#8d6e00', '#ad1457', '#455a64', '#5d4037'];
+
     private DesayunadorModel $modelo;
 
     public function __construct()
@@ -26,15 +31,72 @@ class DesayunadorController extends Controller
 
     public function index(): void
     {
-        $pid  = $this->acceso('desayunador.ver');
-        $todo = $this->getStr('ver') === 'todo';
+        $pid     = $this->acceso('desayunador.ver');
+        $vistas  = ['lista' => 'Lista'] + Calendario::VISTAS;
+        $vista   = $this->getStr('vista');
+        $vista   = isset($vistas[$vista]) ? $vista : Calendario::VISTA_POR_OMISION;
+        $todo    = $this->getStr('ver') === 'todo';
+
+        // Sin fecha pedida se abre donde está el próximo desayuno, no en un mes vacío.
+        $proximo = $this->modelo->turnos($pid, date('Y-m-d'))[0] ?? null;
+        $ancla   = $this->fecha($this->getStr('fecha'))
+                ?? new DateTimeImmutable($proximo['fecha'] ?? 'today');
+        // La vista de día va de sábado en sábado.
+        if ($vista === 'dia' && $ancla->format('N') !== '6') {
+            $ancla = $ancla->modify('next saturday');
+        }
+
+        if ($vista === 'lista') {
+            [$desde, $hasta] = [$todo ? '1000-01-01' : date('Y-m-01'), '9999-12-31'];
+        } else {
+            [$desde, $hasta] = Calendario::limites($vista, $ancla);
+        }
+
+        $equipos = $this->modelo->equipos($pid);
+        $ids     = array_map('intval', array_column($equipos, 'id'));
+        sort($ids);
+        $colores = [];
+        foreach ($ids as $i => $id) {
+            $colores[$id] = self::COLORES[$i % count(self::COLORES)];
+        }
+
+        $turnos = $this->modelo->turnos($pid, $desde, $hasta);
+        $items  = [];
+        foreach ($turnos as $turno) {
+            $items[] = $turno + [
+                'fecha_inicio' => $turno['fecha'],
+                'fecha_fin'    => null,
+                'todo_el_dia'  => 1,
+                'titulo'       => $turno['equipo'] ?? 'No hay desayuno',
+                'color'        => $colores[(int) $turno['equipo_id']] ?? '#8a8f98',
+            ];
+        }
+        $porDia = Calendario::repartirPorDia($items, $desde, $hasta);
+
+        // Cada dirección lleva la vista y la fecha; la de día salta semanas enteras.
+        $url     = static fn (string $v, DateTimeImmutable $f): string
+            => url_admin('desayunador', '', ['vista' => $v, 'fecha' => $f->format('Y-m-d')]);
+        $mover   = static fn (int $paso): DateTimeImmutable
+            => Calendario::desplazar($vista === 'dia' ? 'semana' : $vista, $ancla, $paso);
 
         $this->render('desayunador/calendario', [
             'titulo'      => 'Cáritas Desayunador',
-            'turnos'      => $this->modelo->turnos($pid, $todo ? '1000-01-01' : date('Y-m-01')),
-            'equipos'     => $this->modelo->equipos($pid),
-            'integrantes' => $this->modelo->integrantes($pid),
+            'vista'       => $vista,
+            'vistas'      => $vistas,
+            'ancla'       => $ancla,
+            'desde'       => $desde,
+            'hasta'       => $hasta,
             'todo'        => $todo,
+            'turnos'      => $turnos,
+            'porDia'      => $porDia,
+            'colores'     => $colores,
+            'equipos'     => $equipos,
+            'integrantes' => $this->modelo->integrantes($pid),
+            'proximo'     => $proximo ? (int) $proximo['id'] : null,
+            'irA'         => $url,
+            'periodo'     => $vista === 'lista' ? null : Calendario::titulo($vista, $ancla),
+            'urlAnterior' => $vista === 'lista' ? null : $url($vista, $mover(-1)),
+            'urlSiguiente' => $vista === 'lista' ? null : $url($vista, $mover(1)),
         ]);
     }
 
@@ -117,7 +179,8 @@ class DesayunadorController extends Controller
         }
         $this->modelo->actualizarTurno((int) $turno['id'], $equipoId, mb_substr($this->postStr('nota'), 0, 160) ?: null);
         $this->auditoria('editar', 'desayunador_turnos', (int) $turno['id'], 'Sábado ' . $turno['fecha']);
-        $this->listo('Sábado actualizado.', $volver);
+        Session::flash('success', 'Sábado actualizado.');
+        $this->redirectBack($volver);
     }
 
     public function turnoEliminar(): void
@@ -130,7 +193,8 @@ class DesayunadorController extends Controller
         }
         $this->modelo->eliminarTurno((int) $turno['id']);
         $this->auditoria('eliminar', 'desayunador_turnos', (int) $turno['id'], 'Sábado ' . $turno['fecha']);
-        $this->listo('Sábado quitado del calendario.', $volver);
+        Session::flash('success', 'Sábado quitado del calendario.');
+        $this->redirectBack($volver);
     }
 
     /** Hoja para imprimir o mandar como PDF. */

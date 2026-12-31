@@ -3,28 +3,20 @@ $ds_texto  = 'Qué sábado le toca a cada equipo llevar el desayuno a los niños
 $ds_actual = 'calendario';
 require __DIR__ . '/_encabezado.php';
 
-$meses = [1 => 'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio',
-          'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
-$porMes = [];
-foreach ($turnos as $t) {
-    $porMes[substr($t['fecha'], 0, 7)][] = $t;
-}
-$hoy     = date('Y-m-d');
-$proximo = null;
-foreach ($turnos as $t) {
-    if ($t['fecha'] >= $hoy) {
-        $proximo = (int) $t['id'];
-        break;
-    }
-}
 $activos     = array_filter($equipos, static fn (array $e): bool => (bool) $e['activo']);
 $puedeEditar = Auth::tienePermiso('desayunador.editar');
+$hoy         = date('Y-m-d');
 ?>
 
 <?php if (Auth::tienePermiso('desayunador.crear')): ?>
+<?php /* Plegado cuando ya hay calendario: lo primero que se ve es el calendario. */ ?>
+<button type="button" class="btn btn-primary btn-sm mb-3" data-bs-toggle="collapse" data-bs-target="#repartir"
+        aria-expanded="<?= $proximo === null ? 'true' : 'false' ?>" aria-controls="repartir">
+    <i class="bi bi-calendar-plus me-1"></i>Repartir sábados
+</button>
+<div class="collapse <?= $proximo === null ? 'show' : '' ?>" id="repartir">
 <div class="card border-0 shadow-sm mb-4">
     <div class="card-body p-4">
-        <h2 class="h6 fw-bold mb-2">Repartir sábados</h2>
         <?php if (!$activos): ?>
         <p class="text-muted small mb-0">
             Primero <a href="<?= e(url_admin('desayunador', 'equipos')) ?>">crea los equipos</a>.
@@ -66,52 +58,47 @@ $puedeEditar = Auth::tienePermiso('desayunador.editar');
         <?php endif; ?>
     </div>
 </div>
-<?php endif; ?>
-
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-    <a href="<?= e(url_admin('desayunador', '', $todo ? [] : ['ver' => 'todo'])) ?>" class="small">
-        <?= $todo ? 'Ver solo desde este mes' : 'Ver también los meses anteriores' ?>
-    </a>
-    <?php if ($turnos): ?>
-    <a href="<?= e(url_admin('desayunador', 'imprimir')) ?>" target="_blank" class="btn btn-sm btn-outline-secondary">
-        <i class="bi bi-printer me-1"></i>Imprimir calendario
-    </a>
-    <?php endif; ?>
 </div>
-
-<?php if (!$turnos): ?>
-<p class="text-muted">Todavía no hay sábados en el calendario.</p>
 <?php endif; ?>
 
-<?php foreach ($porMes as $mes => $delMes): ?>
-<h2 class="h6 fw-bold mt-4"><?= e($meses[(int) substr($mes, 5, 2)] . ' ' . substr($mes, 0, 4)) ?></h2>
-<div class="list-group shadow-sm mb-3">
-    <?php foreach ($delMes as $t): ?>
-    <div class="list-group-item d-flex justify-content-between align-items-start gap-3 <?= $t['fecha'] < $hoy ? 'text-muted' : '' ?>">
-        <div class="text-center flex-shrink-0" style="width:3.5rem">
-            <div class="small">sáb</div>
-            <div class="fs-5 fw-bold"><?= (int) substr($t['fecha'], 8, 2) ?></div>
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-3 p-md-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div class="btn-group btn-group-sm" role="group" aria-label="Cómo ver el calendario">
+                <?php foreach ($vistas as $clave => $etiqueta): ?>
+                <a href="<?= e($irA($clave, $ancla)) ?>" class="btn <?= $vista === $clave ? 'btn-primary' : 'btn-outline-secondary' ?>"
+                   <?= $vista === $clave ? 'aria-current="true"' : '' ?>><?= e($etiqueta) ?></a>
+                <?php endforeach; ?>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <?php if ($vista !== 'lista'): ?>
+                <a href="<?= e($urlAnterior) ?>" class="btn btn-sm btn-outline-secondary" aria-label="Anterior"><i class="bi bi-chevron-left"></i></a>
+                <a href="<?= e($irA($vista, new DateTimeImmutable('today'))) ?>" class="btn btn-sm btn-outline-secondary">Hoy</a>
+                <a href="<?= e($urlSiguiente) ?>" class="btn btn-sm btn-outline-secondary" aria-label="Siguiente"><i class="bi bi-chevron-right"></i></a>
+                <?php endif; ?>
+                <a href="<?= e(url_admin('desayunador', 'imprimir', $vista === 'lista' ? [] : ['desde' => $desde, 'hasta' => $hasta])) ?>"
+                   target="_blank" class="btn btn-sm btn-outline-secondary" title="Hoja de lo que se ve, para imprimir o guardar como PDF">
+                    <i class="bi bi-printer me-1"></i>Imprimir
+                </a>
+            </div>
         </div>
-        <div class="flex-grow-1">
-            <?php if ($t['equipo_id'] === null): ?>
-            <span class="fw-semibold">No hay desayuno</span>
-            <?php else: ?>
-            <span class="fw-semibold"><?= e($t['equipo']) ?></span>
-            <span class="d-block small text-muted">
-                <?= e(implode(', ', array_column($integrantes[(int) $t['equipo_id']] ?? [], 'nombre')) ?: 'Sin integrantes') ?>
-            </span>
-            <?php endif; ?>
-            <?php if ($t['nota']): ?><span class="d-block small"><i class="bi bi-chat-left-text me-1"></i><?= e($t['nota']) ?></span><?php endif; ?>
-            <?php if ((int) $t['id'] === $proximo): ?><span class="badge bg-warning-subtle text-warning-emphasis">Próximo</span><?php endif; ?>
-        </div>
-        <?php if ($puedeEditar): ?>
-        <button type="button" class="btn btn-sm btn-outline-primary flex-shrink-0" title="Cambiar este sábado"
-                data-bs-toggle="modal" data-bs-target="#turno<?= (int) $t['id'] ?>"><i class="bi bi-pencil"></i></button>
+
+        <?php if ($periodo !== null): ?>
+        <h2 class="h5 fw-bold mb-2"><?= e($periodo) ?></h2>
         <?php endif; ?>
+
+        <?php if ($activos): /* Qué color es cada equipo: en el año y en el celular no cabe el nombre. */ ?>
+        <div class="d-flex flex-wrap gap-3 small mb-3">
+            <?php foreach ($activos as $equipo): ?>
+            <span><span class="ds-color" style="background:<?= e($colores[(int) $equipo['id']]) ?>"></span><?= e($equipo['nombre']) ?></span>
+            <?php endforeach; ?>
+            <span class="text-muted"><span class="ds-color" style="background:#8a8f98"></span>No hay desayuno</span>
+        </div>
+        <?php endif; ?>
+
+        <?php require __DIR__ . '/vista_' . $vista . '.php'; ?>
     </div>
-    <?php endforeach; ?>
 </div>
-<?php endforeach; ?>
 
 <?php foreach ($puedeEditar ? $turnos : [] as $t): $id = (int) $t['id']; ?>
 <div class="modal fade" id="turno<?= $id ?>" tabindex="-1" aria-hidden="true">
