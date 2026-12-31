@@ -52,6 +52,12 @@ class CefycapController extends Controller
                 'singular' => 'maestro', 'titulo' => 'CEFyCAP', 'turnos' => false];
     }
 
+    /** Lo pide core/EnlacePersonalAcciones.php. */
+    private function pastoralIdOFallar(): ?int
+    {
+        return $this->acceso('cefycap.editar');
+    }
+
     public function maestroGuardar(): void
     {
         $volver = url_admin('cefycap');
