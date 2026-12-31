@@ -129,6 +129,7 @@ BLANCO     = (0xFF, 0xFF, 0xFF)
 # dice; el subtítulo conserva la ortografía del manual.
 DICCION = {
     'MESC':     'Mesc',
+    'CEFyCAP':  'Cefi Cap',
     'WebP':     'web pe',
     'JECSA':    'Jecsa',
     'AMA':      'Ama',

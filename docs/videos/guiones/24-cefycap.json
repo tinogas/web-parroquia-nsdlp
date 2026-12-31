@@ -1,0 +1,267 @@
+{
+  "capitulo": 24,
+  "titulo": "CEFyCAP",
+  "subtitulo": "La escuela: ciclos, calificaciones y boletas",
+  "intro": "Capítulo veinticuatro: CEFyCAP, la escuela de formación. En este video verás cómo inscribir a los alumnos, calificarlos e imprimir sus boletas.",
+  "escenas": [
+    {
+      "imagen": "cefycap-maestros",
+      "texto": "El módulo está en Pastorales, CEFyCAP. Como guarda calificaciones, solo entran la coordinación de CEFyCAP y el administrador. Arriba, una fila de botones pasa de una pantalla a otra.",
+      "foco": [
+        0.2,
+        0.08,
+        0.98,
+        0.3
+      ]
+    },
+    {
+      "imagen": "cefycap-plan",
+      "texto": "Se empieza por Grados y materias. Cada grado tiene sus materias, y quien se inscribe en un grado las recibe todas. Una materia nueva se escribe al pie de su grado."
+    },
+    {
+      "imagen": "cefycap-maestros",
+      "texto": "Luego, los maestros. Al agregar uno se elige del equipo pastoral, y su teléfono y su correo vienen de su ficha. Si todavía no está en el equipo, se escriben aquí.",
+      "acciones": [
+        [
+          "clic",
+          "[data-bs-target=\"#maestroNuevo\"]"
+        ],
+        [
+          "esperar",
+          1
+        ],
+        [
+          "mover",
+          "#maestroNuevo select[name=persona_id]"
+        ],
+        [
+          "esperar",
+          2
+        ],
+        [
+          "mover",
+          "#maestroNuevo input[name=nombre]"
+        ],
+        [
+          "esperar",
+          1.5
+        ],
+        [
+          "clic",
+          "#maestroNuevo .btn-close"
+        ]
+      ]
+    },
+    {
+      "imagen": "cefycap-maestros",
+      "texto": "Cada renglón dice qué materias da en el ciclo vigente y trae su botón de WhatsApp.",
+      "acciones": [
+        [
+          "mover",
+          "table tbody tr td:nth-child(2)"
+        ],
+        [
+          "esperar",
+          2
+        ],
+        [
+          "mover",
+          "table tbody a[href*=\"wa.me\"]"
+        ]
+      ]
+    },
+    {
+      "imagen": "cefycap-enlace",
+      "texto": "El de la cadena es su enlace personal: su página sin contraseña, que no muestra calificaciones.",
+      "acciones": [
+        [
+          "mover",
+          "#modalEnlacePersonal [data-ep=\"url\"]"
+        ],
+        [
+          "esperar",
+          3
+        ],
+        [
+          "clic",
+          "#modalEnlacePersonal .btn-close"
+        ]
+      ]
+    },
+    {
+      "imagen": "cefycap-alumnos",
+      "texto": "Los alumnos se capturan en su propia pantalla. La columna Boletas tiene un enlace por cada grado y ciclo que ha cursado, también los anteriores."
+    },
+    {
+      "imagen": "cefycap-periodos",
+      "texto": "Cada curso es un ciclo y dura seis meses. Al poner la fecha de inicio, la de término se llena sola y se puede ajustar.",
+      "acciones": [
+        [
+          "clic",
+          "[data-bs-target=\"#periodoNuevo\"]"
+        ],
+        [
+          "esperar",
+          1
+        ],
+        [
+          "escribir",
+          "#periodoNuevo input[name=nombre]",
+          "Julio – diciembre 2027"
+        ],
+        [
+          "valor",
+          "#periodoNuevo input[name=fecha_inicio]",
+          "2027-07-05"
+        ],
+        [
+          "mover",
+          "#periodoNuevo input[name=fecha_fin]"
+        ],
+        [
+          "esperar",
+          2
+        ],
+        [
+          "clic",
+          "#periodoNuevo .btn-close"
+        ]
+      ]
+    },
+    {
+      "imagen": "cefycap-ciclo",
+      "texto": "Al abrir un ciclo aparece un bloque por grado. En cada materia se elige quién la da y se oprime Guardar maestros.",
+      "acciones": [
+        [
+          "mover",
+          "select[name^=maestro]"
+        ],
+        [
+          "esperar",
+          2
+        ],
+        [
+          "mover",
+          "texto=Guardar maestros"
+        ],
+        [
+          "esperar",
+          1
+        ]
+      ]
+    },
+    {
+      "imagen": "cefycap-ciclo",
+      "texto": "Con Inscribir alumnos se marcan varios a la vez, y cada uno recibe las materias del grado.",
+      "acciones": [
+        [
+          "clic",
+          "texto=Inscribir alumnos"
+        ],
+        [
+          "esperar",
+          1
+        ],
+        [
+          "mover",
+          "details[open] .form-check-input"
+        ],
+        [
+          "esperar",
+          1
+        ],
+        [
+          "mover",
+          "details[open] button[type=submit]"
+        ],
+        [
+          "esperar",
+          1
+        ]
+      ]
+    },
+    {
+      "imagen": "cefycap-calificar",
+      "texto": "Calificar muestra en una sola pantalla a todos los que llevan la materia. La escala es: Excelente, Muy bien, Bien, Regular y No acreditado.",
+      "acciones": [
+        [
+          "elegir",
+          "select[name^=calificacion]",
+          1
+        ],
+        [
+          "esperar",
+          1.5
+        ],
+        [
+          "mover",
+          "table tbody tr:nth-child(3) select"
+        ],
+        [
+          "esperar",
+          1.5
+        ],
+        [
+          "mover",
+          "texto=Guardar calificaciones"
+        ]
+      ]
+    },
+    {
+      "imagen": "cefycap-boleta",
+      "texto": "También se califica por alumno, en su boleta: todas sus materias juntas y un espacio para observaciones. Ahí se agrega la materia que deba de otro grado, o se quita una.",
+      "acciones": [
+        [
+          "mover",
+          "select[name^=calificacion]"
+        ],
+        [
+          "esperar",
+          2
+        ],
+        [
+          "mover",
+          "#observaciones"
+        ],
+        [
+          "esperar",
+          2
+        ],
+        [
+          "mover",
+          "select[name=materia_id]"
+        ],
+        [
+          "esperar",
+          1
+        ]
+      ]
+    },
+    {
+      "imagen": "cefycap-boleta-imprimir",
+      "texto": "Imprimir boleta abre la hoja con el escudo, las materias, las calificaciones y las firmas. Se imprime o se guarda como PDF, y desde el ciclo salen todas las de un grado.",
+      "acciones": [
+        [
+          "mover",
+          "section.boleta table"
+        ],
+        [
+          "esperar",
+          2
+        ],
+        [
+          "mover",
+          ".firmas"
+        ],
+        [
+          "esperar",
+          1.5
+        ],
+        [
+          "mover",
+          ".imprimir"
+        ]
+      ]
+    }
+  ]
+}

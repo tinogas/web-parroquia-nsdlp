@@ -1085,6 +1085,71 @@ module.exports = [
         espera: '.sidebar-link',
     },
     {
+        id: 'cefycap-maestros',
+        titulo: 'CEFyCAP — Maestros',
+        url: '/admin/cefycap',
+        espera: '.sidebar-link',
+    },
+    {
+        id: 'cefycap-enlace',
+        titulo: 'CEFyCAP — El enlace personal de un maestro',
+        url: '/admin/cefycap',
+        espera: 'table',
+        antes: async (page) => {
+            // Oculto hasta poner el de ejemplo: en video se alcanzaba a ver el real.
+            const velo = await page.addStyleTag({ content: '#modalEnlacePersonal [data-ep="url"] { color: transparent !important; }' });
+            await abrirEnlaceDe('Laura')(page);
+            await page.evaluate((url) => {
+                const campo = document.querySelector('#modalEnlacePersonal [data-ep="url"]');
+                if (campo) { campo.value = url; }
+            }, TOKEN_DE_EJEMPLO);
+            await velo.evaluate((e) => e.remove());
+        },
+    },
+    {
+        id: 'cefycap-alumnos',
+        titulo: 'CEFyCAP — Alumnos',
+        url: '/admin/cefycap/alumnos',
+        espera: '.sidebar-link',
+    },
+    {
+        id: 'cefycap-plan',
+        titulo: 'CEFyCAP — Grados y materias',
+        url: '/admin/cefycap/plan',
+        espera: '.sidebar-link',
+    },
+    {
+        id: 'cefycap-periodos',
+        titulo: 'CEFyCAP — Ciclos',
+        url: '/admin/cefycap/periodos',
+        espera: '.sidebar-link',
+    },
+    {
+        id: 'cefycap-ciclo',
+        titulo: 'CEFyCAP — Un ciclo por dentro',
+        url: '/admin/cefycap/periodo_ver?id=2',
+        espera: '.sidebar-link',
+    },
+    {
+        id: 'cefycap-calificar',
+        titulo: 'CEFyCAP — Calificar una materia',
+        url: '/admin/cefycap/calificar_materia?periodo=2&materia=1',
+        espera: '.sidebar-link',
+    },
+    {
+        id: 'cefycap-boleta',
+        titulo: 'CEFyCAP — La boleta de un alumno',
+        url: '/admin/cefycap/boleta?id=1',
+        espera: '.sidebar-link',
+        completa: true,
+    },
+    {
+        id: 'cefycap-boleta-imprimir',
+        titulo: 'CEFyCAP — La hoja que se imprime',
+        url: '/admin/cefycap/boleta_imprimir?id=1',
+        espera: 'section.boleta',
+    },
+    {
         id: 'coros-lista',
         titulo: 'Coros — Horarios con coro',
         url: '/admin/coros',

@@ -120,8 +120,8 @@ uno por persona** —el sistema no manda nada solo—, y **el texto no se guarda
 ningún lado**: es un borrador del navegador, no un ajuste del sitio.
 
 **Si la pastoral tiene módulo propio** —MESC, Catequesis, Proclamadores,
-Coros—, arriba aparece un aviso con el botón **Ir a turnos y catálogo**, que
-lleva a él. Esos módulos son los capítulos 15 a 18.
+Coros, CEFyCAP—, arriba aparece un aviso con el botón **Ir a turnos y catálogo**, que
+lleva a él. Esos módulos son los capítulos 15 a 18 y el 24.
 
 ## El enlace personal de cada integrante
 

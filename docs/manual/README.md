@@ -56,6 +56,7 @@ El orden es el del número en el nombre del archivo.
 - [16 — Catequesis: catequistas y periodos](16-catequesis.md)
 - [17 — Proclamadores: quién proclama, su calendario y sus cambios](17-proclamadores.md)
 - [18 — Coros: un coro por misa](18-coros.md)
+- [24 — CEFyCAP: la escuela, sus calificaciones y boletas](24-cefycap.md) (en el Word va al final)
 
 ### Contenido del sitio
 

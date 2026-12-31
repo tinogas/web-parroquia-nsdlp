@@ -34,7 +34,7 @@ administrador los autoriza) y sus
 álbumes de fotos (el administrador autoriza cada foto), sube documentos, pone el cargo de su gente en su pastoral —desde el panel
 de la pastoral, sin abrir sus fichas—, le manda a cada quien su **enlace
 personal** (capítulo 13) y entra al módulo propio de su pastoral si lo tiene
-—MESC, Catequesis, Proclamadores o Coros—. En MESC y Proclamadores registra los
+—MESC, Catequesis, Proclamadores, Coros o CEFyCAP (capítulo 24)—. En MESC y Proclamadores registra los
 cambios de turno y aprueba o rechaza los que pide su gente (capítulo 15).
 
 No edita la ficha de la pastoral ni administra cuentas: eso es de la
@@ -81,6 +81,7 @@ Esos dos módulos guardan datos personales, algunos de menores.
 | Autorizar o rechazar fotos | ✔ | — | — | — | — | — |
 | Documentos y actividades de la pastoral | ✔ | ✔ | ✔ | ✔ | mira | — |
 | Módulos MESC, Catequesis, Proclamadores, Coros | ✔ | ✔ | de lo suyo | de lo suyo | mira | — |
+| Escuela CEFyCAP: alumnos, calificaciones y boletas | ✔ | — | de lo suyo | de lo suyo | — | — |
 | Ficha de la pastoral | ✔ | ✔ | de lo suyo | — | mira | — |
 | Cargo de su gente en su pastoral | ✔ | ✔ | de lo suyo | de lo suyo | mira | — |
 | Enlace personal de su gente | ✔ | desde los módulos | de lo suyo | de lo suyo | — | — |

@@ -132,7 +132,7 @@ async function ir(page, base, url) {
     const igual = (a, b) => a.pathname.replace(/\/$/, '') === b.pathname.replace(/\/$/, '') && a.search === b.search;
     if (igual(actual, destino)) { return false; }
     const enlace = (await page.evaluateHandle((href) => [...document.querySelectorAll('a.sidebar-link, .barra-sitio a, main a.btn, .contenido-admin a.btn')]
-        .find((a) => a.offsetParent !== null && a.href.replace(/\/$/, '') === href) || null, destino.href.replace(/\/$/, ''))).asElement();
+        .find((a) => a.offsetParent !== null && a.target !== '_blank' && a.href.replace(/\/$/, '') === href) || null, destino.href.replace(/\/$/, ''))).asElement();
     if (enlace) {
         await moverA(page, enlace);
         await pausa(200);

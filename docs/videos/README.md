@@ -83,6 +83,7 @@ Los guiones llevan el mismo nombre que el capítulo que cuentan:
 | `21-configuracion` | Configuración |
 | `22-respaldos-y-bitacora` | Respaldos y bitácora |
 | `23-visitas-al-sitio` | Visitas al sitio |
+| `24-cefycap` | CEFyCAP |
 
 ## Cómo se escribe o se corrige un guion
 

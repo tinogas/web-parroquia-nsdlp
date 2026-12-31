@@ -109,6 +109,7 @@ def anonimizar():
                 f"'{['pendiente', 'confirmada', 'pendiente'][i - 1]}',1,'1.0')")
 
     turnos_de_ejemplo()
+    cefycap_de_ejemplo()
 
     # Cuentas para grabar.
     clave = subprocess.run([str(XAMPP / 'php/php.exe'), '-r', 'echo password_hash("Video-123456", PASSWORD_DEFAULT);'],
@@ -174,6 +175,41 @@ def turnos_de_ejemplo():
     pendiente = len(pasados) + 5
     persona = sql(f'SELECT persona_id FROM proclamadores WHERE id={ids[pendiente][1][0]}')
     cambio(9, pendiente, 'pendiente', persona, 'Ese día estaré fuera.')
+
+
+def cefycap_de_ejemplo():
+    """
+    La escuela CEFyCAP de la copia lleva solo datos inventados: se vacía lo que
+    traiga la base y se cargan los de ejemplos_cefycap.py, con ids desde 1 para
+    que las capturas y los videos tengan direcciones fijas.
+    """
+    if sql("SHOW TABLES LIKE 'cefycap_grados'") == '':
+        return                                        # base sin esa migración
+    pastoral = sql("SELECT id FROM pastorales WHERE slug='cefycap'")
+    sql('SET FOREIGN_KEY_CHECKS=0;' + ''.join(
+        f'TRUNCATE cefycap_{t};' for t in ('calificaciones', 'inscripciones', 'periodo_materias',
+                                           'periodos', 'materias', 'grados', 'alumnos', 'maestros')))
+    sql(f'DELETE FROM pastoral_tablero WHERE pastoral_id={pastoral};'
+        f'DELETE FROM pastoral_documentos WHERE pastoral_id={pastoral}')
+    subprocess.run([sys.executable, str(RAIZ / 'herramientas/ejemplos_cefycap.py'), f'--base={COPIA}'],
+                   check=True, capture_output=True)
+    sql("UPDATE cefycap_grados SET nombre=REPLACE(nombre,' (ejemplo)','');"
+        "UPDATE cefycap_periodos SET nombre=REPLACE(nombre,' (ejemplo)','');"
+        "UPDATE cefycap_maestros SET telefono='662 000 0000';"
+        "UPDATE cefycap_alumnos SET telefono='662 000 0000';"
+        # La primera materia del curso vigente ya va calificada.
+        "UPDATE cefycap_calificaciones c JOIN cefycap_inscripciones i ON i.id=c.inscripcion_id "
+        "SET c.calificacion=ELT(1 + i.id % 3, 'E', 'MB', 'B') WHERE i.periodo_id=2 AND c.materia_id=1;"
+        "UPDATE cefycap_inscripciones SET observaciones='Participa con gusto en clase.' WHERE id=1;"
+        "INSERT INTO pastoral_tablero (pastoral_id,titulo,fecha_inicio,publicado) "
+        f"VALUES ({pastoral},'Inicio de cursos','2027-01-11',1)")
+    # Dos maestros del equipo pastoral: son los que tienen enlace personal.
+    for fila in sql('SELECT id, nombre FROM cefycap_maestros ORDER BY nombre LIMIT 2').splitlines():
+        maestro, nombre = fila.split('\t')
+        persona = sql("INSERT INTO personas (nombre,telefono) "
+                      f"VALUES ('{nombre}','662 000 0000'); SELECT LAST_INSERT_ID()")
+        sql(f'UPDATE cefycap_maestros SET persona_id={persona} WHERE id={maestro};'
+            f'INSERT INTO persona_pastorales (persona_id,pastoral_id) VALUES ({persona},{pastoral})')
 
 
 def copiar_sitio(destino: Path):
