@@ -119,8 +119,8 @@ FUNDIDO           = 0.45   # entre una escena y la siguiente
 CIERRE            = 3.5
 
 # Los colores del sitio (assets/css/publico.css).
-AZUL_NOCHE = (0x16, 0x23, 0x3A)
-AZUL       = (0x1E, 0x4D, 0x8B)
+AZUL_NOCHE = (0x00, 0x2A, 0x80)
+AZUL       = (0x00, 0x2A, 0x80)
 DORADO     = (0xC9, 0xA2, 0x27)
 MARFIL     = (0xF1, 0xEC, 0xE0)
 BLANCO     = (0xFF, 0xFF, 0xFF)
@@ -553,7 +553,7 @@ def indice():
 <title>Videos del manual</title>
 <style>
   body {{ margin: 0; background: #f1ece0; color: #16233a; font: 17px/1.5 system-ui, sans-serif; }}
-  header {{ background: #16233a; color: #fff; padding: 40px 16px; }}
+  header {{ background: #002A80; color: #fff; padding: 40px 16px; }}
   header h1 {{ margin: 0 auto; max-width: 960px; font: 500 40px/1.15 Georgia, serif; }}
   header p {{ margin: 8px auto 0; max-width: 960px; color: #f1ece0; }}
   main {{ max-width: 960px; margin: 0 auto; padding: 24px 16px 64px; }}

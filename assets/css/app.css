@@ -63,6 +63,10 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
+/* ---- Capacitación ---- */
+
+.capacitacion { max-width: 60rem; }
+
 /* ---- Barra superior ---- */
 
 .barra-panel {

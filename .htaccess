@@ -89,7 +89,7 @@ RewriteRule ^([a-z0-9-]+)/([a-z0-9-]+)/([a-z0-9-]+)/?$   index.php?area=publico&
     # basta con abrir frame-src y no hace falta tocar script-src—, y solo se
     # carga si hay una URL de Facebook capturada en Configuración → Redes
     # sociales. Ver docs/ARQUITECTURA.md.
-    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data: blob: https://cdn.jsdelivr.net https://*.tile.openstreetmap.org; frame-src https://www.google.com https://maps.google.com https://www.facebook.com; object-src 'none'; base-uri 'self'; form-action 'self'"
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data: blob: https://cdn.jsdelivr.net https://*.tile.openstreetmap.org; frame-src https://www.youtube-nocookie.com https://www.google.com https://maps.google.com https://www.facebook.com; object-src 'none'; base-uri 'self'; form-action 'self'"
 </IfModule>
 
 # ---- PHP: ocultar versión y errores en producción ----

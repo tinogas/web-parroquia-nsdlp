@@ -95,7 +95,7 @@ __pycache__/
 # las versiones del manual que por el proyecto. Se genera cuando hay que
 # entregarlo:  python herramientas/manual_a_word.py --pdf
 docs/manual/Manual-de-usuario.docx
-docs/manual/Manual-de-usuario.pdf
+# El PDF sí se versiona: el panel lo ofrece en Capacitación.
 
 # Los videos del manual: los arma herramientas/videos_manual.py a partir de los
 # guiones de docs/videos/guiones/, que sí se versionan. Cada .mp4 pesa decenas

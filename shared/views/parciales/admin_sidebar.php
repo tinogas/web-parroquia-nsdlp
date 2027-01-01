@@ -125,6 +125,12 @@ $activo = static fn (string $modulo): string => $moduloActual === $modulo ? 'act
         <?php endforeach; ?>
         <?php endif; ?>
 
+        <?php /* El manual y los videos: para cualquier cuenta. */ ?>
+        <div class="sidebar-section mt-2">Ayuda</div>
+        <a href="<?= e(url_admin('capacitacion')) ?>" class="sidebar-link <?= $activo('capacitacion') ?>">
+            <i class="bi bi-play-btn"></i> Capacitación
+        </a>
+
         <?php if (Auth::tienePermiso('inscripciones.ver')): ?>
         <div class="sidebar-section mt-2">Trámites</div>
         <?php endif; ?>

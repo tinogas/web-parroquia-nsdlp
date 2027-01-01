@@ -1150,6 +1150,69 @@ module.exports = [
         espera: 'section.boleta',
     },
     {
+        id: 'desayunador-equipos',
+        titulo: 'Cáritas Desayunador — Equipos',
+        url: '/admin/desayunador/equipos',
+        espera: '.sidebar-link',
+    },
+    {
+        id: 'desayunador-equipo-nuevo',
+        titulo: 'Cáritas Desayunador — Un equipo nuevo',
+        url: '/admin/desayunador/equipos',
+        espera: '.sidebar-link',
+        antes: async (page) => {
+            await page.click('[data-bs-target="#equipo0"]');
+            await page.waitForSelector('#equipo0.show', { visible: true });
+            await new Promise((listo) => setTimeout(listo, 500));
+        },
+    },
+    {
+        id: 'desayunador-calendario',
+        titulo: 'Cáritas Desayunador — El calendario del mes',
+        url: '/admin/desayunador?vista=mes&fecha=2027-01-02',
+        espera: '.sidebar-link',
+    },
+    {
+        id: 'desayunador-repartir',
+        titulo: 'Cáritas Desayunador — Repartir los sábados',
+        url: '/admin/desayunador?vista=mes&fecha=2027-01-02',
+        espera: '.sidebar-link',
+        antes: async (page) => {
+            await page.click('[data-bs-target="#repartir"]');
+            await page.waitForSelector('#repartir.show', { visible: true });
+            await new Promise((listo) => setTimeout(listo, 500));
+        },
+    },
+    {
+        id: 'desayunador-lista',
+        titulo: 'Cáritas Desayunador — El calendario como lista',
+        url: '/admin/desayunador?vista=lista',
+        espera: '.sidebar-link',
+    },
+    {
+        id: 'desayunador-sabado',
+        titulo: 'Cáritas Desayunador — Cambiar un sábado',
+        url: '/admin/desayunador?vista=lista',
+        espera: '.sidebar-link',
+        antes: async (page) => {
+            await page.click('.ds-turno button[data-bs-toggle="modal"]');
+            await page.waitForSelector('.modal.show', { visible: true });
+            await new Promise((listo) => setTimeout(listo, 500));
+        },
+    },
+    {
+        id: 'desayunador-anio',
+        titulo: 'Cáritas Desayunador — El año completo',
+        url: '/admin/desayunador?vista=anio&fecha=2027-01-02',
+        espera: '.sidebar-link',
+    },
+    {
+        id: 'desayunador-imprimir',
+        titulo: 'Cáritas Desayunador — La hoja que se imprime',
+        url: '/admin/desayunador/imprimir?desde=2027-01-01&hasta=2027-03-31',
+        espera: 'table',
+    },
+    {
         id: 'coros-lista',
         titulo: 'Coros — Horarios con coro',
         url: '/admin/coros',

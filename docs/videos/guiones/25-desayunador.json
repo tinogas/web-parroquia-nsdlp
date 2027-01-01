@@ -1,0 +1,170 @@
+{
+  "capitulo": 25,
+  "titulo": "Cáritas Desayunador",
+  "subtitulo": "Equipos y sábados para el desayuno del catecismo",
+  "intro": "Capítulo veinticinco: Cáritas Desayunador. En este video verás cómo formar los equipos y repartir los sábados del desayuno para el catecismo de San Pío.",
+  "escenas": [
+    {
+      "imagen": "desayunador-equipos",
+      "texto": "El módulo está en Pastorales, Cáritas Desayunador. Aquí están los equipos que llevan el desayuno. El número es su lugar en la rotación, y las flechas lo cambian.",
+      "acciones": [
+        [
+          "mover",
+          "#main-content .badge"
+        ],
+        [
+          "esperar",
+          2
+        ],
+        [
+          "mover",
+          "button[value=abajo]"
+        ],
+        [
+          "esperar",
+          2
+        ]
+      ]
+    },
+    {
+      "imagen": "desayunador-equipos",
+      "texto": "Con Nuevo equipo se escribe el nombre y se marcan sus integrantes, que se eligen del equipo pastoral.",
+      "acciones": [
+        [
+          "clic",
+          "[data-bs-target=\"#equipo0\"]"
+        ],
+        [
+          "esperar",
+          1
+        ],
+        [
+          "mover",
+          "#equipo0 input[name=nombre]"
+        ],
+        [
+          "esperar",
+          1.5
+        ],
+        [
+          "mover",
+          "#equipo0 input[type=checkbox][name=\"personas[]\"]"
+        ],
+        [
+          "esperar",
+          2
+        ],
+        [
+          "clic",
+          "#equipo0 .btn-close"
+        ]
+      ]
+    },
+    {
+      "imagen": "desayunador-calendario",
+      "texto": "En Calendario se ve qué equipo le toca a cada sábado. Cada equipo tiene su color.",
+      "acciones": [
+        [
+          "mover",
+          ".ds-chip"
+        ],
+        [
+          "esperar",
+          2
+        ]
+      ]
+    },
+    {
+      "imagen": "desayunador-calendario",
+      "texto": "Para llenarlo se usa Repartir sábados. Se ponen las fechas y qué equipo empieza, y el sistema los asigna uno tras otro. Los sábados que ya tienen equipo se respetan.",
+      "acciones": [
+        [
+          "clic",
+          "[data-bs-target=\"#repartir\"]"
+        ],
+        [
+          "esperar",
+          1
+        ],
+        [
+          "mover",
+          "#desde"
+        ],
+        [
+          "esperar",
+          1
+        ],
+        [
+          "mover",
+          "#hasta"
+        ],
+        [
+          "esperar",
+          1
+        ],
+        [
+          "mover",
+          "#empieza"
+        ],
+        [
+          "esperar",
+          2
+        ],
+        [
+          "mover",
+          "#reemplazar"
+        ],
+        [
+          "esperar",
+          1
+        ]
+      ]
+    },
+    {
+      "imagen": "desayunador-lista",
+      "texto": "La vista de lista muestra cada sábado con su equipo y sus integrantes, y marca el próximo."
+    },
+    {
+      "imagen": "desayunador-lista",
+      "texto": "Con el lápiz se cambia un sábado: otro equipo, una nota, o que no haya desayuno.",
+      "acciones": [
+        [
+          "clic",
+          ".ds-turno button[data-bs-toggle=\"modal\"]"
+        ],
+        [
+          "esperar",
+          1
+        ],
+        [
+          "mover",
+          ".modal.show select[name=equipo_id]"
+        ],
+        [
+          "esperar",
+          2
+        ],
+        [
+          "mover",
+          ".modal.show input[name=nota]"
+        ],
+        [
+          "esperar",
+          1.5
+        ],
+        [
+          "clic",
+          ".modal.show .btn-close"
+        ]
+      ]
+    },
+    {
+      "imagen": "desayunador-anio",
+      "texto": "También se puede ver por día, por semana, por mes o el año completo."
+    },
+    {
+      "imagen": "desayunador-imprimir",
+      "texto": "Imprimir abre la hoja con las fechas y los equipos, para guardarla como PDF y compartirla."
+    }
+  ]
+}

@@ -158,7 +158,7 @@ async function fotoDeEjemplo(navegador) {
         const hoja = await navegador.newPage();
         await hoja.setViewport({ width: 1200, height: 800 });
         const svg = fs.readFileSync(path.resolve(__dirname, '..', 'assets', 'img', 'portada.svg'), 'utf8');
-        await hoja.setContent(`<body style="margin:0;background:#16233a"><img style="width:100%;height:800px;object-fit:cover" src="data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}">`, { waitUntil: 'load' });
+        await hoja.setContent(`<body style="margin:0;background:#002A80"><img style="width:100%;height:800px;object-fit:cover" src="data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}">`, { waitUntil: 'load' });
         await hoja.screenshot({ path: destino, type: 'jpeg', quality: 90 });
         await hoja.close();
     }

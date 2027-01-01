@@ -57,7 +57,7 @@ DESTINO = MANUAL / 'Manual-de-usuario.docx'
 
 # Los mismos tres colores del sitio (assets/css/app.css), para que el manual
 # impreso se vea de la misma casa que la pantalla que explica.
-AZUL   = RGBColor(0x1E, 0x4D, 0x8B)
+AZUL   = RGBColor(0x00, 0x2A, 0x80)
 DORADO = RGBColor(0xC9, 0xA2, 0x27)
 OSCURO = RGBColor(0x16, 0x23, 0x3A)
 GRIS   = RGBColor(0x6C, 0x75, 0x7D)

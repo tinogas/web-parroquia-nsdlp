@@ -39,6 +39,7 @@ $secciones = [
     ['usuarios',      'Usuarios',           'bi-person-gear',        'usuarios.ver'],
     ['auditoria',     'Auditoría',          'bi-journal-text',       'auditoria.ver'],
     ['respaldos',     'Respaldos',          'bi-database-fill-gear', 'respaldos.ver'],
+    ['capacitacion',  'Capacitación',       'bi-play-btn',           'panel.ver'],
 ];
 // Los cuatro módulos dedicados también exigen administrar la pastoral que les
 // corresponde, no solo llevar el permiso — ver el comentario de arriba.

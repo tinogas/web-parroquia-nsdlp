@@ -60,6 +60,7 @@ class Router
         'proclamadores' => ['clase' => 'ProclamadoresController', 'archivo' => 'modules/proclamadores/ProclamadoresController.php'],
         'coros'         => ['clase' => 'CoroController',          'archivo' => 'modules/coros/CoroController.php'],
         'cefycap'       => ['clase' => 'CefycapController',       'archivo' => 'modules/cefycap/CefycapController.php'],
+        'capacitacion'  => ['clase' => 'CapacitacionController',  'archivo' => 'modules/capacitacion/CapacitacionController.php'],
         'desayunador'   => ['clase' => 'DesayunadorController',   'archivo' => 'modules/desayunador/DesayunadorController.php'],
         'sacramentos'   => ['clase' => 'SacramentoController',    'archivo' => 'modules/sacramentos/SacramentoController.php'],
         'cursos'        => ['clase' => 'CursoController',         'archivo' => 'modules/cursos/CursoController.php'],

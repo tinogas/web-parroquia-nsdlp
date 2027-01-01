@@ -84,6 +84,7 @@ Los guiones llevan el mismo nombre que el capítulo que cuentan:
 | `22-respaldos-y-bitacora` | Respaldos y bitácora |
 | `23-visitas-al-sitio` | Visitas al sitio |
 | `24-cefycap` | CEFyCAP |
+| `25-desayunador` | Cáritas Desayunador |
 
 ## Cómo se escribe o se corrige un guion
 
