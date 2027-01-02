@@ -70,6 +70,13 @@ class GaleriaController extends Controller
             return;
         }
 
+        $liga = $this->postStr('liga_facebook');
+        if (!$this->ligaFacebookValida($liga)) {
+            Session::flash('error', self::AVISO_LIGA);
+            $this->redirect(url_admin('galeria', 'crear'));
+            return;
+        }
+
         $id = $this->modelo->crearAlbum([
             'titulo'      => $nombre,
             'slug'        => Slug::unico($nombre, 'galeria_albumes'),
@@ -77,6 +84,7 @@ class GaleriaController extends Controller
             'fecha'       => $this->fechaValida($this->postStr('fecha')) ?? date('Y-m-d'),
             'pastoral_id' => $pastoralId,
             'usuario_id'  => (int) Auth::usuario()['id'],
+            'liga_facebook' => $liga ?: null,
         ]);
         $this->auditoria('crear', 'galeria_albumes', $id);
 
@@ -106,13 +114,19 @@ class GaleriaController extends Controller
         $album = $this->albumPropio($this->postInt('id'));
         $id    = (int) $album['id'];
 
-        // Publicado el álbum, su nombre y descripción ya los vio el público:
+        // Publicado el álbum, su nombre, descripción y liga ya los vio el público:
         // cambiarlos es cosa del administrador.
         $textoFijo = $album['publicado'] && !Auth::esAdmin();
 
         $nombre = $textoFijo ? $album['titulo'] : mb_substr($this->postStr('titulo'), 0, 140);
         if ($nombre === '') {
             Session::flash('error', 'El álbum necesita un nombre.');
+            $this->irAlAlbum($id);
+        }
+
+        $liga = $textoFijo ? (string) $album['liga_facebook'] : $this->postStr('liga_facebook');
+        if (!$textoFijo && !$this->ligaFacebookValida($liga)) {
+            Session::flash('error', self::AVISO_LIGA);
             $this->irAlAlbum($id);
         }
 
@@ -127,6 +141,7 @@ class GaleriaController extends Controller
             'descripcion' => $textoFijo ? $album['descripcion'] : (mb_substr($this->postStr('descripcion'), 0, 1000) ?: null),
             'fecha'       => $this->fechaValida($this->postStr('fecha')) ?? $album['fecha'],
             'pastoral_id' => $pastoralId,
+            'liga_facebook' => $liga ?: null,
         ]);
         $this->auditoria('editar', 'galeria_albumes', $id);
 
@@ -454,6 +469,16 @@ class GaleriaController extends Controller
     {
         Upload::borrar($foto['archivo']);
         Upload::borrar($foto['miniatura']);
+    }
+
+    private const AVISO_LIGA = 'La liga debe ser de Facebook (empieza con https://) y no pasar de 500 caracteres.';
+
+    /** Vacía, o una dirección de Facebook: el botón público no lleva a otro lado. */
+    private function ligaFacebookValida(string $liga): bool
+    {
+        return $liga === '' || (strlen($liga) <= 500
+            && preg_match('#^https://([a-z0-9-]+\.)?(facebook\.com|fb\.com|fb\.watch)/#i', $liga) === 1
+            && filter_var($liga, FILTER_VALIDATE_URL) !== false);
     }
 
     private function fechaValida(string $fecha): ?string

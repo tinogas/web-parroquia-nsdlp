@@ -18,6 +18,13 @@ hizo.
 En el panel se ven como tarjetas, con cuántas fotos tienen, si están publicados y cuántas
 esperan autorización.
 
+### Muchas fotos: el álbum completo en Facebook
+
+Para no llenar el hosting, en la página se sube solo una selección (de 10 a 20 fotos) y
+en **Álbum completo en Facebook** se pega la liga del álbum de allá. Debajo de las fotos
+aparece el botón **Ver todas las fotos en Facebook**. El campo es opcional. En un álbum ya
+publicado, la liga solo la cambia el administrador.
+
 ### Cómo se publica un álbum
 
 1. **Nuevo álbum**: nombre, fecha, descripción y pastoral.

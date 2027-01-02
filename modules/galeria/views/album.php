@@ -120,7 +120,7 @@ $visibles   = count(array_filter($fotos, static fn (array $f): bool => $f['autor
             <div class="card-body">
                 <h2 class="h6 fw-bold">Datos del álbum</h2>
                 <?php if ($textoFijo): ?>
-                <p class="small text-muted">El nombre y la descripción de un álbum publicado solo los cambia el administrador.</p>
+                <p class="small text-muted">El nombre, la descripción y la liga de un álbum publicado solo los cambia el administrador.</p>
                 <?php endif; ?>
                 <div class="mb-2">
                     <label for="titulo" class="form-label small fw-semibold">Nombre</label>
@@ -136,6 +136,12 @@ $visibles   = count(array_filter($fotos, static fn (array $f): bool => $f['autor
                     <label for="fecha" class="form-label small fw-semibold">Fecha</label>
                     <input type="date" name="fecha" id="fecha" class="form-control form-control-sm"
                            value="<?= e($album['fecha']) ?>" required>
+                </div>
+                <div class="mb-2">
+                    <label for="liga_facebook" class="form-label small fw-semibold">Álbum completo en Facebook (opcional)</label>
+                    <input type="url" name="liga_facebook" id="liga_facebook" class="form-control form-control-sm" maxlength="500"
+                           placeholder="https://www.facebook.com/..."
+                           value="<?= e((string) $album['liga_facebook']) ?>" <?= $textoFijo ? 'readonly' : '' ?>>
                 </div>
                 <?php
                 if ($esAdmin) {

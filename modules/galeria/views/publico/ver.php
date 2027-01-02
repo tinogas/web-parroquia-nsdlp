@@ -36,6 +36,14 @@
     <?php endforeach; ?>
 </div>
 
+<?php if (!empty($album['liga_facebook'])): ?>
+<p class="text-center mt-4 mb-0">
+    <a href="<?= e($album['liga_facebook']) ?>" class="btn btn-primary" target="_blank" rel="noopener">
+        <i class="bi bi-facebook me-1"></i>Ver todas las fotos en Facebook
+    </a>
+</p>
+<?php endif; ?>
+
 <?php if (seccion_visible('contacto')): ?>
 <p class="mt-4 small">
     <a href="<?= e(url_publica('contacto')) ?>" class="text-muted">

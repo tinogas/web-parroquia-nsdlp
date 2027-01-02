@@ -33,6 +33,13 @@
                     <label for="descripcion" class="form-label fw-semibold">Descripción</label>
                     <textarea name="descripcion" id="descripcion" class="form-control" rows="3" maxlength="1000"></textarea>
                 </div>
+                <div class="mb-3">
+                    <label for="liga_facebook" class="form-label fw-semibold">Álbum completo en Facebook (opcional)</label>
+                    <input type="url" name="liga_facebook" id="liga_facebook" class="form-control" maxlength="500"
+                           placeholder="https://www.facebook.com/..." aria-describedby="ayuda-liga">
+                    <div id="ayuda-liga" class="form-text">Sube aquí solo las mejores fotos y pega la liga del álbum de Facebook:
+                        en el sitio aparecerá el botón «Ver todas las fotos en Facebook».</div>
+                </div>
                 <?php
                 $sp_valorActual = null;
                 require BASE_PATH . '/shared/views/parciales/selector_pastoral.php';

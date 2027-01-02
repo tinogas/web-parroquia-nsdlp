@@ -352,6 +352,7 @@ CREATE TABLE IF NOT EXISTS galeria_albumes (
     fecha       DATE             NOT NULL,
     pastoral_id TINYINT UNSIGNED NULL,
     portada_id  INT UNSIGNED     NULL,
+    liga_facebook VARCHAR(500)   NULL,      -- álbum completo en Facebook
     publicado   TINYINT(1)       NOT NULL DEFAULT 0,
     usuario_id  INT UNSIGNED     NULL,
     created_at  DATETIME         NOT NULL DEFAULT CURRENT_TIMESTAMP,

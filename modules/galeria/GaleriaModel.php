@@ -94,8 +94,8 @@ class GaleriaModel extends Model
     public function crearAlbum(array $datos): int
     {
         $this->execute(
-            'INSERT INTO galeria_albumes (titulo, slug, descripcion, fecha, pastoral_id, usuario_id)
-             VALUES (:titulo, :slug, :descripcion, :fecha, :pastoral, :usuario)',
+            'INSERT INTO galeria_albumes (titulo, slug, descripcion, fecha, pastoral_id, usuario_id, liga_facebook)
+             VALUES (:titulo, :slug, :descripcion, :fecha, :pastoral, :usuario, :liga)',
             [
                 ':titulo'      => $datos['titulo'],
                 ':slug'        => $datos['slug'],
@@ -103,6 +103,7 @@ class GaleriaModel extends Model
                 ':fecha'       => $datos['fecha'],
                 ':pastoral'    => $datos['pastoral_id'],
                 ':usuario'     => $datos['usuario_id'],
+                ':liga'        => $datos['liga_facebook'],
             ]
         );
         return $this->lastInsertId();
@@ -115,13 +116,15 @@ class GaleriaModel extends Model
         try {
             $this->execute(
                 'UPDATE galeria_albumes
-                    SET titulo = :titulo, descripcion = :descripcion, fecha = :fecha, pastoral_id = :pastoral
+                    SET titulo = :titulo, descripcion = :descripcion, fecha = :fecha, pastoral_id = :pastoral,
+                        liga_facebook = :liga
                   WHERE id = :id',
                 [
                     ':titulo'      => $datos['titulo'],
                     ':descripcion' => $datos['descripcion'],
                     ':fecha'       => $datos['fecha'],
                     ':pastoral'    => $datos['pastoral_id'],
+                    ':liga'        => $datos['liga_facebook'],
                     ':id'          => $id,
                 ]
             );
