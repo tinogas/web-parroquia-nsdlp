@@ -283,6 +283,12 @@ class GaleriaModel extends Model
         return $this->paginar($this->sqlAlbumesPublicos(), [], $pagina, 12);
     }
 
+    /** Los más nuevos por fecha, para la portada. */
+    public function albumesRecientes(int $limite): array
+    {
+        return $this->fetchAll($this->sqlAlbumesPublicos() . ' LIMIT ' . max(1, $limite));
+    }
+
     public function albumesPublicosDePastoral(int $pastoralId): array
     {
         return $this->fetchAll(

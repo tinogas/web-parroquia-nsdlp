@@ -25,6 +25,13 @@ en **Álbum completo en Facebook** se pega la liga del álbum de allá. Debajo d
 aparece el botón **Ver todas las fotos en Facebook**. El campo es opcional. En un álbum ya
 publicado, la liga solo la cambia el administrador.
 
+### En la página de inicio
+
+Los tres álbumes más recientes (por su fecha) salen solos arriba en la página de inicio,
+en el recuadro **Fotos**, debajo del de avisos. Solo cuentan los publicados y con fotos
+autorizadas. Si se oculta la galería en **Contenido → Menú del sitio**, el recuadro
+desaparece.
+
 ### Cómo se publica un álbum
 
 1. **Nuevo álbum**: nombre, fecha, descripción y pastoral.

@@ -28,18 +28,20 @@ $renglonesOficina = array_values(array_filter(array_map('trim', preg_split('/\R/
 $oficinaEnPares   = $renglonesOficina && count($renglonesOficina) % 2 === 0;
 ?>
 
-<?php if (!$portadaEditorial && (!empty($proximasMisas) || !empty($avisosPortada))): ?>
+<?php $conRecuadros = !empty($avisosPortada) || !empty($albumesPortada); ?>
+<?php if (!$portadaEditorial && (!empty($proximasMisas) || $conRecuadros)): ?>
 <?php /* Con carrusel, las próximas misas y el recuadro de avisos no caben en la cabecera: van aquí, lado a lado. */ ?>
 <div class="container pt-5">
     <div class="row g-4">
         <?php if (!empty($proximasMisas)): ?>
-        <div class="<?= !empty($avisosPortada) ? 'col-lg-8' : 'col-12' ?>">
+        <div class="<?= $conRecuadros ? 'col-lg-8' : 'col-12' ?>">
             <?php require BASE_PATH . '/modules/inicio/views/publico/proximas_misas.php'; ?>
         </div>
         <?php endif; ?>
-        <?php if (!empty($avisosPortada)): ?>
-        <div class="<?= !empty($proximasMisas) ? 'col-lg-4' : 'col-lg-6' ?>">
-            <?php require BASE_PATH . '/modules/inicio/views/publico/avisos_portada.php'; ?>
+        <?php if ($conRecuadros): ?>
+        <div class="<?= !empty($proximasMisas) ? 'col-lg-4' : 'col-lg-6' ?> d-flex flex-column gap-3">
+            <?php if (!empty($avisosPortada)) { require BASE_PATH . '/modules/inicio/views/publico/avisos_portada.php'; } ?>
+            <?php if (!empty($albumesPortada)) { require BASE_PATH . '/modules/inicio/views/publico/albumes_portada.php'; } ?>
         </div>
         <?php endif; ?>
     </div>

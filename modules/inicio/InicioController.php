@@ -4,6 +4,7 @@ require_once BASE_PATH . '/modules/bloques/BloqueModel.php';
 require_once BASE_PATH . '/modules/evangelio/EvangelioModel.php';
 require_once BASE_PATH . '/modules/horarios/HorarioModel.php';
 require_once BASE_PATH . '/modules/carrusel/CarruselModel.php';
+require_once BASE_PATH . '/modules/galeria/GaleriaModel.php';
 require_once BASE_PATH . '/modules/avisos/AvisoModel.php';
 require_once BASE_PATH . '/modules/eventos/EventoModel.php';
 require_once BASE_PATH . '/modules/cursos/CursoModel.php';
@@ -64,6 +65,8 @@ class InicioController extends ControllerPublico
         $conAvisos     = seccion_visible('avisos');
         $avisosPortada = $conAvisos ? (new AvisoModel())->recientes(4) : [];
 
+        $albumesPortada = seccion_visible('galeria') ? (new GaleriaModel())->albumesRecientes(3) : [];
+
         $this->render('inicio/publico/index', [
             'metaTitulo'      => '',
             'metaDescripcion' => Config::get(
@@ -74,7 +77,7 @@ class InicioController extends ControllerPublico
             'sinContenedor'    => true,
             'hero'             => $diapositivas
                 ? $this->heroCarrusel($diapositivas)
-                : $this->heroEditorial($bloques, $centros, $cortos, $proximasMisas, $avisosPortada),
+                : $this->heroEditorial($bloques, $centros, $cortos, $proximasMisas, $avisosPortada, $albumesPortada),
             'portadaEditorial' => !$diapositivas,
             'bloques'          => $bloques,
             'bloquesNosotros'  => (new BloqueModel())->porZona('nosotros'),
@@ -97,6 +100,7 @@ class InicioController extends ControllerPublico
             ) : [],
             'evangelioHoy'     => (new EvangelioModel())->deHoy(),
             'avisosPortada'    => $avisosPortada,
+            'albumesPortada'   => $albumesPortada,
             'videoPortada'     => $conAvisos ? (new AvisoModel())->videoDestacado() : null,
             'proximosCursos'   => seccion_visible('cursos') ? (new CursoModel())->proximos(3) : [],
             'jsonLd'           => $this->datosEstructurados(),
@@ -251,7 +255,7 @@ class InicioController extends ControllerPublico
      * sale del bloque "Presentación" del panel si se captura; mientras esté
      * vacío, va el texto de la propuesta.
      */
-    private function heroEditorial(array $bloques, array $centros, array $cortos, array $proximasMisas, array $avisosPortada): string
+    private function heroEditorial(array $bloques, array $centros, array $cortos, array $proximasMisas, array $avisosPortada, array $albumesPortada): string
     {
         // La sede parroquial se nombra como la parroquia y lo demás como sus
         // centros, según el «tipo» de cada uno.
@@ -295,16 +299,16 @@ class InicioController extends ControllerPublico
             <div class="container portada-texto">
                 <h1 class="portada-titulo aparece aparece-2">Una comunidad en camino hacia la santidad</h1>
                 <?php
-                // Con avisos vigentes la cabecera se parte en tres: lema,
-                // presentación y el recuadro de avisos. Sin avisos queda como
+                // Con avisos o álbumes la cabecera se parte en tres: lema,
+                // presentación y sus recuadros. Sin ninguno queda como
                 // siempre, en dos, sin un recuadro vacío.
-                $conAvisos = !empty($avisosPortada);
+                $conRecuadros = !empty($avisosPortada) || !empty($albumesPortada);
                 ?>
                 <div class="row g-4">
-                    <div class="<?= $conAvisos ? 'col-lg-3' : 'col-lg-4' ?> aparece aparece-2">
+                    <div class="<?= $conRecuadros ? 'col-lg-3' : 'col-lg-4' ?> aparece aparece-2">
                         <p class="portada-lema"><?= e($lema) ?></p>
                     </div>
-                    <div class="<?= $conAvisos ? 'col-md-7 col-lg-5' : 'col-lg-7 offset-lg-1' ?> aparece aparece-3">
+                    <div class="<?= $conRecuadros ? 'col-md-7 col-lg-5' : 'col-lg-7 offset-lg-1' ?> aparece aparece-3">
                         <?php if ($presentacion !== ''): ?>
                         <?php /* Contenido ya saneado con lista blanca al guardarse. */ ?>
                         <div class="portada-descripcion contenido-editorial"><?= $presentacion ?></div>
@@ -325,9 +329,10 @@ class InicioController extends ControllerPublico
                             <?php endif; ?>
                         </div>
                     </div>
-                    <?php if ($conAvisos): ?>
-                    <div class="col-md-5 col-lg-4 aparece aparece-3">
-                        <?php require BASE_PATH . '/modules/inicio/views/publico/avisos_portada.php'; ?>
+                    <?php if ($conRecuadros): ?>
+                    <div class="col-md-5 col-lg-4 aparece aparece-3 d-flex flex-column gap-3">
+                        <?php if ($avisosPortada) { require BASE_PATH . '/modules/inicio/views/publico/avisos_portada.php'; } ?>
+                        <?php if ($albumesPortada) { require BASE_PATH . '/modules/inicio/views/publico/albumes_portada.php'; } ?>
                     </div>
                     <?php endif; ?>
                 </div>
